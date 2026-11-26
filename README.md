@@ -58,6 +58,7 @@
 | 位置 | 放置內容 |
 | --- | --- |
 | `install.sh` | A 維護的共用 VM 安裝腳本 |
+| `run_bench.sh`、`plot.py` | 共用的十次量測與繪圖工具 |
 | `scripts/` | 可重現的實驗與量測腳本，按 `e2/` 至 `e5/` 分類 |
 | `configs/` | 實驗設定，例如 Kubernetes YAML、Cilium values；可依實驗編號分目錄 |
 | `results/e2/`、`results/e3/`、`results/e3-app/`、`results/e4/`、`results/e5/` | 各實驗的數據與必要的觀測輸出 |
@@ -66,4 +67,4 @@
 | `docs/` | 操作紀錄與重現步驟 |
 | `AI_USAGE.md` | 全員的 AI 使用與驗證紀錄 |
 
-結果請附上實驗條件與執行方式。正式 CSV 格式由 E1-3 定義。
+結果請附上實驗條件與執行方式。各組的量測輸出請依 [共用 CSV 格式與量測流程](docs/benchmark.md) 接入。

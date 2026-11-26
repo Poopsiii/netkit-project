@@ -33,3 +33,9 @@ AI 使用與修正記錄見 [AI_USAGE.md](../AI_USAGE.md)。
 - 首次提交為 `0196e52`，作者使用成員 A 的 GitHub noreply 位址。Git 檢查出隔離帳號與實際執行帳號不同，對寫入指令個別指定專題目錄為可信任路徑。
 - 連到成員 A 建立的 GitHub repository。首次查詢因缺少認證而失敗，啟動 Git Credential Manager 的瀏覽器登入後，讀取遠端分支成功。確認遠端沒有既有分支，再推送 `main`。用 `git ls-remote` 核對遠端提交，用 `git status` 確認本機追蹤 `origin/main`。
 - 在 README 整理組員第一次架設、每次開工與收工的流程，並註明個人 VM 與正式量測機的資料用途。
+
+## 2026-11-26｜E1-3
+
+- 建立 `run_bench.sh`、CSV 欄位規格與 `plot.py`。選擇每個指標一列，讓吞吐量、延遲、CPU 與事件計數可以共用一份格式。跨十次的 p99 採 nearest-rank 法。
+- 在 Ubuntu 24.04 VMware 專題 VM（`6.8.0-151-generic`）執行 iperf3 loopback 十次，每次一秒。產生 [實測 CSV](../results/e1-smoke/loopback.csv) 和 [範例圖](../figures/e1-smoke-loopback.png)。這些數據供框架驗證，正式量測另行執行。
+- 在同一 VM 用回傳非零狀態的命令驗證失敗時不發布 CSV；用只保留九次的驗證資料確認繪圖會拒絕不完整批次。

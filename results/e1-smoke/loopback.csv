@@ -1,0 +1,11 @@
+experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
+e1-smoke,loopback,iperf3,workflow-check,,1,1,2026-11-26T11:29:48.873+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,12389.036140851225
+e1-smoke,loopback,iperf3,workflow-check,,1,2,2026-11-26T11:29:49.892+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,12930.180910493767
+e1-smoke,loopback,iperf3,workflow-check,,1,3,2026-11-26T11:29:50.912+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,12673.008418298466
+e1-smoke,loopback,iperf3,workflow-check,,1,4,2026-11-26T11:29:51.932+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,12938.995669183427
+e1-smoke,loopback,iperf3,workflow-check,,1,5,2026-11-26T11:29:52.952+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,12303.69948921454
+e1-smoke,loopback,iperf3,workflow-check,,1,6,2026-11-26T11:29:53.974+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,11330.324252972992
+e1-smoke,loopback,iperf3,workflow-check,,1,7,2026-11-26T11:29:54.994+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,12705.955848986981
+e1-smoke,loopback,iperf3,workflow-check,,1,8,2026-11-26T11:29:56.012+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,12283.793780720034
+e1-smoke,loopback,iperf3,workflow-check,,1,9,2026-11-26T11:29:57.030+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,11983.283934232839
+e1-smoke,loopback,iperf3,workflow-check,,1,10,2026-11-26T11:29:58.048+00:00,netkit-VMware20-1,6.8.0-151-generic,throughput_mbps,Mbit/s,11041.417230971116
