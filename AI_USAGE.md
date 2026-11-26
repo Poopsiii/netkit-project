@@ -10,3 +10,4 @@
 | 2026-11-26 | A／E1-1 | OpenAI Codex | 建立一台獨立的專題 VM | 在空間充足的 D 槽建立 VM，沿用已下載的 Ubuntu Desktop ISO。 | 核對 ISO 的官方 SHA-256、檢查磁碟建立結果，並以 `vmrun list` 確認新 VM 運行中。Ubuntu 安裝待完成。 |
 | 2026-11-26 | A／E1-1 | OpenAI Codex | 協助操作專題 VM 並傳送安裝腳本 | 剪貼簿貼不上後改用 SSH。首次公鑰無法讀取，改由發起 SSH 的 Windows 帳號建立金鑰。 | 公鑰登入成功，核對 VM 的核心與可用的 6.8 套件。SCP 傳送後核對兩端 SHA-256，並在 VM 執行 Bash 語法檢查。 |
 | 2026-11-26 | A／E1-1 | OpenAI Codex | 在目標 VM 安裝、排錯與驗證 netkit | 以 6.8 對齊 Proposal。首次腳本建置整套 iproute2，在 `tc` 因缺少 `bison` 失敗，改為只建置 `lib ip`。 | 透過 VM 的安裝紀錄確認重試成功、工具版本與 netkit 裝置類型，並檢查生成的 GRUB 預設核心項目。 |
+| 2026-11-26 | A／E1-2 | OpenAI Codex | 建立 Git repository、目錄規則及 AI 使用紀錄範本，推送到成員 A 指定的 GitHub 遠端 | 採用依實驗編號分類的目錄、LF 換行規則和虛擬機／憑證忽略清單。針對 Git 目錄所有權檢查，在個別命令指定可信任路徑。 | 檢查暫存內容與檔案權限，用 `git ls-remote` 核對 GitHub 的 `main`。 |
