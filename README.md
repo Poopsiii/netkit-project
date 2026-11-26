@@ -2,9 +2,56 @@
 
 在 VMware 的 Ubuntu 24.04 VM 上比較 Linux netkit 與其他容器網路模式。環境規格、安裝方式和參考 VM 的驗證結果見 [共用 VM 設定說明](docs/vm-setup.md)。
 
-## 開始使用
+## 第一次架設環境
 
-在專題 Ubuntu VM 內取得 repository 後，以一般帳號在專案根目錄執行 `bash install.sh`。腳本會在需要時要求 Ubuntu 的 sudo 密碼，並在安裝後建立一對暫用 netkit 裝置以確認環境。
+1. 接受 GitHub 協作者邀請，用自己的帳號確認能開啟專題 repository。
+2. 在自己的 VMware Workstation Pro 建立專題 VM，配置 Ubuntu 24.04、4 vCPU、8 GB RAM、40 GB 虛擬磁碟與 NAT。依 [共用 VM 設定說明](docs/vm-setup.md) 安裝並開到 **Linux 6.8**。
+3. 在 **Ubuntu VM 的終端機**準備 Git，並登入自己的 GitHub 帳號以存取私人 repository。若走 HTTPS 且 Git 要求輸入密碼，請使用有此 repo 存取權的 GitHub 個人存取權杖。[GitHub HTTPS 認證說明](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+
+   ```bash
+   sudo apt update && sudo apt install -y git
+   git clone https://github.com/Poopsiii/netkit-project.git
+   cd netkit-project
+   bash install.sh
+   ```
+
+4. 腳本會在需要時要求 Ubuntu 的 sudo 密碼。看到「已建立並確認 netkit 裝置」就通過基本檢查。記下 `uname -r` 的輸出。若遇到錯誤，把失敗指令與錯誤訊息記下並交給 A。
+5. 第一次提交前，在這個 repo 設定自己的 Git 作者名稱和 GitHub 提交信箱。以下值請換成自己的資料。若要隱藏真實信箱，可使用 GitHub 帳號設定提供的 `noreply` 位址。
+
+   ```bash
+   git config --local user.name "你的 GitHub 使用者名稱"
+   git config --local user.email "你的 GitHub 提交信箱"
+   ```
+
+## 每次開始做之前
+
+1. 在 VMware 啟動自己的專題 VM，登入後在 Ubuntu 終端機執行以下指令。若核心不是 `6.8.0-…-generic`，先依 [VM 設定說明](docs/vm-setup.md) 改用 6.8 再測。
+
+   ```bash
+   uname -r
+   cd ~/netkit-project
+   git status --short --branch
+   git fetch origin
+   ```
+
+   上面的路徑假設你在家目錄 clone。若 `git status` 顯示上次尚未提交的修改，先在原分支整理這些修改。
+2. **新工作**從最新的 `main` 建立分支。下方以成員 B 的 E2 拓撲工作為例，請換成自己的實驗與工作名稱。
+
+   ```bash
+   git switch main
+   git pull --ff-only
+   git switch -c b/e2-topology
+   ```
+
+   **接續既有工作**就切回原本的分支。若同一分支也在其他電腦修改過，先用 `git pull --ff-only` 同步已追蹤的遠端分支。若需要帶入最新共用檔案，可在工作分支合併 `origin/main`。
+3. 在專題 VM 內執行測試，記錄核心版本、測試指令與實驗條件。各自開發時取得的結果標記為開發資料。正式數據由 A 在指定量測機統一執行。
+
+## 每次結束前
+
+1. 儲存當天的程式、設定和實際輸出，記下已驗證的項目、遇到的錯誤與下次從哪裡繼續。用過 AI 時，在 [AI_USAGE.md](AI_USAGE.md) 加一筆。
+2. 停止自己啟動的測試程式和背景服務。若實驗有清理步驟，依該實驗的說明移除這次建立的暫用裝置與命名空間。
+3. 用 `git status` 檢查檔案。以 `git add -- 路徑` 只加入本次要交付的檔案，用 `git diff --cached` 檢查內容，再執行 `git commit -m "描述本次完成的工作"` 和 `git push -u origin HEAD`。請把密碼、權杖、私鑰和 VM 映像留在本機。
+4. 成果可供組員使用時，開 Pull Request 到 `main`，附上如何重現與驗證。確認 GitHub 已收到提交，再從 Ubuntu 選單正常關機。
 
 ## 共用目錄
 
@@ -19,4 +66,4 @@
 | `docs/` | 操作紀錄與重現步驟 |
 | `AI_USAGE.md` | 全員的 AI 使用與驗證紀錄 |
 
-為每項工作建立分支，提交自己的腳本、設定、數據或紀錄，再透過 Pull Request 整合。數據附上實驗條件與執行方式。正式 CSV 格式由 E1-3 定義。請把憑證與虛擬機映像留在本機。
+結果請附上實驗條件與執行方式。正式 CSV 格式由 E1-3 定義。

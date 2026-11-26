@@ -32,3 +32,4 @@ AI 使用與修正記錄見 [AI_USAGE.md](../AI_USAGE.md)。
 - 新增 README 目錄規則、Git 換行規則和忽略清單，並補上 AI 使用紀錄的填寫說明。確認 `install.sh` 的 Git 執行權限為 `100755`，並用測試路徑確認 `.env` 與 VMware 虛擬磁碟會被忽略。
 - 首次提交為 `0196e52`，作者使用成員 A 的 GitHub noreply 位址。Git 檢查出隔離帳號與實際執行帳號不同，對寫入指令個別指定專題目錄為可信任路徑。
 - 連到成員 A 建立的 GitHub repository。首次查詢因缺少認證而失敗，啟動 Git Credential Manager 的瀏覽器登入後，讀取遠端分支成功。確認遠端沒有既有分支，再推送 `main`。用 `git ls-remote` 核對遠端提交，用 `git status` 確認本機追蹤 `origin/main`。
+- 在 README 整理組員第一次架設、每次開工與收工的流程，並註明個人 VM 與正式量測機的資料用途。
