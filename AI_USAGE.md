@@ -1,0 +1,12 @@
+# AI 使用紀錄
+
+每位成員在使用 AI 後新增一列，記錄實際採用的內容、修正與驗證。驗證尚未完成時，填寫待確認的項目。
+
+填寫時請寫明 AI 工具、提示詞摘要、實際採用的內容與人工修正。驗證欄記下命令或實作檢查和實際結果。若 AI 建議有誤，記下錯誤及修正方式。請省略密碼、金鑰及其他憑證。
+
+| 日期 | 成員／任務 | AI 工具 | 提示詞摘要 | 採用內容與修正 | 驗證方法與結果 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-11-26 | A／E1-1 | OpenAI Codex | 讀完整份 Proposal，檢查 Windows 與 VMware，建立 Ubuntu 共用環境與安裝腳本 | 採用唯讀 VM 盤點、安裝腳本與操作紀錄。查到上游 `wrk --version` 仍會檢查 URL，將版本檢查改成 `dpkg-query -W wrk`。 | 以 `vmrun list` 與 VMX 查核現有 VM，對照 Ubuntu 套件庫及 iproute2 上游來源。目標 VM 的安裝與 netkit 裝置驗證待完成。 |
+| 2026-11-26 | A／E1-1 | OpenAI Codex | 建立一台獨立的專題 VM | 在空間充足的 D 槽建立 VM，沿用已下載的 Ubuntu Desktop ISO。 | 核對 ISO 的官方 SHA-256、檢查磁碟建立結果，並以 `vmrun list` 確認新 VM 運行中。Ubuntu 安裝待完成。 |
+| 2026-11-26 | A／E1-1 | OpenAI Codex | 協助操作專題 VM 並傳送安裝腳本 | 剪貼簿貼不上後改用 SSH。首次公鑰無法讀取，改由發起 SSH 的 Windows 帳號建立金鑰。 | 公鑰登入成功，核對 VM 的核心與可用的 6.8 套件。SCP 傳送後核對兩端 SHA-256，並在 VM 執行 Bash 語法檢查。 |
+| 2026-11-26 | A／E1-1 | OpenAI Codex | 在目標 VM 安裝、排錯與驗證 netkit | 以 6.8 對齊 Proposal。首次腳本建置整套 iproute2，在 `tc` 因缺少 `bison` 失敗，改為只建置 `lib ip`。 | 透過 VM 的安裝紀錄確認重試成功、工具版本與 netkit 裝置類型，並檢查生成的 GRUB 預設核心項目。 |
