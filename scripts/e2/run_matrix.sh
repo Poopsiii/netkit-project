@@ -33,7 +33,16 @@ bench() {  # bench MODE TEST SIZE CONNS
         bash "$here/netperf_adapter.sh" "$client_ns" "$target" "$2" "$3" "$4" "$secs"
 }
 
-trap 'pkill -f "^netserver" 2>/dev/null || true; bash "$here/setup_netns.sh" down' EXIT
+cleanup() {
+    pkill -f "^netserver" 2>/dev/null || true
+    bash "$here/setup_netns.sh" down
+    # 用 sudo 執行時，把結果檔交還給原本的帳號，之後 cat / plot.py 不需要 sudo
+    if [[ -n ${SUDO_USER:-} ]]; then
+        chown -R "$SUDO_USER:" "$out"
+        chmod -R u+rwX,go+rX "$out"
+    fi
+}
+trap cleanup EXIT
 for mode in "${modes[@]}"; do
     bash "$here/setup_netns.sh" "$mode"
     if [[ $mode == loopback ]]; then client_ns=e2-srv target=127.0.0.1

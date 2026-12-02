@@ -14,9 +14,11 @@ ns=$1 target=$2 test=$3 size=$4 conns=$5 secs=${6:-10}
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 
+# STREAM 用 -f m 讓 THROUGHPUT 以 10^6 bits/s 回報；
+# RR/CRR 不可加 -f m，否則 THROUGHPUT 會變成位元率而不是 Trans/s。
 case $test in
-    TCP_STREAM)     opt=(-m "$size");         keys=THROUGHPUT,THROUGHPUT_UNITS ;;
-    TCP_RR|TCP_CRR) opt=(-r "$size,$size");   keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY ;;
+    TCP_STREAM)     fmt=(-f m); opt=(-m "$size");       keys=THROUGHPUT,THROUGHPUT_UNITS ;;
+    TCP_RR|TCP_CRR) fmt=();     opt=(-r "$size,$size"); keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY ;;
     *) echo "未知的 TEST：$test" >&2; exit 2 ;;
 esac
 
@@ -27,7 +29,7 @@ cpu_snapshot() {  # 輸出：busy total
 read -r busy1 total1 < <(cpu_snapshot)
 pids=()
 for i in $(seq "$conns"); do
-    ip netns exec "$ns" netperf -H "$target" -t "$test" -l "$secs" -f m -P 0 \
+    ip netns exec "$ns" netperf -H "$target" -t "$test" -l "$secs" "${fmt[@]}" -P 0 \
         -- "${opt[@]}" -k "$keys" > "$tmp/$i.out" 2> "$tmp/$i.err" &
     pids+=($!)
 done
@@ -36,9 +38,15 @@ read -r busy2 total2 < <(cpu_snapshot)
 
 cat "$tmp"/*.out "$tmp"/*.err >&2
 
-# 每個連線都必須有結果，否則視為失敗
+# 每個連線都必須有結果，且單位正確，否則視為失敗
 for i in $(seq "$conns"); do
     grep -q '^THROUGHPUT=' "$tmp/$i.out" || { echo "第 $i 條連線沒有結果" >&2; exit 1; }
+    units=$(sed -n 's/^THROUGHPUT_UNITS=//p' "$tmp/$i.out")
+    if [[ $test == TCP_STREAM ]]; then
+        [[ $units == '10^6bits/s' ]] || { echo "STREAM 單位應為 10^6bits/s，收到 $units" >&2; exit 1; }
+    else
+        [[ $units != *bits* ]] || { echo "$test 單位應為交易數，收到 $units" >&2; exit 1; }
+    fi
 done
 
 awk -F= -v test="$test" -v n="$conns" '
