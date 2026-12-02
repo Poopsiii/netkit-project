@@ -33,10 +33,13 @@ for i in $(seq "$conns"); do
         -- "${opt[@]}" -k "$keys" > "$tmp/$i.out" 2> "$tmp/$i.err" &
     pids+=($!)
 done
-for p in "${pids[@]}"; do wait "$p"; done
+failed=0
+for p in "${pids[@]}"; do wait "$p" || failed=1; done
 read -r busy2 total2 < <(cpu_snapshot)
 
+# 先印出 netperf 的原始輸出與錯誤，失敗時才看得到原因
 cat "$tmp"/*.out "$tmp"/*.err >&2
+(( failed == 0 )) || { echo "netperf 回傳非零狀態（$test，ns=$ns，target=$target）" >&2; exit 1; }
 
 # 每個連線都必須有結果，且單位正確，否則視為失敗
 for i in $(seq "$conns"); do

@@ -25,12 +25,17 @@ CONN_SIZE=1024
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 root=$(cd -- "$here/../.." && pwd)
 mkdir -p "$out"
+rm -f "$out/failed.txt"
 
 bench() {  # bench MODE TEST SIZE CONNS
     local f="$out/$1_$2_$3B_$4c.csv"
     if [[ -e $f ]]; then echo "略過已存在：$f"; return; fi
-    bash "$root/run_bench.sh" "$f" e2 "$1" "$2" same-vm "$3" "$4" -- \
-        bash "$here/netperf_adapter.sh" "$client_ns" "$target" "$2" "$3" "$4" "$secs"
+    # 單一組失敗時記錄下來並繼續，避免長時間的矩陣因一組失敗整個中止
+    if ! bash "$root/run_bench.sh" "$f" e2 "$1" "$2" same-vm "$3" "$4" -- \
+        bash "$here/netperf_adapter.sh" "$client_ns" "$target" "$2" "$3" "$4" "$secs"; then
+        echo "$1 $2 $3B $4c" >> "$out/failed.txt"
+        echo "!! 失敗並略過：$1 $2 $3B $4c" >&2
+    fi
 }
 
 cleanup() {
@@ -55,3 +60,8 @@ for mode in "${modes[@]}"; do
     done
     pkill -f "^netserver" || true
 done
+
+if [[ -s $out/failed.txt ]]; then
+    echo "以下組合失敗，請檢查後用相同 OUT_DIR 重跑（已完成的會自動略過）：" >&2
+    cat "$out/failed.txt" >&2
+fi
