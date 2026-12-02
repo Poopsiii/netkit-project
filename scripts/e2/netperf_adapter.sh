@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E2-2 量測轉接器（草稿）：跑一次 netperf，依 docs/benchmark.md 輸出 metric,value
+# E2-2 量測轉接器：跑一次 netperf，依 docs/benchmark.md 輸出 metric,value
 #
 # 用法：netperf_adapter.sh CLIENT_NS TARGET TEST SIZE CONNS [SECONDS]
 #   TEST  = TCP_STREAM | TCP_RR | TCP_CRR

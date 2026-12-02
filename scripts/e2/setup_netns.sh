@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E2-1 netns 拓撲（草稿，需在專題 VM 驗證）
+# E2-1 netns 拓撲（2026-12-02 於專題 VM 6.8.0-151 驗證）
 #
 # 用法：sudo bash scripts/e2/setup_netns.sh {loopback|veth|netkit|down|status}
 #

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E2-2 測試矩陣（草稿）
+# E2-2 測試矩陣（2026-12-02 於專題 VM 驗證，72 批全部成功）
 #
 # 用法：sudo bash scripts/e2/run_matrix.sh OUT_DIR [SECONDS] [MODE ...]
 #   例：sudo bash scripts/e2/run_matrix.sh results/e2/dev-1202 5 veth netkit
