@@ -8,7 +8,8 @@
 #   client 在 e2-cli 執行 netperf，server 在 e2-srv 執行 netserver。
 #   這是 Cilium「Pod 接到 host、host 轉送」的最小模型；
 #   netkit 模式此處不掛 BPF（預設 policy forward），用來和 veth 做同條件對照。
-# loopback：只建 e2-srv，client 與 server 都在 e2-srv 內走 127.0.0.1。
+# loopback：只建 e2-srv，client 與 server 都在 e2-srv 內走 127.0.0.1
+#           （另有一張 dummy 網卡 e2d0，僅供 netperf 解析位址，不承載流量）。
 set -euo pipefail
 
 IPNK=/usr/local/bin/ip-netkit   # A 的 install.sh 裝的 iproute2 6.8（系統 ip 不支援 netkit）
@@ -55,6 +56,12 @@ up() {
     ip netns add "$SRV"
     ip -n "$SRV" link set lo up
     if [[ $mode == loopback ]]; then
+        # netperf 用 getaddrinfo(AI_ADDRCONFIG) 解析位址：netns 內沒有非 loopback 的
+        # IPv4 位址時，連 127.0.0.1 都會回 "Name or service not known"。
+        # 加一張 dummy 網卡只為滿足這個檢查，量測流量仍走 lo。
+        ip -n "$SRV" link add e2d0 type dummy
+        ip -n "$SRV" addr add 10.201.9.1/32 dev e2d0
+        ip -n "$SRV" link set e2d0 up
         echo "CLIENT_NS=$SRV TARGET=127.0.0.1"
         return
     fi
