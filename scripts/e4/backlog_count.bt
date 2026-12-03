@@ -1,0 +1,26 @@
+#!/usr/bin/env bpftrace
+
+BEGIN
+{
+    printf("E4 backlog baseline started\n");
+    printf("Duration: 15 seconds\n");
+    printf("netif_rx is used as the backlog enqueue indicator\n");
+}
+
+tracepoint:net:netif_rx
+/str(args->name) == "e2h1" ||
+ str(args->name) == "e2c1" ||
+ str(args->name) == "e2h2" ||
+ str(args->name) == "e2c2"/
+{
+    @by_device[str(args->name)] = count();
+    @total = count();
+}
+
+interval:s:15
+{
+    printf("\n=== backlog result ===\n");
+    print(@by_device);
+    print(@total);
+    exit();
+}

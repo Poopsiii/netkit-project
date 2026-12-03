@@ -19,3 +19,8 @@ __pycache__/
 *.vmem
 *.nvram
 *.lck/
+
+# E4 local perf artifacts
+results/e4/**/*.data
+results/e4/**/*-perf.script
+results/e4/**/*-folded.txt
