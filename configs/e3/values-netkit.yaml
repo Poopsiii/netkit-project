@@ -1,0 +1,17 @@
+# E3-2: Cilium netkit experiment
+# Cilium version: 1.20.5
+
+kubeProxyReplacement: true
+
+ipam:
+  operator:
+    clusterPoolIPv4PodCIDRList:
+      - "10.42.0.0/16"
+
+routingMode: native
+ipv4NativeRoutingCIDR: "10.42.0.0/16"
+autoDirectNodeRoutes: true
+
+bpf:
+  masquerade: true
+  datapathMode: netkit
