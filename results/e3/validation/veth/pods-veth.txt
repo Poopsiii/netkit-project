@@ -1,0 +1,12 @@
+NAME                                      READY   STATUS      RESTARTS      AGE   IP                NODE              NOMINATED NODE   READINESS GATES
+cilium-envoy-vfx6w                        1/1     Running     0             13m   192.168.178.128   netkit-ubuntu-c   <none>           <none>
+cilium-j2bvj                              1/1     Running     0             13m   192.168.178.128   netkit-ubuntu-c   <none>           <none>
+cilium-operator-d4c877db9-5kjpj           1/1     Running     0             13m   192.168.178.128   netkit-ubuntu-c   <none>           <none>
+coredns-577d995dff-dwglt                  1/1     Running     0             22m   10.42.0.116       netkit-ubuntu-c   <none>           <none>
+helm-install-gateway-api-crd-w7zs6        0/1     Completed   0             22m   10.42.0.82        netkit-ubuntu-c   <none>           <none>
+helm-install-traefik-227xl                0/1     Completed   1 (12m ago)   22m   10.42.0.46        netkit-ubuntu-c   <none>           <none>
+helm-install-traefik-crd-4gmfq            0/1     Completed   0             22m   10.42.0.138       netkit-ubuntu-c   <none>           <none>
+local-path-provisioner-56c6584955-mcz4k   1/1     Running     0             22m   10.42.0.47        netkit-ubuntu-c   <none>           <none>
+metrics-server-778c4649b4-x8c49           1/1     Running     0             22m   10.42.0.83        netkit-ubuntu-c   <none>           <none>
+svclb-traefik-56bb2f7b-2scr6              2/2     Running     0             12m   10.42.0.136       netkit-ubuntu-c   <none>           <none>
+traefik-68df944ff7-w992q                  1/1     Running     0             12m   10.42.0.227       netkit-ubuntu-c   <none>           <none>
