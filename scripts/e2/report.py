@@ -19,7 +19,9 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
-MODE_ORDER = ["loopback", "host", "veth", "netkit"]
+MODE_ORDER = ["loopback", "host", "veth", "netkit", "veth-bpf", "netkit-bpf"]
+# 對照欄：(A, B)，資料夾同時有這兩種模式時才顯示 (A − B) / B
+PAIRS = [("netkit", "veth"), ("netkit-bpf", "veth-bpf"), ("netkit-bpf", "netkit")]
 COLORS = {"loopback": "#7a7a7a", "host": "#7a7a7a", "veth": "#27728a", "netkit": "#a64b07"}
 UNITS = {
     "throughput_mbps": "Mbit/s", "rate_ops_s": "ops/s", "latency_mean_us": "us",
@@ -61,8 +63,9 @@ def ordered(modes):
 def summary(args):
     data, (host, kernel), label = load(args.directory)
     all_modes = ordered({m for modes in data.values() for m in modes})
+    pairs = [p for p in PAIRS if p[0] in all_modes and p[1] in all_modes]
     print(f"# {label} 結果摘要\n\n來源：`{args.directory}`，主機 `{host}`，核心 `{kernel}`。"
-          "數值為十次量測的中位數；「netkit vs veth」為 (netkit − veth) / veth；"
+          "數值為十次量測的中位數；「A vs B」為 (A − B) / B；"
           "「最大／最小」為各模式十次中最大值除以最小值的最大者，數值越大代表越不穩定。\n")
     for metric in UNITS:
         keys = sorted((k for k in data if k[3] == metric),
@@ -71,17 +74,17 @@ def summary(args):
             continue
         print(f"## {metric}（{UNITS[metric]}）\n")
         print("| workload | payload B | conns | " + " | ".join(all_modes)
-              + " | netkit vs veth | 最大／最小 |")
-        print("| --- | ---: | ---: | " + " | ".join("---:" for _ in all_modes) + " | ---: | ---: |")
+              + "".join(f" | {a} vs {b}" for a, b in pairs) + " | 最大／最小 |")
+        print("| --- | ---: | ---: | " + " | ".join("---:" for _ in all_modes + pairs) + " | ---: |")
         for key in keys:
             med = {m: median(v) for m, v in data[key].items()}
             cells = [f"{med[m]:.1f}" if m in med else "—" for m in all_modes]
-            diff = (f"{(med['netkit'] - med['veth']) / med['veth'] * 100:+.1f}%"
-                    if "netkit" in med and med.get("veth") else "—")
+            diffs = [f"{(med[a] - med[b]) / med[b] * 100:+.1f}%" if a in med and med.get(b) else "—"
+                     for a, b in pairs]
             spreads = [max(v) / min(v) for v in data[key].values() if min(v) > 0]
             spread = f"{max(spreads):.2f}×" if spreads else "—"
             print(f"| {key[0]} | {key[1]} | {key[2]} | " + " | ".join(cells)
-                  + f" | {diff} | {spread} |")
+                  + "".join(f" | {d}" for d in diffs) + f" | {spread} |")
         print()
 
 
