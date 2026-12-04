@@ -13,7 +13,9 @@
 #
 # 實驗網卡：VMware 的 LAN Segment 網卡。腳本自動挑出「有實體裝置、且不是預設路由」
 # 的那張網卡，所以從 e1000 換成 vmxnet3、介面名稱改變也不用改腳本。
-# 腳本會讓 NetworkManager 不管理這張網卡，並設定 192.168.50.NODE/24（不會永久保存）。
+# 腳本會寫入 /etc/NetworkManager/conf.d/99-e5-net.conf，讓 NetworkManager 永久不管理
+# 這張網卡（否則它會一直對沒有 DHCP 的 LAN Segment 要 IP，跳出連線失敗通知），
+# 再設定 192.168.50.NODE/24（IP 不會永久保存，重開機後再執行一次腳本即可）。
 set -euo pipefail
 
 IPNK=/usr/local/bin/ip-netkit
@@ -43,9 +45,23 @@ find_nic() {
     echo "${nics[0]}"
 }
 
+NM_CONF=/etc/NetworkManager/conf.d/99-e5-net.conf
+
+nm_release() {  # 讓 NetworkManager 永久不管理實驗網卡（以 MAC 指定，換網卡類型後仍有效）
+    local mac
+    mac=$(cat "/sys/class/net/$nic/address")
+    if [[ -d ${NM_CONF%/*} ]] && ! grep -qs "mac:$mac" "$NM_CONF"; then
+        printf '# E5 實驗網卡（LAN Segment），不由 NetworkManager 管理\n[keyfile]\nunmanaged-devices=mac:%s\n' \
+            "$mac" > "$NM_CONF"
+        nmcli general reload conf 2> /dev/null || systemctl reload NetworkManager 2> /dev/null || true
+        echo "已設定 NetworkManager 不管理 $nic（$mac）：$NM_CONF"
+    fi
+    if command -v nmcli > /dev/null; then nmcli device set "$nic" managed no 2> /dev/null || true; fi
+}
+
 nic_up() {
     nic=$(find_nic)
-    if command -v nmcli > /dev/null; then nmcli device set "$nic" managed no 2> /dev/null || true; fi
+    nm_release
     ip link set "$nic" up
     if ! ip -4 addr show dev "$nic" | grep -q "192.168.50.$node/24"; then
         ip addr flush dev "$nic"
