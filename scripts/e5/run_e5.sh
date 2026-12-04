@@ -2,12 +2,12 @@
 # E5 量測（在 VM1／client 執行）：設定本機拓撲，跑 TCP_RR 與 TCP_STREAM 各 10 次
 #
 # 用法：sudo bash scripts/e5/run_e5.sh OUT_DIR MODE [SECONDS]
-#   MODE = host｜veth｜netkit
+#   MODE = host｜veth｜netkit｜veth-bpf｜netkit-bpf
 #   例：sudo bash scripts/e5/run_e5.sh results/e5/dev-vmxnet3-v2 veth
 #
 # 執行前 VM2 須先切到同一個 MODE：
 #   sudo bash scripts/e5/setup_e5.sh 2 MODE
-#   veth／netkit 另外執行：sudo ip netns exec e5-srv netserver
+#   host 以外的模式另外執行：sudo ip netns exec e5-srv netserver
 #   （host 使用 VM2 開機時自動啟動的 netserver）
 #
 # 量測條件：
@@ -28,8 +28,8 @@ root=$(cd -- "$here/../.." && pwd)
 
 case $mode in
     host)        ns=-;      target=192.168.50.2 ;;
-    veth|netkit) ns=e5-cli; target=10.202.2.2 ;;
-    *) echo "MODE 須為 host、veth 或 netkit" >&2; exit 2 ;;
+    veth|netkit|veth-bpf|netkit-bpf) ns=e5-cli; target=10.202.2.2 ;;
+    *) echo "MODE 須為 host、veth、netkit、veth-bpf 或 netkit-bpf" >&2; exit 2 ;;
 esac
 
 bash "$here/setup_e5.sh" 1 "$mode"
@@ -39,7 +39,7 @@ scenario="cross-vm-$driver"
 
 if [[ $ns == - ]]; then run_in=(); else run_in=(ip netns exec "$ns"); fi
 if ! "${run_in[@]}" ping -c 2 -W 1 "$target" > /dev/null; then
-    echo "連不到 $target：請確認 VM2 已執行 setup_e5.sh 2 $mode（veth／netkit 也要啟動 netserver）" >&2
+    echo "連不到 $target：請確認 VM2 已執行 setup_e5.sh 2 $mode（host 以外的模式也要在 e5-srv 啟動 netserver）" >&2
     exit 1
 fi
 echo "網卡 $driver，模式 $mode，輸出到 $out"
