@@ -16,6 +16,8 @@
 # 腳本會寫入 /etc/NetworkManager/conf.d/99-e5-net.conf，讓 NetworkManager 永久不管理
 # 這張網卡（否則它會一直對沒有 DHCP 的 LAN Segment 要 IP，跳出連線失敗通知），
 # 再設定 192.168.50.NODE/24（IP 不會永久保存，重開機後再執行一次腳本即可）。
+# 網卡為 e1000 時另外關閉 TSO／GSO：2026-12-04 實測開著時 5 秒 STREAM 重傳 101 次、
+# 十次結果相差 57 倍；關閉後五次皆約 2.0 Gbit/s。vmxnet3 維持預設。
 set -euo pipefail
 
 IPNK=/usr/local/bin/ip-netkit
@@ -59,9 +61,19 @@ nm_release() {  # 讓 NetworkManager 永久不管理實驗網卡（以 MAC 指�
     if command -v nmcli > /dev/null; then nmcli device set "$nic" managed no 2> /dev/null || true; fi
 }
 
+nic_offload() {  # e1000 的 TSO 在 VMware 下會造成大量重傳，量測時關閉；vmxnet3 保留預設
+    local driver
+    driver=$(ethtool -i "$nic" | awk '/^driver:/{print $2}')
+    if [[ $driver == e1000 ]]; then
+        ethtool -K "$nic" tso off gso off
+        echo "e1000：已關閉 $nic 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）"
+    fi
+}
+
 nic_up() {
     nic=$(find_nic)
     nm_release
+    nic_offload
     ip link set "$nic" up
     if ! ip -4 addr show dev "$nic" | grep -q "192.168.50.$node/24"; then
         ip addr flush dev "$nic"
