@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# E5 跨 VM 拓撲（第一階段：不掛 BPF）
+#
+# 用法：sudo bash scripts/e5/setup_e5.sh NODE MODE
+#   NODE = 1（client，192.168.50.1）｜2（server，192.168.50.2）
+#   MODE = host｜veth｜netkit｜down｜status
+#   兩台 VM 都要用相同 MODE 各執行一次（node1 跑 1、node2 跑 2）。
+#
+# 拓撲：
+#   host：   [VM1 root ns] 192.168.50.1 ═ 實驗網卡 ═ 192.168.50.2 [VM2 root ns]
+#   veth／netkit：
+#   [e5-cli] e5c 10.202.1.2 ─ e5h ─[VM1 路由]═ 實驗網卡 ═[VM2 路由]─ e5h ─ e5c 10.202.2.2 [e5-srv]
+#
+# 實驗網卡：VMware 的 LAN Segment 網卡。腳本自動挑出「有實體裝置、且不是預設路由」
+# 的那張網卡，所以從 e1000 換成 vmxnet3、介面名稱改變也不用改腳本。
+# 腳本會讓 NetworkManager 不管理這張網卡，並設定 192.168.50.NODE/24（不會永久保存）。
+set -euo pipefail
+
+IPNK=/usr/local/bin/ip-netkit
+STATE=/run/e5-netns.ip_forward
+
+usage() { echo "用法：sudo bash $0 {1|2} {host|veth|netkit|down|status}" >&2; exit 2; }
+(( EUID == 0 )) || { echo "請用 sudo 執行" >&2; exit 1; }
+
+node=${1:-}; mode=${2:-}
+case $node in
+    1) peer=2; ns=e5-cli ;;
+    2) peer=1; ns=e5-srv ;;
+    *) usage ;;
+esac
+
+find_nic() {
+    local def nics=() d n
+    def=$(ip -4 route show default | awk '{print $5; exit}')
+    for d in /sys/class/net/*; do
+        n=${d##*/}
+        if [[ -e $d/device && $n != "$def" ]]; then nics+=("$n"); fi
+    done
+    if (( ${#nics[@]} != 1 )); then
+        echo "找不到唯一的實驗網卡（預設路由走 ${def:-無}，候選：${nics[*]:-無}）" >&2
+        exit 1
+    fi
+    echo "${nics[0]}"
+}
+
+nic_up() {
+    nic=$(find_nic)
+    if command -v nmcli > /dev/null; then nmcli device set "$nic" managed no 2> /dev/null || true; fi
+    ip link set "$nic" up
+    if ! ip -4 addr show dev "$nic" | grep -q "192.168.50.$node/24"; then
+        ip addr flush dev "$nic"
+        ip addr add "192.168.50.$node/24" dev "$nic"
+    fi
+}
+
+ns_down() {
+    ip netns del "$ns" 2> /dev/null || true
+    ip link del e5h 2> /dev/null || true
+    ip route del "10.202.$peer.0/24" 2> /dev/null || true
+    if [[ -f $STATE ]]; then
+        sysctl -qw net.ipv4.ip_forward="$(cat "$STATE")"
+        rm -f "$STATE"
+    fi
+}
+
+ns_up() {  # ns_up veth|netkit
+    ns_down
+    ip netns add "$ns"
+    ip -n "$ns" link set lo up
+    case $1 in
+        veth)   ip link add e5h type veth peer name e5c ;;
+        netkit) "$IPNK" link add e5h type netkit peer name e5c ;;  # 預設 mode l3、policy forward
+    esac
+    ip link set e5c netns "$ns"
+    ip addr add "10.202.$node.1/24" dev e5h
+    ip link set e5h up
+    ip -n "$ns" addr add "10.202.$node.2/24" dev e5c
+    ip -n "$ns" link set e5c up
+    ip -n "$ns" route add default via "10.202.$node.1" dev e5c
+    ip route add "10.202.$peer.0/24" via "192.168.50.$peer" dev "$nic"
+    [[ -f $STATE ]] || sysctl -n net.ipv4.ip_forward > "$STATE"
+    sysctl -qw net.ipv4.ip_forward=1
+}
+
+status() {
+    nic=$(find_nic)
+    echo "實驗網卡：$nic，driver：$(ethtool -i "$nic" | awk '/^driver:/{print $2}')"
+    ip -br addr show dev "$nic"
+    "$IPNK" -d link show e5h 2> /dev/null | sed -n '1p;3p' || true
+    ip -n "$ns" -br addr 2> /dev/null || true
+}
+
+case $mode in
+    host)
+        nic_up; ns_down
+        echo "實驗網卡 $nic 已設定 192.168.50.$node/24"
+        if [[ $node == 1 ]]; then echo "CLIENT_NS=- TARGET=192.168.50.2"; fi
+        ;;
+    veth|netkit)
+        nic_up; ns_up "$mode"
+        echo "$mode 拓撲完成（$ns，10.202.$node.2）。另一台也設定好後，用下列指令測試互通："
+        echo "  sudo ip netns exec $ns ping -c 3 10.202.$peer.2"
+        if [[ $node == 1 ]]; then echo "CLIENT_NS=e5-cli TARGET=10.202.2.2"; fi
+        ;;
+    down)   ns_down ;;
+    status) status ;;
+    *) usage ;;
+esac
