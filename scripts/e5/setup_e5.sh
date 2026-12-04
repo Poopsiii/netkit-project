@@ -17,7 +17,10 @@
 # 這張網卡（否則它會一直對沒有 DHCP 的 LAN Segment 要 IP，跳出連線失敗通知），
 # 再設定 192.168.50.NODE/24（IP 不會永久保存，重開機後再執行一次腳本即可）。
 # 網卡為 e1000 時另外關閉 TSO／GSO：2026-12-04 實測開著時 5 秒 STREAM 重傳 101 次、
-# 十次結果相差 57 倍；關閉後五次皆約 2.0 Gbit/s。vmxnet3 維持預設。
+# 十次結果相差 57 倍；關閉後五次皆約 2.0 Gbit/s。
+# 網卡為 vmxnet3 時把 RSS 收包全部導到佇列 0：2026-12-04 實測 4 個佇列時，veth／netkit
+# 的 STREAM 依連線被分到哪個佇列（CPU）而分成約 4 與 8–11 Gbit/s 兩群；導到單一佇列後
+# 5 次中 4 次為 4.1–4.4 Gbit/s，與 host 相近。TSO 等 offload 維持 vmxnet3 預設。
 set -euo pipefail
 
 IPNK=/usr/local/bin/ip-netkit
@@ -61,13 +64,20 @@ nm_release() {  # 讓 NetworkManager 永久不管理實驗網卡（以 MAC 指�
     if command -v nmcli > /dev/null; then nmcli device set "$nic" managed no 2> /dev/null || true; fi
 }
 
-nic_offload() {  # e1000 的 TSO 在 VMware 下會造成大量重傳，量測時關閉；vmxnet3 保留預設
+nic_offload() {  # 依網卡類型調整，讓量測可重現（原因見檔頭說明）
     local driver
     driver=$(ethtool -i "$nic" | awk '/^driver:/{print $2}')
-    if [[ $driver == e1000 ]]; then
-        ethtool -K "$nic" tso off gso off
-        echo "e1000：已關閉 $nic 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）"
-    fi
+    case $driver in
+        e1000)
+            ethtool -K "$nic" tso off gso off
+            echo "e1000：已關閉 $nic 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）"
+            ;;
+        vmxnet3)
+            # Linux 6.8 的 vmxnet3 不支援 ethtool -L 改佇列數，改用 RSS 對照表把收包全導到佇列 0
+            ethtool -X "$nic" equal 1
+            echo "vmxnet3：已將 $nic 的 RSS 收包全部導到佇列 0（與 e1000 同為單一收包佇列）"
+            ;;
+    esac
 }
 
 nic_up() {
