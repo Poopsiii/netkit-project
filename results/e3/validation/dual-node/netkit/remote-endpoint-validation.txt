@@ -1,0 +1,32 @@
+===== REMOTE POD INTERFACE =====
+19: eth0@if20: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+===== AGENT CILIUM ENDPOINTS =====
+ENDPOINT   POLICY (ingress)   POLICY (egress)   IDENTITY   LABELS (source:key[=value])                                                      IPv6   IPv4          STATUS   
+           ENFORCEMENT        ENFORCEMENT                                                                                                                        
+82         Disabled           Disabled          1814       k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=netkit-e3                10.42.1.243   ready   
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                      
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=default                                                               
+                                                           k8s:io.kubernetes.pod.namespace=netkit-e3                                                                     
+604        Disabled           Disabled          4          reserved:health                                                                         10.42.1.75    ready   
+1392       Disabled           Disabled          39676      k8s:app=local-path-provisioner                                                          10.42.1.167   ready   
+                                                           k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system                                    
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                      
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=local-path-provisioner-service-account                                
+                                                           k8s:io.kubernetes.pod.namespace=kube-system                                                                   
+2007       Disabled           Disabled          1          k8s:node.kubernetes.io/instance-type=k3s                                                              ready   
+                                                           reserved:host                                                                                                 
+3112       Disabled           Disabled          56633      gen:io.cilium.k8s.named-ports=lb-tcp-443.TCP.443_lb-tcp-80.TCP.80                       10.42.1.253   ready   
+                                                           k8s:app=svclb-traefik-56bb2f7b                                                                                
+                                                           k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system                                    
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                      
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=svclb                                                                 
+                                                           k8s:io.kubernetes.pod.namespace=kube-system                                                                   
+                                                           k8s:svccontroller.k3s.cattle.io/svcname=traefik                                                               
+                                                           k8s:svccontroller.k3s.cattle.io/svcnamespace=kube-system                                                      
+4086       Disabled           Disabled          30461      gen:io.cilium.k8s.named-ports=https.TCP.10250                                           10.42.1.19    ready   
+                                                           k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system                                    
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                      
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=metrics-server                                                        
+                                                           k8s:io.kubernetes.pod.namespace=kube-system                                                                   
+                                                           k8s:k8s-app=metrics-server                                                                                    

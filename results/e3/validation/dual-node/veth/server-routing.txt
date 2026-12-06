@@ -1,0 +1,5 @@
+default via 192.168.178.2 dev ens33 proto dhcp src 192.168.178.128 metric 100 
+10.42.0.0/24 via 10.42.0.181 dev cilium_host proto kernel src 10.42.0.181 
+10.42.0.181 dev cilium_host proto kernel scope link 
+10.42.1.0/24 via 192.168.178.129 dev ens33 proto kernel 
+192.168.178.0/24 dev ens33 proto kernel scope link src 192.168.178.128 metric 100 
