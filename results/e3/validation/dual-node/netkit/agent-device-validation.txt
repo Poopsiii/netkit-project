@@ -1,0 +1,25 @@
+===== AGENT NETKIT DEVICES =====
+12: lxc_health@if11: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+14: lxcb43c1047570e@if13: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-edb9b6ee-6660-45c8-1a7d-d15ca4b5d04f promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+16: lxcdf0b06014c35@if15: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-7f865caf-35d7-1bcb-6aa4-c9ff236bb866 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+18: lxc9b65f41bedc9@if17: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-c93bf229-2522-40cf-a321-c4ab72498e72 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+20: lxcb0f47bfec5f3@if19: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-f2e897d8-425b-b4cb-29a8-5298023a667d promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+===== AGENT ROUTING TABLE =====
+default via 192.168.178.2 dev ens33 proto dhcp src 192.168.178.129 metric 100 
+10.42.0.0/24 via 192.168.178.128 dev ens33 proto kernel 
+10.42.1.0/24 via 10.42.1.67 dev cilium_host proto kernel src 10.42.1.67 
+10.42.1.67 dev cilium_host proto kernel scope link 
+192.168.178.0/24 dev ens33 proto kernel scope link src 192.168.178.129 metric 100 
+===== ROUTE TO SERVER POD =====
+10.42.0.204 via 192.168.178.128 dev ens33 src 192.168.178.129 uid 1000 
+    cache 

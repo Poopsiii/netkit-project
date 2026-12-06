@@ -18,3 +18,6 @@
 | 2026-12-03 | C／E3-2 | ChatGPT | 建立獨立的 Cilium netkit 環境 | 從乾淨 Snapshot 重新部署，維持 K3s、Cilium 與 Kernel 版本一致 | 確認 Device Mode: netkit，Connectivity Test 共 79 項成功；BPF Host Routing 尚待確認 |
 | 2026-12-03 | C／E3-1、E3-2 | ChatGPT | 整理可重現的安裝腳本與 Cilium values YAML | 固定版本、分離兩種 datapath 設定並加入基本安裝防護 | Bash 語法與靜態內容檢查通過；完整自動化部署尚待驗證 |
 | 2026-12-03 | C／E3 交接 | ChatGPT | 整理 Git 交付文件與規劃雙節點環境 | 採用獨立工作分支及 Full Clone 策略；修正 AI 提供的 PowerShell 多行字串複製問題 | 確認 13 份備份檔案匯入及 README 成功建立；雙節點建置尚待執行 |
+| 2026-12-04～06 | C／E3-3 | ChatGPT | 協助雙節點 K3s 與 Cilium veth/netkit 建置 | 採用雙節點環境、清除舊工作負載後切換 datapath，並保留成對 Snapshot | 雙節點 ICMP、HTTP、Native Routing 與 Kernel netkit L3 裝置驗證通過 |
+| 2026-12-06 | C／E3-3 | ChatGPT | 排查 Cilium 初始化及 Operator 調度錯誤 | 修正 API Server 位址、解除 Cordon，並以實際 Helm Release 取代 dry-run 設定證據 | 雙節點 Cilium、Operator 與系統服務恢復正常 |
+| 2026-12-06 | C／E3-3 | ChatGPT | 整理建置文件、驗證腳本及實驗證據 | 區分功能驗證與正式效能量測，保留原始證據並使用獨立 Git 分支 | 手動功能驗證通過；自動驗證腳本僅完成語法檢查，正式 Benchmark 尚待 E3-4 |
