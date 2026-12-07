@@ -1,0 +1,16 @@
+BEGIN
+{
+    printf("E3 netkit same-node: host-side interfaces only, 15 seconds\n");
+}
+
+tracepoint:net:netif_rx
+/str(args->name) == "lxcb390b3326e49" ||
+ str(args->name) == "lxc57e78533c5e0"/
+{
+    @by_device[str(args->name)] = count();
+}
+
+interval:s:15
+{
+    exit();
+}

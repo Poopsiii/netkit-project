@@ -1,0 +1,12 @@
+9: lxcb390b3326e49@if8: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-bef21861-e71e-adec-b922-f517c7df529f
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+     148523680 2250032      0       0       0       0
+11: lxc57e78533c5e0@if10: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-3d5ac108-8bc0-a4fb-bdad-93e6e1d0ff97
+    RX:  bytes packets errors dropped  missed   mcast
+             0       0      0       0       0       0
+    TX:  bytes packets errors dropped carrier collsns
+    6425219150 5055225      0       0       0       0

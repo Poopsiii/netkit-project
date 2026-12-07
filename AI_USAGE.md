@@ -21,3 +21,4 @@
 | 2026-12-04～06 | C／E3-3 | ChatGPT | 協助雙節點 K3s 與 Cilium veth/netkit 建置 | 採用雙節點環境、清除舊工作負載後切換 datapath，並保留成對 Snapshot | 雙節點 ICMP、HTTP、Native Routing 與 Kernel netkit L3 裝置驗證通過 |
 | 2026-12-06 | C／E3-3 | ChatGPT | 排查 Cilium 初始化及 Operator 調度錯誤 | 修正 API Server 位址、解除 Cordon，並以實際 Helm Release 取代 dry-run 設定證據 | 雙節點 Cilium、Operator 與系統服務恢復正常 |
 | 2026-12-06 | C／E3-3 | ChatGPT | 整理建置文件、驗證腳本及實驗證據 | 區分功能驗證與正式效能量測，保留原始證據並使用獨立 Git 分支 | 手動功能驗證通過；自動驗證腳本僅完成語法檢查，正式 Benchmark 尚待 E3-4 |
+| 2026-12-07～08 | D／E4-3 開發觀測 | OpenAI Codex | 協助建立個人 E3 單節點環境，執行 veth／netkit TCP_STREAM 的 perf 與 netif_rx 追蹤 | 從同一乾淨快照分別部署模式；以 endpoint 對應介面，區分全 VM perf 與指定介面事件；不把單次數據當正式效能結論 | 兩種模式完成火焰圖、函式比例、idle／loaded 計數；netkit 額外確認介面封包增加但指定介面 netif_rx 無事件。hostNetwork、跨節點及正式重複量測尚未完成 |
