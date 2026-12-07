@@ -1,0 +1,74 @@
+===== SERVER NETKIT DEVICES =====
+38: lxc_health@if37: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netnsid 0 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+40: lxc832599e08ff1@if39: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-f6217be2-e643-6a1f-346b-d976cd05c3ea promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+42: lxc1dec70079055@if41: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-b49f39ec-fd14-e046-a5ed-41ca8fcb2675 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+44: lxc02790ffa145e@if43: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-a93748f4-dba8-3c71-cd68-5c4397acb1b1 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+46: lxc2b225b93796e@if45: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-5f182f31-5d1e-5d32-4443-145b3cb87549 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+48: lxcd019ae5db5a7@if47: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff link-netns cni-41745f5a-3282-7a66-6492-2e0bde919f40 promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535 
+    netkit mode l3 type primary policy forward addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+===== SERVER ROUTING TABLE =====
+default via 192.168.178.2 dev ens33 proto dhcp src 192.168.178.128 metric 100 
+10.42.0.0/24 via 10.42.0.181 dev cilium_host proto kernel src 10.42.0.181 
+10.42.0.181 dev cilium_host proto kernel scope link 
+10.42.1.0/24 via 192.168.178.129 dev ens33 proto kernel 
+192.168.178.0/24 dev ens33 proto kernel scope link src 192.168.178.128 metric 100 
+===== ROUTE TO REMOTE POD =====
+10.42.1.243 via 192.168.178.129 dev ens33 src 192.168.178.128 uid 1000 
+    cache 
+===== SERVER POD INTERFACES =====
+--- netkit-client ---
+45: eth0@if46: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+--- netkit-local ---
+47: eth0@if48: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue qlen 1000
+    link/ether 00:00:00:00:00:00 brd ff:ff:ff:ff:ff:ff
+===== SERVER CILIUM ENDPOINTS =====
+ENDPOINT   POLICY (ingress)   POLICY (egress)   IDENTITY   LABELS (source:key[=value])                                                    IPv6   IPv4          STATUS   
+           ENFORCEMENT        ENFORCEMENT                                                                                                                      
+40         Disabled           Disabled          30737      gen:io.cilium.k8s.named-ports=dns.UDP.53_dns-tcp.TCP.53_metrics.TCP.9153              10.42.0.33    ready   
+                                                           k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system                                  
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                    
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=coredns                                                             
+                                                           k8s:io.kubernetes.pod.namespace=kube-system                                                                 
+                                                           k8s:k8s-app=kube-dns                                                                                        
+161        Disabled           Disabled          4          reserved:health                                                                       10.42.0.66    ready   
+199        Disabled           Disabled          45944      k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=netkit-e3              10.42.0.204   ready   
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                    
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=default                                                             
+                                                           k8s:io.kubernetes.pod.namespace=netkit-e3                                                                   
+283        Disabled           Disabled          1          k8s:node-role.kubernetes.io/control-plane=true                                                      ready   
+                                                           k8s:node.kubernetes.io/instance-type=k3s                                                                    
+                                                           reserved:host                                                                                               
+2380       Disabled           Disabled          8756       gen:io.cilium.k8s.named-ports-1=websecure.TCP.8443                                    10.42.0.199   ready   
+                                                           gen:io.cilium.k8s.named-ports=metrics.TCP.9100_traefik.TCP.8080_web.TCP.8000                                
+                                                           k8s:app.kubernetes.io/instance=traefik-kube-system                                                          
+                                                           k8s:app.kubernetes.io/managed-by=Helm                                                                       
+                                                           k8s:app.kubernetes.io/name=traefik                                                                          
+                                                           k8s:helm.sh/chart=traefik-41.6.101_up41.6.1                                                                 
+                                                           k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system                                  
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                    
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=traefik                                                             
+                                                           k8s:io.kubernetes.pod.namespace=kube-system                                                                 
+2607       Disabled           Disabled          45944      k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=netkit-e3              10.42.0.116   ready   
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                    
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=default                                                             
+                                                           k8s:io.kubernetes.pod.namespace=netkit-e3                                                                   
+4056       Disabled           Disabled          56633      gen:io.cilium.k8s.named-ports=lb-tcp-443.TCP.443_lb-tcp-80.TCP.80                     10.42.0.145   ready   
+                                                           k8s:app=svclb-traefik-56bb2f7b                                                                              
+                                                           k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=kube-system                                  
+                                                           k8s:io.cilium.k8s.policy.cluster=default                                                                    
+                                                           k8s:io.cilium.k8s.policy.serviceaccount=svclb                                                               
+                                                           k8s:io.kubernetes.pod.namespace=kube-system                                                                 
+                                                           k8s:svccontroller.k3s.cattle.io/svcname=traefik                                                             
+                                                           k8s:svccontroller.k3s.cattle.io/svcnamespace=kube-system                                                    
