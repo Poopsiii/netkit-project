@@ -1,0 +1,18 @@
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS       AGE    IP                NODE              NOMINATED NODE   READINESS GATES
+kube-system   cilium-envoy-v6sqh                        1/1     Running     0              30m    192.168.178.129   netkit-agent-c    <none>           <none>
+kube-system   cilium-envoy-x9nlp                        1/1     Running     0              30m    192.168.178.128   netkit-ubuntu-c   <none>           <none>
+kube-system   cilium-lrg5z                              1/1     Running     0              30m    192.168.178.128   netkit-ubuntu-c   <none>           <none>
+kube-system   cilium-n5qmc                              1/1     Running     0              30m    192.168.178.129   netkit-agent-c    <none>           <none>
+kube-system   cilium-operator-d4c877db9-n8x8h           1/1     Running     0              30m    192.168.178.128   netkit-ubuntu-c   <none>           <none>
+kube-system   coredns-577d995dff-wfkww                  1/1     Running     0              16m    10.42.0.33        netkit-ubuntu-c   <none>           <none>
+kube-system   helm-install-gateway-api-crd-w7zs6        0/1     Completed   0              4d1h   <none>            netkit-ubuntu-c   <none>           <none>
+kube-system   helm-install-traefik-227xl                0/1     Completed   1 (4d1h ago)   4d1h   <none>            netkit-ubuntu-c   <none>           <none>
+kube-system   helm-install-traefik-crd-4gmfq            0/1     Completed   0              4d1h   <none>            netkit-ubuntu-c   <none>           <none>
+kube-system   local-path-provisioner-56c6584955-8j89d   1/1     Running     0              16m    10.42.1.167       netkit-agent-c    <none>           <none>
+kube-system   metrics-server-778c4649b4-bcjvp           1/1     Running     0              16m    10.42.1.19        netkit-agent-c    <none>           <none>
+kube-system   svclb-traefik-56bb2f7b-slzz6              2/2     Running     0              16m    10.42.0.145       netkit-ubuntu-c   <none>           <none>
+kube-system   svclb-traefik-56bb2f7b-zjf8n              2/2     Running     0              16m    10.42.1.253       netkit-agent-c    <none>           <none>
+kube-system   traefik-68df944ff7-qwhwl                  1/1     Running     0              16m    10.42.0.199       netkit-ubuntu-c   <none>           <none>
+netkit-e3     netkit-client                             1/1     Running     0              12m    10.42.0.204       netkit-ubuntu-c   <none>           <none>
+netkit-e3     netkit-local                              1/1     Running     0              12m    10.42.0.116       netkit-ubuntu-c   <none>           <none>
+netkit-e3     netkit-remote                             1/1     Running     0              12m    10.42.1.243       netkit-agent-c    <none>           <none>

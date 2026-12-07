@@ -1,0 +1,24 @@
+NAMESPACE           NAME                                      READY   STATUS      RESTARTS       AGE    IP                NODE              NOMINATED NODE   READINESS GATES
+cilium-test-1       client-88bb5f9f8-qbcx6                    1/1     Running     3 (23h ago)    2d1h   10.42.0.129       netkit-ubuntu-c   <none>           <none>
+cilium-test-1       client2-7899b7dd9c-gg4qp                  1/1     Running     3 (23h ago)    2d1h   10.42.0.118       netkit-ubuntu-c   <none>           <none>
+cilium-test-1       echo-same-node-84bcb68c8b-qx65f           2/2     Running     6 (23h ago)    2d1h   10.42.0.15        netkit-ubuntu-c   <none>           <none>
+cilium-test-1       l7-lb-64c85c9f6c-8v5gz                    2/2     Running     6 (23h ago)    2d1h   10.42.0.55        netkit-ubuntu-c   <none>           <none>
+cilium-test-ccnp1   client-ccnp-84544d74fd-vvbdt              1/1     Running     3 (23h ago)    2d1h   10.42.0.163       netkit-ubuntu-c   <none>           <none>
+cilium-test-ccnp2   client-ccnp-84544d74fd-knpkt              1/1     Running     3 (23h ago)    2d1h   10.42.0.162       netkit-ubuntu-c   <none>           <none>
+kube-system         cilium-envoy-l6d5f                        1/1     Running     0              24h    192.168.178.129   netkit-agent-c    <none>           <none>
+kube-system         cilium-envoy-vfx6w                        1/1     Running     3 (23h ago)    2d1h   192.168.178.128   netkit-ubuntu-c   <none>           <none>
+kube-system         cilium-fpn8t                              1/1     Running     0              24h    192.168.178.129   netkit-agent-c    <none>           <none>
+kube-system         cilium-j2bvj                              1/1     Running     3 (23h ago)    2d1h   192.168.178.128   netkit-ubuntu-c   <none>           <none>
+kube-system         cilium-operator-d4c877db9-5kjpj           1/1     Running     3 (23h ago)    2d1h   192.168.178.128   netkit-ubuntu-c   <none>           <none>
+kube-system         coredns-577d995dff-dwglt                  1/1     Running     3 (23h ago)    2d1h   10.42.0.182       netkit-ubuntu-c   <none>           <none>
+kube-system         helm-install-gateway-api-crd-w7zs6        0/1     Completed   0              2d1h   <none>            netkit-ubuntu-c   <none>           <none>
+kube-system         helm-install-traefik-227xl                0/1     Completed   1 (2d1h ago)   2d1h   <none>            netkit-ubuntu-c   <none>           <none>
+kube-system         helm-install-traefik-crd-4gmfq            0/1     Completed   0              2d1h   <none>            netkit-ubuntu-c   <none>           <none>
+kube-system         local-path-provisioner-56c6584955-mcz4k   1/1     Running     3 (23h ago)    2d1h   10.42.0.34        netkit-ubuntu-c   <none>           <none>
+kube-system         metrics-server-778c4649b4-x8c49           1/1     Running     3 (23h ago)    2d1h   10.42.0.33        netkit-ubuntu-c   <none>           <none>
+kube-system         svclb-traefik-56bb2f7b-2scr6              2/2     Running     6 (23h ago)    2d1h   10.42.0.54        netkit-ubuntu-c   <none>           <none>
+kube-system         svclb-traefik-56bb2f7b-klvmx              2/2     Running     0              26m    10.42.1.104       netkit-agent-c    <none>           <none>
+kube-system         traefik-68df944ff7-w992q                  1/1     Running     3 (23h ago)    2d1h   10.42.0.93        netkit-ubuntu-c   <none>           <none>
+netkit-e3           veth-client                               1/1     Running     0              13m    10.42.0.67        netkit-ubuntu-c   <none>           <none>
+netkit-e3           veth-local                                1/1     Running     0              13m    10.42.0.210       netkit-ubuntu-c   <none>           <none>
+netkit-e3           veth-remote                               1/1     Running     0              13m    10.42.1.158       netkit-agent-c    <none>           <none>

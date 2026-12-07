@@ -19,4 +19,7 @@
 | 2026-12-03 | C／E3-1、E3-2 | ChatGPT | 整理可重現的安裝腳本與 Cilium values YAML | 固定版本、分離兩種 datapath 設定並加入基本安裝防護 | Bash 語法與靜態內容檢查通過；完整自動化部署尚待驗證 |
 | 2026-12-03 | C／E3 交接 | ChatGPT | 整理 Git 交付文件與規劃雙節點環境 | 採用獨立工作分支及 Full Clone 策略；修正 AI 提供的 PowerShell 多行字串複製問題 | 確認 13 份備份檔案匯入及 README 成功建立；雙節點建置尚待執行 |
 | 2026-12-04 | B／E5-1 | Claude Code | 建立跨 VM 拓撲與量測腳本、排除結果不穩定、產生 E5 對照圖並判讀 | 新增 setup_e5.sh／run_e5.sh／plot_e5.py；依實測加入四項條件：關 Hyper-V、e1000 關 TSO／GSO、vmxnet3 RSS 導到單一佇列、netperf -T 1,1；更正 AI 先前「vmxnet3 namespace 讓 RR 少 7–10%」與「e1000 host 偏低是 GSO」兩個錯誤推論 | 兩台 VM 實測 6 組資料夾各 10 次；最終兩組十次最大／最小皆在 1.27 倍以內；e1000 開回 GSO 對照確認推論錯誤；圖檔目視檢查無標籤重疊 |
+| 2026-12-04～06 | C／E3-3 | ChatGPT | 協助雙節點 K3s 與 Cilium veth/netkit 建置 | 採用雙節點環境、清除舊工作負載後切換 datapath，並保留成對 Snapshot | 雙節點 ICMP、HTTP、Native Routing 與 Kernel netkit L3 裝置驗證通過 |
+| 2026-12-06 | C／E3-3 | ChatGPT | 排查 Cilium 初始化及 Operator 調度錯誤 | 修正 API Server 位址、解除 Cordon，並以實際 Helm Release 取代 dry-run 設定證據 | 雙節點 Cilium、Operator 與系統服務恢復正常 |
+| 2026-12-06 | C／E3-3 | ChatGPT | 整理建置文件、驗證腳本及實驗證據 | 區分功能驗證與正式效能量測，保留原始證據並使用獨立 Git 分支 | 手動功能驗證通過；自動驗證腳本僅完成語法檢查，正式 Benchmark 尚待 E3-4 |
 | 2026-12-05～12-07 | B／E5 第二階段 | Claude Code | 撰寫 netkit／veth 的 BPF 直接轉送程式與 libbpf 載入程式、backlog 計數腳本，更新報告與畫圖腳本並判讀結果 | 新增 e5_redirect.bpf.c（網卡 tcx ingress redirect_peer、netkit peer 與 veth host 端 redirect_neigh）、e5_bpf.c、backlog_e5.bt（改寫自 D 的 E4 腳本）；setup_e5.sh 新增 veth-bpf／netkit-bpf；report.py 新增對照欄；兩次 Bash heredoc 跳脫字元錯誤由 AI 自行發現並修正 | 兩台 VM 實測：ping 與封包計數確認流量走 BPF；backlog 計數 netkit 26072 → netkit-bpf 46；e1000、vmxnet3 五種模式各 10 次；report.py 以舊資料比對輸出表格不變；圖檔以假資料與真實資料目視檢查 |
