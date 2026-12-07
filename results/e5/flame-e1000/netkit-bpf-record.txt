@@ -1,0 +1,3 @@
+131072  16384  16384    10.44    1445.30   
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 1.372 MB results/e5/flame-e1000/netkit-bpf-perf.data (2060 samples) ]
