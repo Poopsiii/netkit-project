@@ -1,0 +1,6 @@
+Attaching 3 probes...
+E3 veth same-node: host-side interfaces only, 15 seconds
+
+
+@by_device[lxc51840e308923]: 891479
+@by_device[lxce363f5aa6b3c]: 1920539

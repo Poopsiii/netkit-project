@@ -1,0 +1,207 @@
+[
+  {
+    "id": 1378,
+    "spec": {
+      "label-configuration": {},
+      "options": {
+        "Debug": "Disabled",
+        "DebugLB": "Disabled",
+        "DebugPolicy": "Disabled",
+        "DropNotification": "Enabled",
+        "MonitorAggregationLevel": "Medium",
+        "PolicyAuditMode": "Disabled",
+        "PolicyVerdictNotification": "Enabled",
+        "SourceIPVerification": "Enabled",
+        "TraceNotification": "Enabled"
+      }
+    },
+    "status": {
+      "controllers": [
+        {
+          "configuration": {
+            "error-retry": true,
+            "error-retry-base": "2s",
+            "interval": "1s"
+          },
+          "name": "endpoint-1378-regeneration-recovery",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "0001-01-01T00:00:00.000Z"
+          },
+          "uuid": "b1c76d89-789c-48a1-9506-71d3337c7c2b"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "5m0s"
+          },
+          "name": "resolve-identity-1378",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-07T16:06:49.969Z",
+            "success-count": 2
+          },
+          "uuid": "b6ca7a10-64cd-48fe-bf78-4bcebff30055"
+        },
+        {
+          "configuration": {
+            "error-retry": true
+          },
+          "name": "resolve-labels-e3-netperf/netperf-client",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-07T16:01:49.967Z",
+            "success-count": 1
+          },
+          "uuid": "96b3ce71-d53f-48fd-84a9-0692f65fe227"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "15m0s"
+          },
+          "name": "sync-policymap-1378",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-07T16:01:50.038Z",
+            "success-count": 1
+          },
+          "uuid": "575fa084-7ed1-49ee-af5e-9309613314aa"
+        },
+        {
+          "configuration": {
+            "error-retry": true,
+            "interval": "10s"
+          },
+          "name": "sync-to-k8s-ciliumendpoint (1378)",
+          "status": {
+            "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+            "last-success-timestamp": "2026-12-07T16:11:20.046Z",
+            "success-count": 59
+          },
+          "uuid": "0a780984-96e7-45b6-ab5f-d0712a699d12"
+        }
+      ],
+      "external-identifiers": {
+        "cni-attachment-id": "b32f840945534fc28dbeaaad15b9a472aa9f3b589a0b137d8d80d479c2929d35:eth0"
+      },
+      "health": {
+        "bpf": "OK",
+        "connected": true,
+        "overallHealth": "OK",
+        "policy": "OK"
+      },
+      "identity": {
+        "id": 15231,
+        "labels": [
+          "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=e3-netperf",
+          "k8s:io.cilium.k8s.policy.cluster=default",
+          "k8s:io.cilium.k8s.policy.serviceaccount=default",
+          "k8s:io.kubernetes.pod.namespace=e3-netperf"
+        ]
+      },
+      "labels": {
+        "realized": {},
+        "security-relevant": [
+          "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=e3-netperf",
+          "k8s:io.cilium.k8s.policy.cluster=default",
+          "k8s:io.cilium.k8s.policy.serviceaccount=default",
+          "k8s:io.kubernetes.pod.namespace=e3-netperf"
+        ]
+      },
+      "log": [
+        {
+          "code": "OK",
+          "message": "Successfully regenerated endpoint program (Reason: PeriodicRegeneration)",
+          "state": "ready",
+          "timestamp": "2026-12-07T16:10:24Z"
+        }
+      ],
+      "networking": {
+        "addressing": [
+          {
+            "ipv4": "10.42.0.254",
+            "ipv4-pool-name": "default"
+          }
+        ],
+        "container-interface-name": "eth0",
+        "host-mac": "b6:a5:96:40:ed:d2",
+        "interface-index": 25,
+        "interface-name": "lxce363f5aa6b3c",
+        "mac": "22:c6:38:cd:00:85"
+      },
+      "policy": {
+        "proxy-policy-revision": 1,
+        "proxy-statistics": [],
+        "realized": {
+          "allowed-egress-identities": [
+            0,
+            11,
+            12,
+            13,
+            14
+          ],
+          "allowed-ingress-identities": [
+            0,
+            11,
+            12,
+            13,
+            14
+          ],
+          "build": 1,
+          "denied-egress-identities": null,
+          "denied-ingress-identities": null,
+          "id": 15231,
+          "l4": {
+            "egress": [],
+            "ingress": []
+          },
+          "policy-enabled": "none",
+          "policy-revision": 1
+        },
+        "spec": {
+          "allowed-egress-identities": [
+            0,
+            11,
+            12,
+            13,
+            14
+          ],
+          "allowed-ingress-identities": [
+            0,
+            11,
+            12,
+            13,
+            14
+          ],
+          "build": 1,
+          "denied-egress-identities": null,
+          "denied-ingress-identities": null,
+          "id": 15231,
+          "l4": {
+            "egress": [],
+            "ingress": []
+          },
+          "policy-enabled": "none",
+          "policy-revision": 1
+        }
+      },
+      "realized": {
+        "label-configuration": {},
+        "options": {
+          "Debug": "Disabled",
+          "DebugLB": "Disabled",
+          "DebugPolicy": "Disabled",
+          "DropNotification": "Enabled",
+          "MonitorAggregationLevel": "Medium",
+          "PolicyAuditMode": "Disabled",
+          "PolicyVerdictNotification": "Enabled",
+          "SourceIPVerification": "Enabled",
+          "TraceNotification": "Enabled"
+        }
+      },
+      "state": "ready"
+    }
+  }
+]
+

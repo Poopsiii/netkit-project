@@ -1,0 +1,10 @@
+2026-12-08T01:46:36+08:00
+6.8.0-151-generic
+perf version 6.8.12
+bpftrace v0.20.2
+66ae47a2fe3b50f5f4682f3cf10acc3cecd87821
+NAME            STATUS   ROLES           AGE    VERSION        INTERNAL-IP       EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+netkit-e3-vm1   Ready    control-plane   124m   v1.37.2+k3s1   192.168.229.138   <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+NAME             READY   STATUS    RESTARTS   AGE   IP            NODE            NOMINATED NODE   READINESS GATES
+netperf-client   1/1     Running   0          11m   10.42.0.254   netkit-e3-vm1   <none>           <none>
+netperf-server   1/1     Running   0          11m   10.42.0.227   netkit-e3-vm1   <none>           <none>

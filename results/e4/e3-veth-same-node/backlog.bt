@@ -1,0 +1,16 @@
+BEGIN
+{
+    printf("E3 veth same-node: host-side interfaces only, 15 seconds\n");
+}
+
+tracepoint:net:netif_rx
+/str(args->name) == "lxce363f5aa6b3c" ||
+ str(args->name) == "lxc51840e308923"/
+{
+    @by_device[str(args->name)] = count();
+}
+
+interval:s:15
+{
+    exit();
+}

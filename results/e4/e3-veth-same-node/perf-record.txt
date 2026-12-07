@@ -1,0 +1,4 @@
+THROUGHPUT=2152.91
+THROUGHPUT_UNITS=10^6bits/s
+[ perf record: Woken up 2 times to write data ]
+[ perf record: Captured and wrote 1.490 MB results/e4/e3-veth-same-node/perf.data (2015 samples) ]
