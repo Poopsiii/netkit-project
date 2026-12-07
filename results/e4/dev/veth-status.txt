@@ -1,0 +1,12 @@
+4: e2h1@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 66:04:cc:8d:38:84 brd ff:ff:ff:ff:ff:ff link-netns e2-cli promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535
+    veth addrgenmode eui64 numtxqueues 128 numrxqueues 128 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+6: e2h2@if5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether f2:ab:9b:ff:72:b8 brd ff:ff:ff:ff:ff:ff link-netns e2-srv promiscuity 0 allmulti 0 minmtu 68 maxmtu 65535
+    veth addrgenmode eui64 numtxqueues 128 numrxqueues 128 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+== e2-cli
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+e2c1@if4         UP             10.201.1.2/24 fe80::4447:b0ff:fe8d:e55c/64
+== e2-srv
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+e2c2@if6         UP             10.201.2.2/24 fe80::e8ee:3dff:fe3e:7a0b/64

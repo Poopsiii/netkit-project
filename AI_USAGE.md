@@ -21,3 +21,5 @@
 | 2026-12-04～06 | C／E3-3 | ChatGPT | 協助雙節點 K3s 與 Cilium veth/netkit 建置 | 採用雙節點環境、清除舊工作負載後切換 datapath，並保留成對 Snapshot | 雙節點 ICMP、HTTP、Native Routing 與 Kernel netkit L3 裝置驗證通過 |
 | 2026-12-06 | C／E3-3 | ChatGPT | 排查 Cilium 初始化及 Operator 調度錯誤 | 修正 API Server 位址、解除 Cordon，並以實際 Helm Release 取代 dry-run 設定證據 | 雙節點 Cilium、Operator 與系統服務恢復正常 |
 | 2026-12-06 | C／E3-3 | ChatGPT | 整理建置文件、驗證腳本及實驗證據 | 區分功能驗證與正式效能量測，保留原始證據並使用獨立 Git 分支 | 手動功能驗證通過；自動驗證腳本僅完成語法檢查，正式 Benchmark 尚待 E3-4 |
+| 2026-12-03 | D／E4-1、E4-2 | OpenAI Codex | 協助撰寫 backlog 計數、hook 間隔直方圖與 perf 火焰圖流程 | 使用 netif_rx 作為 backlog 路徑指標；腳本依 E2 介面篩選。hook 間隔尚未完整驗證，不當成純排隊延遲 | 在個人 Ubuntu VM 分別執行 veth、netkit，保存計數、直方圖與火焰圖；屬開發驗證，非正式比較 |
+| 2026-12-07 | D／E4 結果整理 | OpenAI Codex | 協助解析 E2 原始輸出、繪圖及撰寫結果說明 | 去除重複列印，按交易數正規化 backlog；直方圖轉為百分比並註明量測限制。修正 AI 初稿多餘程式碼 | VM 執行繪圖成功；veth/netkit 每筆交易事件數為 4.0009/4.0003，已目視確認兩張圖正常 |
