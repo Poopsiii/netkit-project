@@ -1,0 +1,12 @@
+date=2026-12-03T13:47:52+08:00
+hostname=netkit-ubuntu
+kernel=7.0.0-44-generic
+cpu_count=2
+memory=7.7Gi
+bpftrace=bpftrace v0.20.2
+perf=perf version 7.0.14
+workload=TCP_RR
+request_bytes=64
+response_bytes=64
+netperf_seconds=10
+bpftrace_seconds=15

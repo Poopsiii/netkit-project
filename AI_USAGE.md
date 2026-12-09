@@ -22,7 +22,9 @@
 | 2026-12-04～06 | C／E3-3 | ChatGPT | 協助雙節點 K3s 與 Cilium veth/netkit 建置 | 採用雙節點環境、清除舊工作負載後切換 datapath，並保留成對 Snapshot | 雙節點 ICMP、HTTP、Native Routing 與 Kernel netkit L3 裝置驗證通過 |
 | 2026-12-06 | C／E3-3 | ChatGPT | 排查 Cilium 初始化及 Operator 調度錯誤 | 修正 API Server 位址、解除 Cordon，並以實際 Helm Release 取代 dry-run 設定證據 | 雙節點 Cilium、Operator 與系統服務恢復正常 |
 | 2026-12-06 | C／E3-3 | ChatGPT | 整理建置文件、驗證腳本及實驗證據 | 區分功能驗證與正式效能量測，保留原始證據並使用獨立 Git 分支 | 手動功能驗證通過；自動驗證腳本僅完成語法檢查，正式 Benchmark 尚待 E3-4 |
+| 2026-12-03 | D／E4-1、E4-2 | OpenAI Codex | 協助撰寫 backlog 計數、hook 間隔直方圖與 perf 火焰圖流程 | 使用 netif_rx 作為 backlog 路徑指標；腳本依 E2 介面篩選。hook 間隔尚未完整驗證，不當成純排隊延遲 | 在個人 Ubuntu VM 分別執行 veth、netkit，保存計數、直方圖與火焰圖；屬開發驗證，非正式比較 |
 | 2026-12-05～12-07 | B／E5 第二階段 | Claude Code | 撰寫 netkit／veth 的 BPF 直接轉送程式與 libbpf 載入程式、backlog 計數腳本，更新報告與畫圖腳本並判讀結果 | 新增 e5_redirect.bpf.c（網卡 tcx ingress redirect_peer、netkit peer 與 veth host 端 redirect_neigh）、e5_bpf.c、backlog_e5.bt（改寫自 D 的 E4 腳本）；setup_e5.sh 新增 veth-bpf／netkit-bpf；report.py 新增對照欄；兩次 Bash heredoc 跳脫字元錯誤由 AI 自行發現並修正 | 兩台 VM 實測：ping 與封包計數確認流量走 BPF；backlog 計數 netkit 26072 → netkit-bpf 46；e1000、vmxnet3 五種模式各 10 次；report.py 以舊資料比對輸出表格不變；圖檔以假資料與真實資料目視檢查 |
+| 2026-12-07 | D／E4 結果整理 | OpenAI Codex | 協助解析 E2 原始輸出、繪圖及撰寫結果說明 | 去除重複列印，按交易數正規化 backlog；直方圖轉為百分比並註明量測限制。修正 AI 初稿多餘程式碼 | VM 執行繪圖成功；veth/netkit 每筆交易事件數為 4.0009/4.0003，已目視確認兩張圖正常 |
 | 2026-12-07 | C／E3-4 | ChatGPT | 協助 netperf Pod 範本、部署腳本及 adapter 設計 | 固定工具版本與映像 digest、加入 SHA-256 驗證、使用非 root Pod、統一輸出 metric,value | 在開發 VM 執行 netperf smoke test，確認共用 runner 可產生 CSV |
 | 2026-12-07 | C／E3-4 | ChatGPT | 協助測試矩陣及 CSV 驗收 | 區分 hostNetwork、veth、netkit 與同節點、跨節點拓撲；修正 AI 提供的終端機及工作目錄錯誤 | 實際確認 hostNetwork 與 netkit 共 12 份 CSV、400 筆量測紀錄，欄位及抽樣數值符合規格 |
 | 2026-12-07 | C／E3-4 | ChatGPT | 協助文件整理、Git 交付及量測限制說明 | 保留共用 runner，區分開發測試與正式量測，註明 CPU 統計範圍與單連線限制 | 確認測試工具 commit 842f550 已 push 至獨立分支，文件與 PR 另行交付 |
