@@ -1,0 +1,35 @@
+#!/usr/bin/env bpftrace
+/*
+ * E5：統計 10 秒內 e5h／e5c 進入 per-CPU backlog（netif_rx）的次數。
+ * 改寫自 D 的 scripts/e4/backlog_count.bt，只換成 E5 的裝置名稱與時間長度。
+ *
+ * 用法（兩台 VM 各開一個終端機，在量測前啟動）：
+ *   sudo bpftrace scripts/e5/backlog_e5.bt
+ * 然後在 VM1 跑 10 秒內的 netperf。
+ *
+ * 預期（每個封包方向是否經過 backlog）：
+ *   veth／netkit（不掛 BPF）：收、發都經過 → e5h 與 e5c 都有計數
+ *   veth-bpf：收包被 redirect_peer 跳過，發包仍經過 veth → 只有 e5h 有計數
+ *   netkit-bpf：收、發都被 BPF 直接轉送 → 兩者皆接近 0
+ * tracepoint 記錄的是封包被交給的裝置：發包（e5c 送出）記在 e5h，收包（e5h 送入）記在 e5c。
+ */
+
+BEGIN
+{
+    printf("E5 backlog 計數，10 秒後結束\n");
+}
+
+tracepoint:net:netif_rx
+/str(args->name) == "e5h" || str(args->name) == "e5c"/
+{
+    @by_device[str(args->name)] = count();
+    @total = count();
+}
+
+interval:s:10
+{
+    printf("\n=== backlog 結果 ===\n");
+    print(@by_device);
+    print(@total);
+    exit();
+}

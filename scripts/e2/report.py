@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""E2 結果整理：summary 印出中位數對照表，sweep 畫封包大小／連線數折線圖。
+"""結果整理（E2、E5 共用）：summary 印出中位數對照表，sweep 畫封包大小／連線數折線圖。
+
+一個資料夾只能放同一種實驗與情境（例如 E5 的 e1000 與 vmxnet3 分開放）。
 
 用法（在專案根目錄）：
   python3 scripts/e2/report.py summary results/e2/dev-1202 > results/e2/dev-1202/summary.md
@@ -17,8 +19,10 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
-MODE_ORDER = ["loopback", "veth", "netkit"]
-COLORS = {"loopback": "#7a7a7a", "veth": "#27728a", "netkit": "#a64b07"}
+MODE_ORDER = ["loopback", "host", "veth", "netkit", "veth-bpf", "netkit-bpf"]
+# 對照欄：(A, B)，資料夾同時有這兩種模式時才顯示 (A − B) / B
+PAIRS = [("netkit", "veth"), ("netkit-bpf", "veth-bpf"), ("netkit-bpf", "netkit")]
+COLORS = {"loopback": "#7a7a7a", "host": "#7a7a7a", "veth": "#27728a", "netkit": "#a64b07"}
 UNITS = {
     "throughput_mbps": "Mbit/s", "rate_ops_s": "ops/s", "latency_mean_us": "us",
     "latency_p99_us": "us", "cpu_pct": "%",
@@ -29,25 +33,27 @@ CONN_SWEEP_PAYLOAD = "1024"
 def load(directory):
     """回傳 {(workload, payload, conns, metric): {mode: [values]}}，並檢查主機與核心一致。"""
     data = defaultdict(lambda: defaultdict(list))
-    machines = set()
+    machines, settings = set(), set()
     files = sorted(Path(directory).glob("*.csv"))
     if not files:
         raise SystemExit(f"{directory} 沒有 CSV")
     for path in files:
         with path.open(encoding="utf-8", newline="") as source:
             for row in csv.DictReader(source):
-                if row["experiment"] != "e2":
-                    continue
                 machines.add((row["hostname"], row["kernel"]))
+                settings.add((row["experiment"], row["scenario"]))
                 key = (row["workload"], row["payload_bytes"], row["connections"], row["metric"])
                 data[key][row["mode"]].append(float(row["value"]))
     if len(machines) != 1:
         raise SystemExit(f"資料來自多台主機或多個核心：{machines}")
+    if len(settings) != 1:
+        raise SystemExit(f"一個資料夾只能有一種實驗與情境：{settings}")
     for key, modes in data.items():
         for mode, values in modes.items():
             if len(values) != 10:
                 raise SystemExit(f"{key} {mode} 有 {len(values)} 筆，應為 10")
-    return data, machines.pop()
+    experiment, scenario = settings.pop()
+    return data, machines.pop(), f"{experiment.upper()} / {scenario}"
 
 
 def ordered(modes):
@@ -55,24 +61,30 @@ def ordered(modes):
 
 
 def summary(args):
-    data, (host, kernel) = load(args.directory)
+    data, (host, kernel), label = load(args.directory)
     all_modes = ordered({m for modes in data.values() for m in modes})
-    print(f"# E2 結果摘要\n\n來源：`{args.directory}`，主機 `{host}`，核心 `{kernel}`。"
-          "數值為十次量測的中位數；最後一欄為 (netkit − veth) / veth。\n")
+    pairs = [p for p in PAIRS if p[0] in all_modes and p[1] in all_modes]
+    print(f"# {label} 結果摘要\n\n來源：`{args.directory}`，主機 `{host}`，核心 `{kernel}`。"
+          "數值為十次量測的中位數；「A vs B」為 (A − B) / B；"
+          "「最大／最小」為各模式十次中最大值除以最小值的最大者，數值越大代表越不穩定。\n")
     for metric in UNITS:
         keys = sorted((k for k in data if k[3] == metric),
                       key=lambda k: (k[0], int(k[2]), int(k[1])))
         if not keys:
             continue
         print(f"## {metric}（{UNITS[metric]}）\n")
-        print("| workload | payload B | conns | " + " | ".join(all_modes) + " | netkit vs veth |")
-        print("| --- | ---: | ---: | " + " | ".join("---:" for _ in all_modes) + " | ---: |")
+        print("| workload | payload B | conns | " + " | ".join(all_modes)
+              + "".join(f" | {a} vs {b}" for a, b in pairs) + " | 最大／最小 |")
+        print("| --- | ---: | ---: | " + " | ".join("---:" for _ in all_modes + pairs) + " | ---: |")
         for key in keys:
             med = {m: median(v) for m, v in data[key].items()}
             cells = [f"{med[m]:.1f}" if m in med else "—" for m in all_modes]
-            diff = (f"{(med['netkit'] - med['veth']) / med['veth'] * 100:+.1f}%"
-                    if "netkit" in med and med.get("veth") else "—")
-            print(f"| {key[0]} | {key[1]} | {key[2]} | " + " | ".join(cells) + f" | {diff} |")
+            diffs = [f"{(med[a] - med[b]) / med[b] * 100:+.1f}%" if a in med and med.get(b) else "—"
+                     for a, b in pairs]
+            spreads = [max(v) / min(v) for v in data[key].values() if min(v) > 0]
+            spread = f"{max(spreads):.2f}×" if spreads else "—"
+            print(f"| {key[0]} | {key[1]} | {key[2]} | " + " | ".join(cells)
+                  + "".join(f" | {d}" for d in diffs) + f" | {spread} |")
         print()
 
 
@@ -80,7 +92,7 @@ def sweep(args):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
 
-    data, (host, kernel) = load(args.directory)
+    data, (host, kernel), label = load(args.directory)
     series = defaultdict(dict)  # mode -> {x: values}
     for (workload, payload, conns, metric), modes in data.items():
         if workload != args.workload or metric != args.metric:
@@ -118,7 +130,7 @@ def sweep(args):
     axis.set_xticks(xs_all, [str(x) for x in xs_all])
     axis.set_ylabel(f"{args.metric} [{UNITS[args.metric]}]")
     axis.set_ylim(bottom=0)
-    axis.set_title(f"E2 / {args.workload} / same-vm ({fixed})\n"
+    axis.set_title(f"{label} / {args.workload} ({fixed})\n"
                    f"median of 10 runs, band = min–max · {kernel}", fontsize=10)
     axis.grid(alpha=0.25)
     axis.legend()
