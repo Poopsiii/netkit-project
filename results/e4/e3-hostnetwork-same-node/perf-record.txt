@@ -1,0 +1,4 @@
+THROUGHPUT=4351.72
+THROUGHPUT_UNITS=10^6bits/s
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 1.360 MB results/e4/e3-hostnetwork-same-node/perf.data (2030 samples) ]
