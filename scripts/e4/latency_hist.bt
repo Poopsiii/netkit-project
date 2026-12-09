@@ -1,8 +1,12 @@
 #!/usr/bin/env bpftrace
 
+// E2 only: measures the interval between two tracepoints using skbaddr.
+// Not validated as pure backlog queue latency.
+// Unmatched or reused skb addresses may affect pairing.
+
 BEGIN
 {
-    printf("E4 backlog latency histogram started\n");
+    printf("E4 exploratory netif_rx-to-netif_receive_skb interval\n");
     printf("Duration: 15 seconds\n");
     printf("Unit: microseconds\n");
 }
