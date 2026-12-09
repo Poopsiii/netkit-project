@@ -65,6 +65,58 @@ veth／netkit：[e5-cli] 10.202.1.2 ─ e5h ─[VM1 路由]═ 實驗網卡 ═[
 3. **vmxnet3 上 namespace 讓 STREAM 少約 10–14%**（veth −10.3%、netkit −14.3%，相對 host）。這是多一次路由轉送的成本，也是第二階段 BPF 想要省下的部分。
 4. **尚未解釋：e1000 的 host STREAM（2511）比 veth／netkit（約 3390）低。** 已驗證不是 GSO 造成：VM1 只開回 GSO（TSO 維持關閉）後，host 模式仍約 2476 Mbit/s。暫列為已知現象，建議請 D 在 e1000 host 與 veth 模式各錄一次 flamegraph 比對。
 
-### 第二階段：netkit 掛 BPF（待做）
+## 2026-12-05～12-07｜E5 第二階段：掛 BPF 直接轉送
 
-netkit 的優勢要搭配 BPF 才會出現：VM2 收包時在實體網卡 tc ingress 用 `bpf_redirect_peer` 直接送進 `e5-srv`，回程在 netkit peer 程式用 `bpf_redirect_neigh` 直接送往實體網卡，跳過 backlog 與 root ns 路由。veth 對照組在 veth host 端 tc ingress 掛相同邏輯。需以 libbpf 的 `bpf_program__attach_netkit` 掛載（Ubuntu 24.04 的 libbpf 1.3 已支援）。完成後兩張網卡各重跑一次 host／veth／netkit。
+環境與量測條件同第一階段（同兩台 VM、同四項調整）。五種模式在同一次開機中依序重跑，資料夾為 `dev-e1000-bpf`（12/5）與 `dev-vmxnet3-bpf`（12/7）。
+
+### BPF 程式
+
+`scripts/e5/bpf/e5_redirect.bpf.c`，由 `scripts/e5/bpf/e5_bpf`（libbpf 1.3）載入，`setup_e5.sh` 新增 `veth-bpf`、`netkit-bpf` 兩種模式：
+
+| 方向 | netkit-bpf | veth-bpf（對照組） |
+| --- | --- | --- |
+| 收包：網卡 → namespace | 網卡 tcx ingress，`bpf_redirect_peer` 直接送進 namespace | 同左 |
+| 發包：namespace → 網卡 | netkit peer 程式（`BPF_NETKIT_PEER`），`bpf_redirect_neigh` 直接交給網卡 | veth host 端 tcx ingress，`bpf_redirect_neigh`；封包須先經過 veth 的 backlog 才會到這裡 |
+
+veth-bpf 等同 Cilium 在 veth 模式下開啟 BPF host routing 的做法。只轉送目的地為對方 namespace 網段的 IPv4 封包，其他封包（ARP、IPv6 鄰居探索）走原本的路徑。兩種模式都先在單次試跑中以 ping 與封包計數確認流量確實走 BPF。
+
+### 證據：backlog 計數（e1000）
+
+`scripts/e5/backlog_e5.bt`（改寫自 D 的 E4 腳本）在 VM1 統計 10 秒內 e5h／e5c 進入 per-CPU backlog（`netif_rx`）的次數，期間跑一次 5 秒 TCP_RR。原始輸出見 [backlog.md](../results/e5/dev-e1000-bpf/backlog.md)。
+
+| 模式 | e5h（發包） | e5c（收包） | 合計 |
+| --- | ---: | ---: | ---: |
+| netkit | 13037 | 13035 | 26072 |
+| veth | 13363 | 13362 | 26725 |
+| veth-bpf | 13051 | 35 | 13086 |
+| netkit-bpf | 22 | 24 | 46 |
+
+不掛 BPF 時兩者收、發各進一次 backlog；veth-bpf 只省下收包方向；netkit-bpf 兩個方向都跳過（−99.8%）。這是論文「netkit 跳過 backlog」的直接證據，在跨 VM 的情境下同樣成立。
+
+### 結果
+
+![E5 BPF 對照](../figures/e5-nic-bpf-comparison.png)
+
+十次中位數，括號內為相對 host：
+
+| 網卡 | 指標 | host | veth | netkit | veth-bpf | netkit-bpf |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| e1000 | TCP_RR ops/s | 2611.7 | 2456.2（−6.0%） | 2491.0（−4.6%） | 2435.7（−6.7%） | 2518.6（−3.6%） |
+| e1000 | TCP_STREAM Mbit/s | 2454.6 | 3463.8（+41.1%） | 3435.6（+40.0%） | 2635.9（+7.4%） | 2476.7（+0.9%） |
+| vmxnet3 | TCP_RR ops/s | 13909.0 | 13224.1（−4.9%） | 13827.5（−0.6%） | 13956.8（+0.3%） | 13996.1（+0.6%） |
+| vmxnet3 | TCP_STREAM Mbit/s | 3917.3 | 3408.7（−13.0%） | 3467.1（−11.5%） | 3788.7（−3.3%） | 3829.7（−2.2%） |
+
+完整表格（含延遲、p99、CPU）見兩個資料夾的 `summary.md`。e1000 的 STREAM 有兩次異常低值（netkit 第 6 次 194.69、veth 第 5 次 1998.6），保留未重跑，中位數不受影響，但使該列的「最大／最小」達 17.91 倍。
+
+### 判讀
+
+1. **vmxnet3：BPF 幾乎消除 namespace 的成本。** STREAM 與 host 的差距由 11–13% 縮小到 2–3%，RR 回到 host 水準。這重現了論文「netkit 讓容器網路追上 host」的主張。
+2. **但這個改善主要來自 BPF 直接轉送，不是 netkit 本身。** veth-bpf 與 netkit-bpf 都接近 host：vmxnet3 上 netkit-bpf vs veth-bpf 為 STREAM +1.1%、RR +0.3%；e1000 上為 STREAM −6.0%、RR +3.4%，都在雜訊範圍內。backlog 計數顯示 netkit-bpf 比 veth-bpf 少進一半的 backlog，但在 VM 中單一連線的速度被虛擬網卡限制，這一半省下的時間量不出來。這回答了 proposal 的問題「虛擬網卡的成本是否蓋過 netkit 省下的時間」：在本實驗規模下，大致是。
+3. **e1000：掛 BPF 後 STREAM 也與 host 相同（+0.9%），但 host 本身比轉送路徑慢。** STREAM 的高低與經過 backlog 的次數同步：兩個方向都經過（veth、netkit）約 3450，只有發包經過（veth-bpf）2636，都不經過（netkit-bpf、host）約 2470。推測經過 backlog 讓 e1000 的送出延到 softirq 批次處理，降低模擬網卡的成本；尚未驗證，可請 D 以 flamegraph 比對 netkit 與 netkit-bpf。
+4. **網卡仍是最大的因素**：vmxnet3 的 RR 約為 e1000 的 5.3–5.7 倍，與第一階段相同。
+
+### 限制
+
+- 單一連線、綁單一 CPU；論文在 100G 實體網卡與多連線下量到的差距，在 VM 的虛擬網卡下無法重現其規模。
+- BPF 程式只處理 IPv4、/24 網段，用於量測，不是完整的 CNI 資料路徑。
+- 皆為開發資料，正式數據由 A 在量測機重跑。
