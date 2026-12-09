@@ -24,3 +24,8 @@ __pycache__/
 results/e4/**/*.data
 results/e4/**/*-perf.script
 results/e4/**/*-folded.txt
+
+# E5 local perf artifacts
+results/e5/**/*.data
+results/e5/**/*-perf.script
+results/e5/**/*-folded.txt
