@@ -91,3 +91,137 @@ Generate figures from statistics.csv:
 
 Only completed formal benchmark runs are included.
 Interrupted runs and preliminary tests are excluded.
+
+---
+
+## Official Benchmark Instructions (Member A)
+
+### 1. Purpose
+
+The existing results were collected on Member E's
+development machine for implementation verification.
+
+Member A should repeat all four configurations on
+the team's designated measurement machine to obtain
+the official experimental results.
+
+### 2. Environment
+
+- VMware Workstation
+- Ubuntu 24.04, Linux Kernel 6.8
+- K3s and Cilium
+- Same-node: 1 VM, 4 vCPU, 8 GB RAM
+- Cross-node: 2 VMs, 4 vCPU and 4 GB RAM each
+- Use the Kubernetes environment provided by Member C.
+- Keep the host plugged in and close background applications.
+- Use consistent VM and network settings when comparing
+  veth and netkit within the same topology.
+
+### 3. Download the Benchmark
+
+```bash
+cd ~/netkit-project
+git fetch origin
+git switch feature/e3-app-benchmark
+git pull --ff-only origin feature/e3-app-benchmark
+```
+
+### 4. Verify the Environment
+
+```bash
+export KUBECONFIG="$HOME/.kube/config"
+
+kubectl get nodes
+cilium status
+cilium config view | grep datapath-mode
+```
+
+Ensure all required nodes are Ready and Cilium is healthy.
+
+Switch to the corresponding Cilium datapath mode using
+Member C's environment setup or prepared snapshots
+before each benchmark.
+
+The benchmark script does not switch the datapath mode
+automatically.
+
+### 5. Run All Four Configurations
+
+Execute all commands on node1.
+
+#### Test 1: veth Same-node
+
+```bash
+bash scripts/e3/app-benchmark.sh veth node1 node1
+```
+
+#### Test 2: netkit Same-node
+
+```bash
+bash scripts/e3/app-benchmark.sh netkit node1 node1
+```
+
+#### Test 3: veth Cross-node
+
+```bash
+bash scripts/e3/app-benchmark.sh veth node1 node2
+```
+
+#### Test 4: netkit Cross-node
+
+```bash
+bash scripts/e3/app-benchmark.sh netkit node1 node2
+```
+
+Each configuration automatically performs:
+
+- NGINX HTTP benchmark: 10 repetitions
+- Redis SET benchmark: 10 repetitions
+- Redis GET benchmark: 10 repetitions
+
+Total: 4 configurations x 3 workloads x 10 repetitions
+= 120 benchmark runs.
+
+The script handles application deployment, warm-up,
+benchmark execution, result collection and cleanup.
+
+No manual NGINX or Redis deployment is required.
+
+### 6. Verify Completion
+
+Each benchmark should finish with a Completed message.
+
+Check the generated result directories:
+
+```bash
+ls -lt results/e3-app/
+```
+
+Each completed directory must contain:
+
+- wrk.csv
+- redis-set.csv
+- redis-get.csv
+- COMPLETE
+
+Keep all raw outputs and environment records.
+
+Exclude incomplete and preliminary runs.
+
+### 7. Deliverables to Member E
+
+Provide the four newly generated completed directories:
+
+- veth_same-node_*
+- netkit_same-node_*
+- veth_cross-node_*
+- netkit_cross-node_*
+
+Upload the new results to GitHub or send them directly
+to Member E.
+
+Do not overwrite the existing development results.
+
+Member E will calculate the official statistics,
+generate the figures and update the final presentation.
+
