@@ -1,0 +1,4 @@
+NAME         READY   STATUS    RESTARTS   AGE   IP            NODE    NOMINATED NODE   READINESS GATES
+app-client   2/2     Running   0          10m   10.42.0.21    node1   <none>           <none>
+nginx        1/1     Running   0          10m   10.42.1.45    node2   <none>           <none>
+redis        1/1     Running   0          10m   10.42.1.121   node2   <none>           <none>

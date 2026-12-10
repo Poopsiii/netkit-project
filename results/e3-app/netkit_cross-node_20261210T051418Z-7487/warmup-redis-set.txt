@@ -1,0 +1,3 @@
+rate_ops_s,9174.310000
+latency_mean_us,7588.000000
+latency_p99_us,19071.000000
