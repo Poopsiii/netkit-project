@@ -1,0 +1,12 @@
+Attaching 3 probes...
+READY: whole-VM netif_rx counts by device, 15 seconds
+
+
+@by_device[cilium]: 2
+@by_device[lxc_health]: 2
+@by_device[lxcd1bcf2c171f2]: 3
+@by_device[lxc594e1c26f123]: 19
+@by_device[lxc07993d436e9b]: 42
+@by_device[lxc423050d741a6]: 141
+@by_device[eth0]: 238
+@by_device[lo]: 845

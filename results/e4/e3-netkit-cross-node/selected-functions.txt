@@ -1,0 +1,6 @@
+    31.70%     0.05%  [k] __dev_queue_xmit                                                                                  -      -
+    29.12%     0.40%  [k] netkit_xmit                                                                                       -      -
+    27.63%     0.00%  [k] __bpf_redirect_neigh                                                                              -      -
+    26.88%    25.50%  [k] e1000_xmit_frame                                                                                  -      -
+    20.39%     0.05%  [k] net_rx_action                                                                                     -      -
+     0.15%     0.00%  [k] process_backlog                                                                                   -      -

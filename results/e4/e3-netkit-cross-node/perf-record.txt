@@ -1,0 +1,4 @@
+THROUGHPUT=1292.18
+THROUGHPUT_UNITS=10^6bits/s
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 1.452 MB results/e4/e3-netkit-cross-node/perf.data (2016 samples) ]
