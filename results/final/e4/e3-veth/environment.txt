@@ -1,0 +1,7 @@
+2026-12-10T23:09:42+08:00
+6.8.0-151-generic
+NAME                STATUS   ROLES           AGE   VERSION        INTERNAL-IP      EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+netkit-e3-agent     Ready    <none>          21h   v1.37.2+k3s1   192.168.88.131   <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+netkit-vmware20-1   Ready    control-plane   21h   v1.37.2+k3s1   192.168.88.132   <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+41fee1f99f9276008b7cd112fca19dc3ea84ac32
+2026-12-10T23:12:40+08:00

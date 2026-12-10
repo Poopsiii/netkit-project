@@ -1,0 +1,18 @@
+Attaching 3 probes...
+E4 backlog baseline started
+Duration: 15 seconds
+netif_rx is used as the backlog enqueue indicator
+
+=== backlog result ===
+@by_device[e2h2]: 73118
+@by_device[e2c2]: 73122
+@by_device[e2c1]: 73125
+@by_device[e2h1]: 73128
+@total: 292493
+
+
+@by_device[e2h2]: 73118
+@by_device[e2c2]: 73122
+@by_device[e2c1]: 73125
+@by_device[e2h1]: 73128
+@total: 292493

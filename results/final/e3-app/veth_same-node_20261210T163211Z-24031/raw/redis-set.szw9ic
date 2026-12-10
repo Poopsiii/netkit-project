@@ -1,0 +1,2 @@
+"test","rps","avg_latency_ms","min_latency_ms","p50_latency_ms","p95_latency_ms","p99_latency_ms","max_latency_ms"
+"SET e3bench:key 0000000000000000000000000000000000000000000000000000000000000000","5646.85","9.172","3.344","8.879","11.127","14.047","22.975"

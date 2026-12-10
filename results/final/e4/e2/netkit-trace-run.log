@@ -1,0 +1,15 @@
+mode=netkit
+output=/home/netkit/netkit-e4-preflight/e4-e2-formal.Kzf8DV
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.132 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.040 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.072 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2026ms
+rtt min/avg/max/mdev = 0.040/0.081/0.132/0.038 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+Running backlog baseline...
+Running latency histogram...
+Completed netkit

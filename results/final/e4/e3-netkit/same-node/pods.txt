@@ -1,0 +1,3 @@
+NAME             READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+netperf-client   1/1     Running   0          1s    10.42.1.35   netkit-vmware20-1   <none>           <none>
+netperf-server   1/1     Running   0          1s    10.42.1.83   netkit-vmware20-1   <none>           <none>

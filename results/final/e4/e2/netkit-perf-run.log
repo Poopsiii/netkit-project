@@ -1,0 +1,14 @@
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.154 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.083 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.055 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2053ms
+rtt min/avg/max/mdev = 0.055/0.097/0.154/0.041 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+Recording netkit for 15 seconds...
+[ perf record: Woken up 10 times to write data ]
+[ perf record: Captured and wrote 2.917 MB /home/netkit/netkit-e4-preflight/e4-e2-formal.Kzf8DV/netkit-perf.data (2509 samples) ]
+Created /home/netkit/netkit-e4-preflight/e4-e2-formal.Kzf8DV/netkit-flamegraph.svg

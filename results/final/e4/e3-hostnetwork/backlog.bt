@@ -1,0 +1,3 @@
+BEGIN { printf("READY\n"); }
+tracepoint:net:netif_rx { @by_device[str(args->name)] = count(); }
+interval:s:15 { exit(); }

@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: netperf-client
+  namespace: e3-netperf
+spec:
+  nodeName: "netkit-vmware20-1"
+  hostNetwork: false
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  containers:
+    - name: client
+      image: docker.io/library/debian@sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f
+      command: ["/bin/sleep", "infinity"]
+      securityContext:
+        runAsUser: 65534
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+      volumeMounts:
+        - name: tools
+          mountPath: /opt/netperf
+          readOnly: true
+  volumes:
+    - name: tools
+      configMap:
+        name: netperf-270-amd64
+        defaultMode: 365
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: netperf-server
+  namespace: e3-netperf
+spec:
+  nodeName: "netkit-vmware20-1"
+  hostNetwork: false
+  automountServiceAccountToken: false
+  restartPolicy: Never
+  containers:
+    - name: server
+      image: docker.io/library/debian@sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f
+      command: ["/opt/netperf/netserver", "-D", "-4", "-p", "22065"]
+      securityContext:
+        runAsUser: 65534
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+      volumeMounts:
+        - name: tools
+          mountPath: /opt/netperf
+          readOnly: true
+  volumes:
+    - name: tools
+      configMap:
+        name: netperf-270-amd64
+        defaultMode: 365

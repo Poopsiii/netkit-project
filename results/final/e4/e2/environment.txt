@@ -1,0 +1,17 @@
+2026-12-10T22:53:48+08:00
+netkit-VMware20-1
+6.8.0-151-generic
+4
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       1.0Gi       5.8Gi        34Mi       1.2Gi       6.7Gi
+Swap:          4.0Gi          0B       4.0Gi
+bpftrace v0.20.2
+perf version 6.8.12
+project_commit=1244bea3b1ae2003f8ee033ddd371b1cad80d78f
+41fee1f99f9276008b7cd112fca19dc3ea84ac32
+c9d50db6919e71247f5b1f09848c585ad2062e399a7b40207542062091750e4a  scripts/e4/run_e4_smoke.sh
+6e6743f5268b5e3574d7276238e0fee21eed7768a8991bfd4d960e717f3ea1da  scripts/e4/capture_flamegraph.sh
+f57134d5843ade9a42e8ec1cd5cd7d48ca9a91cd47d2ae440e8a1a938e55f9d2  scripts/e4/backlog_count.bt
+53c4d08a24f6f36c837be8dec7e05e200105a9ae533f7ff1e06220db1dc87b96  scripts/e4/latency_hist.bt
+ab1391db4a06e48ace4c5c1e34c6e6dd337ed11f5a5341739e186e45dc2c6ef6  scripts/e2/setup_netns.sh
+2026-12-10T22:55:33+08:00

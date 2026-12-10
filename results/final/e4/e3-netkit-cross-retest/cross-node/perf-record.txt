@@ -1,0 +1,2 @@
+[ perf record: Woken up 3 times to write data ]
+[ perf record: Captured and wrote 1.864 MB /home/netkit/netkit-e4-e3/netkit-cross-retest.bHuzBe/cross-node/perf.data (5940 samples) ]

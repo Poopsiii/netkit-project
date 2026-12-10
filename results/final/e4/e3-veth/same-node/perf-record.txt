@@ -1,0 +1,2 @@
+[ perf record: Woken up 3 times to write data ]
+[ perf record: Captured and wrote 1.967 MB /home/netkit/netkit-e4-e3/veth.wB50a5/same-node/perf.data (5942 samples) ]

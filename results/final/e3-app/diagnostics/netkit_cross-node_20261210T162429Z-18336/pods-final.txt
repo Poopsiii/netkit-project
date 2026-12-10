@@ -1,0 +1,4 @@
+NAME         READY   STATUS    RESTARTS   AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+app-client   2/2     Running   0          48s   10.42.1.240   netkit-vmware20-1   <none>           <none>
+nginx        1/1     Running   0          48s   10.42.0.87    netkit-e3-agent     <none>           <none>
+redis        1/1     Running   0          48s   10.42.0.184   netkit-e3-agent     <none>           <none>

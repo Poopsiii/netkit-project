@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+spec:
+  nodeName: "netkit-e3-agent"
+  containers:
+  - name: nginx
+    image: nginx:1.28-alpine
+    readinessProbe:
+      httpGet: {path: /, port: 80}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: redis
+spec:
+  nodeName: "netkit-e3-agent"
+  containers:
+  - name: redis
+    image: redis:7.2-alpine
+    args: ["redis-server", "--save", "", "--appendonly", "no"]
+    readinessProbe:
+      exec: {command: ["redis-cli", "ping"]}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-client
+spec:
+  nodeName: "netkit-vmware20-1"
+  containers:
+  - name: wrk
+    image: debian:bookworm-slim
+    command: ["sh", "-ec"]
+    args: ["apt-get update && apt-get install -y --no-install-recommends wrk && touch /tmp/ready && exec sleep infinity"]
+    readinessProbe:
+      exec: {command: ["test", "-f", "/tmp/ready"]}
+  - name: redis
+    image: redis:7.2-alpine
+    command: ["sleep", "2147483647"]

@@ -1,0 +1,9 @@
+Attaching 3 probes...
+READY
+
+
+@by_device[lxc_health]: 1
+@by_device[cilium]: 1
+@by_device[lxca2e919c146a6]: 5
+@by_device[eth0]: 7
+@by_device[lo]: 572

@@ -85,3 +85,43 @@ AI 使用與修正記錄見 [AI_USAGE.md](../AI_USAGE.md)。
 - 依成員 A 決定發布 [E2 正式結果](../results/final/e2/README.md)，保留 72 份原始 CSV，單組補跑與三模式對照一併另存。原始 veth TCP_STREAM／4096 B／單連線第 1 次與待機重疊，僅從摘要與圖表排除，該組有效樣本為 9 次。
 - VM IP 從 `192.168.88.131` 改為 `192.168.88.132`。透過 VMware 查得新 IP，沿用已驗證的 SSH 主機金鑰重新連線，在原 VM 重建摘要及三張圖，並比對 72 份原始 CSV 的 SHA-256。以預設參數確認仍可產出含全部樣本的摘要，並驗證不存在的排除項目會中止。
 - 在 [專案首頁](../README.md#目前進度與交接)列出各成員交接事項。
+
+## 2026-12-10｜E1-4 E4 量測前確認
+
+- 在主 VM 的 Linux `6.8.0-151-generic` 上，用 veth 和 netkit 分別跑 E2 TCP_RR 短測。由 A 在 VM 終端機授權 sudo，以獨立 PID 命名空間執行 D 的腳本，保留 VM 原有的 netserver。
+- 兩種模式都有指定介面的 `netif_rx` 計數、hook 間隔直方圖與 perf 火焰圖。VM 內的輸出位於 `~/netkit-e4-preflight/e4-smoke.6eKMYk` 和 `~/netkit-e4-preflight/e4-flame.8NiwuC`，均有完成標記。確認測試用網路拓撲已清理，原有 netserver 仍執行。
+- VM 原本缺少 FlameGraph，已安裝在 `~/FlameGraph`，版本為 `41fee1f99f9276008b7cd112fca19dc3ea84ac32`。本輪只驗證工具與執行流程。hook 間隔含其他處理時間，尚不能當成純 backlog 排隊延遲。
+
+## 2026-12-10｜E1-4 E4 的 E2 正式追蹤
+
+- 台北時間 22:53:48 至 22:55:33，於主 VM 分別用 veth 和 netkit 跑 TCP_RR 64 B 正式追蹤。Windows 系統事件未顯示該時段有待機。原始輸出、環境紀錄、perf 取樣和 SVG 共 26 份，已傳回 `results/final/e4/e2/` 並逐檔核對 SHA-256。
+- veth／netkit 的指定介面 `netif_rx` 計數為 292493／277592，同次交易率為 7309.28／6937.22 筆每秒，按實際量測時間換算皆約每筆交易 4 次。兩種模式皆取得 hook 間隔直方圖和 SVG 火焰圖。原有 netserver 保留，測試用拓撲已清理。E3 的正式追蹤另行進行。
+
+## 2026-12-10｜E1-4 E4 的 E3 veth 追蹤
+
+- 經 A 同意正常關閉兩台 VM，分別保存 `E4-before-veth-switch-20261210-230311`，再切回成對的 E3 veth 快照。Agent 恢復後 K3s 更新租約逾時，正常重啟後兩節點及 Cilium 均就緒。
+- 台北時間 23:09:42 至 23:12:40，完成同節點、跨節點 veth 的 TCP_STREAM 1024 B 追蹤，沒有記錄到 Windows 待機事件。依 Pod 的 `iflink` 找到主 VM 的對應介面，負載時共觀測到 146445／70658 次 `netif_rx`。這是指定介面的事件計數，perf 使用獨立負載量測。
+- 31 份原始輸出已備份到 `results/final/e4/e3-veth/` 並核對 SHA-256，另保存執行腳本。量測用 Pod 已清理。
+
+## 2026-12-10｜E1-4 E4 的 E3 netkit 追蹤與核心差異
+
+- 主 VM 正常關機時等待 Ubuntu 自動更新。兩台關機後分別保存 `E4-before-netkit-switch-20261210-232126`，再切至成對的 E3 netkit 快照。
+- 台北時間 23:28:04 至 23:30:49 完成 netkit 同節點與跨節點 TCP_STREAM 1024 B 追蹤。無 Windows 待機事件，31 份原始產物已存於 `results/final/e4/e3-netkit/` 並比對 SHA-256。兩輪追蹤均對應到 netkit 客戶端的主機介面。
+- 驗收發現 Agent 使用 `6.8.0-155-generic`，veth 時兩台皆為 `6.8.0-151-generic`。同節點的兩個測試 Pod 都在 `6.8.0-151-generic` 的主 VM；跨節點批次先保留供追查，待 Agent 切回 `6.8.0-151-generic` 後補跑。
+- 由 A 在 Agent 授權 GRUB 單次開機，確認兩端均以 `6.8.0-151-generic` 執行。23:41:19 至 23:42:42 只補跑 netkit 跨節點，沒有 Windows 待機事件。客戶端對應主機介面的閒置／負載 `netif_rx` 計數為 5／1，perf 取得 5940 筆樣本。17 份原始產物已核對 SHA-256，詳見 [E4 追蹤紀錄](../results/final/e4/README.md)。
+
+## 2026-12-11｜E1-4 E4 的 E3 hostNetwork 對照
+
+- 00:04:42 至 00:07:23 在現有 Cilium netkit 叢集跑 hostNetwork 同節點與跨節點。兩端皆為 `6.8.0-151-generic`。核對同節點走 `lo`、跨節點走 `enp0s17`，兩組均有計數和 SVG。
+- 確認 Windows 無待機紀錄，測試 Pod 已清理，31 份原始檔備份至 `results/final/e4/e3-hostnetwork/` 並逐檔核對 SHA-256。這一輪完成 A 負責的 E4 正式追蹤及驗收。
+
+## 2026-12-11｜E1-4 E3.5 應用層正式量測
+
+- 抓取 PR #12 的 `16a1713`，核對四組開發資料各包含 NGINX、Redis SET、Redis GET 各 10 次。正式量測使用同一版腳本，在 VM 的獨立目錄執行。
+- 初次部署漏帶共用的 `scripts/bench_csv.py`，同節點只完成暖機。已補上同版本工具並重新啟動，未完成批次保留於 VM 紀錄，未列入正式結果。
+- 固定 NGINX 每次 30 秒、2 threads、100 連線，Redis 每次 100000 請求。netkit 與 veth 同節點各完成 NGINX、Redis SET、Redis GET 各 10 次，每組 44 份檔案已備份並核對 SHA-256。
+- 切至 veth 前保存兩台 VM 的快照。veth 首次服務啟動因相對路徑失敗，改用完整路徑。Agent 還原後曾變成 NotReady，Cilium 就緒檢查逾時；正常重啟 Agent 並確認兩節點、兩個 Cilium Pod 就緒後才量測。
+- netkit 與 veth 跨節點各嘗試兩次，均於首輪 NGINX 出現請求逾時而停止，尚未進入跨節點 Redis。四批逾時分別為 225、104、100、100，沒有記錄到該時段 Windows 待機。原始輸出與環境紀錄存到 `results/final/e3-app/diagnostics/`。跨節點正式量測未完成。
+- 在 veth 跨節點相同 Pod 上各做一次 30 秒 NGINX 診斷。100 連線原條件再次有 100 次逾時；25 連線及維持 100 連線但將 wrk 逾時延長至 5 秒，均未報 socket errors。後者 p99 為 2.16 秒；這些結果尚不足以定位原因。七份診斷檔已核對 SHA-256，另存於 `results/final/e3-app/diagnostics/veth-cross-diag.NTM09I/`。
+- 切回 netkit 後發現 Agent 自動啟動到 `6.8.0-155`，由 A 授權一次重啟對齊 `6.8.0-151`。短測背景服務隨 Ubuntu 使用者工作階段結束，改以保持 SSH 連線的方式執行。25 連線的兩次 netkit NGINX 短測都未回報 socket 錯誤，七份原始檔已核對雜湊。
+- netkit 與 veth 跨節點均以 25 連線完成 NGINX、Redis SET、Redis GET 各十次。切回 veth 前保存兩台 netkit 快照，驗證 veth 環境兩台仍為 `6.8.0-151`。兩份跨節點產物各 45 檔，已比對 SHA-256，量測期間無 Windows 待機事件。加上先前 100 連線的兩個同節點批次，共四組、120 次。[E3.5 正式量測紀錄](../results/final/e3-app/README.md)
