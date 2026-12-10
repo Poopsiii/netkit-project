@@ -1,0 +1,6 @@
+2026-12-10T11:54:19+08:00
+6.8.0-151-generic
+4
+MemTotal:        8131240 kB
+Netperf version 2.7.0
+baseline: veth, TCP_STREAM, 4096 B, 1 connection, 10 seconds, 10 repetitions
