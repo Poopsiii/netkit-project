@@ -28,3 +28,7 @@
 | 2026-12-07 | C／E3-4 | ChatGPT | 協助 netperf Pod 範本、部署腳本及 adapter 設計 | 固定工具版本與映像 digest、加入 SHA-256 驗證、使用非 root Pod、統一輸出 metric,value | 在開發 VM 執行 netperf smoke test，確認共用 runner 可產生 CSV |
 | 2026-12-07 | C／E3-4 | ChatGPT | 協助測試矩陣及 CSV 驗收 | 區分 hostNetwork、veth、netkit 與同節點、跨節點拓撲；修正 AI 提供的終端機及工作目錄錯誤 | 實際確認 hostNetwork 與 netkit 共 12 份 CSV、400 筆量測紀錄，欄位及抽樣數值符合規格 |
 | 2026-12-07 | C／E3-4 | ChatGPT | 協助文件整理、Git 交付及量測限制說明 | 保留共用 runner，區分開發測試與正式量測，註明 CPU 統計範圍與單連線限制 | 確認測試工具 commit 842f550 已 push 至獨立分支，文件與 PR 另行交付 |
+| 2026-12-09 | A／E1-4 | OpenAI Codex | 在指定量測機的 VM 驗證 E2 執行流程 | 因先前暫存金鑰已不存在，經成員 A 授權新公鑰恢復 SSH。短測只停止本次啟動的 netserver，保留原本的服務 | 目標 VM 三種拓撲各十次 TCP_STREAM 短測成功，三份 CSV 與圖已生成。唯讀查到 VMware Monitor Mode 為 ULM |
+| 2026-12-09 | A／E1-4 | OpenAI Codex | 啟動並監看 E2 正式量測 | 在 ULM 環境以獨立 PID 命名空間執行組員腳本，避免清理程序影響 VM 原有 netserver | 在目標 VM 驗收 72 份 CSV、每組十次，無失敗，生成三張圖。傳回本機後核對 77 份檔案的 SHA-256 |
+| 2026-12-09 | A／E1-4 E3 | OpenAI Codex | 在指定量測機部署並驗證 E3 單節點流程 | 使用 C 的固定版本與 Pod／netperf 腳本。保留安裝 Cilium 前的基準快照，分開部署不同模式 | 核對 Cilium 模式與 netkit 測試 Pod 的核心裝置。veth、hostNetwork、netkit 各完成十次同節點短測，CSV 與 VM 原檔雜湊一致 |
+| 2026-12-10 | A／E1-4 E3 | OpenAI Codex | 在指定量測機執行 E3 正式矩陣、驗收並補跑高波動組別 | 排除與 Windows 待機重疊的批次，對 TCP_CRR 加入 65 秒間隔。保留三種跨節點 TCP_STREAM 的原始與補跑資料，標記吞吐排名的限制 | 在 VM 驗證 18 組各十次並生成 20 張圖。補跑三組各十次，未遇新待機但仍有明顯波動 |

@@ -1,0 +1,24 @@
+started_utc=2026-12-09T19:02:41Z
+git_commit=6756e2f
+vmware_monitor_mode=ULM
+vm_configuration=4vCPU/4GB/e1000/NAT-each
+cluster_datapath=netkit
+k3s=v1.37.2+k3s1
+cilium=1.20.5
+netperf=2.7.0
+duration_seconds=10
+repetitions=10
+measured_cpu_node=netkit-vmware20-1
+NAME                STATUS   ROLES           AGE    VERSION        INTERNAL-IP      EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+netkit-e3-agent     Ready    <none>          109m   v1.37.2+k3s1   192.168.88.131   <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+netkit-vmware20-1   Ready    control-plane   110m   v1.37.2+k3s1   192.168.88.132   <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+tcp_crr_cooldown_seconds=65
+===== netkit same-node =====
+NAME             READY   STATUS    RESTARTS   AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+netperf-client   1/1     Running   0          14s   10.42.1.143   netkit-vmware20-1   <none>           <none>
+netperf-server   1/1     Running   0          14s   10.42.1.131   netkit-vmware20-1   <none>           <none>
+===== netkit cross-node =====
+NAME             READY   STATUS    RESTARTS   AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+netperf-client   1/1     Running   0          11s   10.42.1.149   netkit-vmware20-1   <none>           <none>
+netperf-server   1/1     Running   0          11s   10.42.0.225   netkit-e3-agent     <none>           <none>
+finished_utc=2026-12-09T19:37:31Z

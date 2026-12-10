@@ -1,0 +1,9 @@
+2026-12-10T09:57:20+08:00
+6.8.0-151-generic
+NAME                STATUS   ROLES           AGE   VERSION        INTERNAL-IP      EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+netkit-e3-agent     Ready    <none>          8h    v1.37.2+k3s1   192.168.88.131   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1
+netkit-vmware20-1   Ready    control-plane   8h    v1.37.2+k3s1   192.168.88.132   <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+NAME             READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+netperf-client   1/1     Running   0          2s    10.42.1.90   netkit-vmware20-1   <none>           <none>
+netperf-server   1/1     Running   0          2s    10.42.0.3    netkit-e3-agent     <none>           <none>
+2026-12-10T09:59:50+08:00

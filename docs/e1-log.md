@@ -39,3 +39,37 @@ AI 使用與修正記錄見 [AI_USAGE.md](../AI_USAGE.md)。
 - 建立 `run_bench.sh`、CSV 欄位規格與 `plot.py`。選擇每個指標一列，讓吞吐量、延遲、CPU 與事件計數可以共用一份格式。跨十次的 p99 採 nearest-rank 法。
 - 在 Ubuntu 24.04 VMware 專題 VM（`6.8.0-151-generic`）執行 iperf3 loopback 十次，每次一秒。產生 [實測 CSV](../results/e1-smoke/loopback.csv) 和 [範例圖](../figures/e1-smoke-loopback.png)。這些數據供框架驗證，正式量測另行執行。
 - 在同一 VM 用回傳非零狀態的命令驗證失敗時不發布 CSV；用只保留九次的驗證資料確認繪圖會拒絕不完整批次。
+
+## 2026-12-09｜E1-4 量測機與 E2 短測
+
+- 成員 A 指定自己的 Windows 電腦作為正式量測機。原暫存 SSH 私鑰已不存在，由成員 A 在專題 VM 授權本次公鑰後恢復 SSH，並把提交 `6756e2f` 傳到 VM 的獨立目錄。
+- 目標 VM 核心為 `6.8.0-151-generic`，配置 4 vCPU，客體可見約 7.8 GiB RAM。有 netperf、netserver 和 `ip-netkit`。VMware 顯示只執行一台 VM。
+- 使用 B 的拓撲與 netperf adapter，在 loopback、veth、netkit 各執行十次 TCP_STREAM，每次 1 秒，1024 B、單連線。三份 CSV 各有 20 筆指標列，繪圖確認各模式都有 10 次。短測資料留在 VM 的 `results/e2/e14-smoke-NiCQ0K/`，未納入正式數據。
+- 短測只停止自行啟動的 netserver，保留 VM 原有的程序。確認 E2 的暫用命名空間已清除，IPv4 forwarding 恢復原值。
+- 唯讀查核 Windows 電源計畫為 Performance，VMware 記錄顯示 `Monitor Mode: ULM`。這與 E5 的正式量測條件不符。成員 A 同意先在現況執行 E2。
+- 19:52（台灣時間）啟動 E2 正式量測。開跑前確認主機接電、只開一台 VM。使用獨立 PID 命名空間限制 E2 腳本的 netserver 清理範圍，並啟用執行結束後的 CSV 驗收及繪圖。確認第一個案例完成十次並寫出 CSV，下一個案例已開始。完整矩陣仍在背景執行。
+- 22:08:58（台灣時間）完成 E2 正式量測、CSV 驗收及繪圖，從啟動至完成為 2 小時 16 分 45 秒。三種模式各 24 個案例、每組十次，共 72 份 CSV，失敗清單為空。已把 CSV、三張圖、摘要和環境紀錄取回本機 `results/final/e2/`，VM 與本機的 77 份檔案 SHA-256 全數一致。
+- 12/10 上傳前補查 Windows 事件，發現 12/09 20:42:58 至 20:43:00 因闔蓋進入 Modern Standby，與 `veth_TCP_STREAM_4096B_1c.csv` 第一次量測重疊。保留 E2 本機原檔，待該批重跑和重新出圖後再發布。
+
+## 2026-12-09｜E1-4 E3 單節點短測
+
+- 確認專題 VM 尚未安裝 K3s。依 C 的交接安裝 K3s `v1.37.2+k3s1`，下載並核對 Cilium CLI `v0.20.3`。建立裝 K3s 前及裝 Cilium 前的 VMware 快照。
+- 部署 Cilium `1.20.5` veth，確認實際 datapath 顯示 `veth` 且節點為 Ready。使用 C 的 netperf Pod 和 adapter，在同節點分別以 veth、hostNetwork 做 TCP_STREAM 1024 B 單連線短測，每個模式十次、每次三秒。共用工具產生兩份 CSV 與比較圖，歸類為短測。
+- 保存 veth 快照，還原到共同 K3s 基準後另裝 Cilium netkit。以兩個測試 Pod 的 `eth0/iflink` 對應 host ifindex 36、38，驗證皆為 netkit L3。netkit 同條件短測完成十次，CSV 有 20 筆指標列。三種模式的短測輸出均已備份到本機 `results/e3/`，雜湊與 VM 原檔一致。
+- 進入雙節點準備。VMware 拒絕從帶有開機狀態的快照直接複製第二台 VM，改先保存已驗證的 netkit 環境，再把安裝 K3s 前的基準正常關機後作為複製來源。
+- 正常關機後成功建立獨立的完整副本 `netkit-e3-agent`。Server 與 Agent 各配置 4 vCPU、4 GB RAM。Agent 第一次啟動時網卡不連線，待更新主機名稱和複製來的系統識別再加入叢集。
+
+## 2026-12-10｜E1-4 E3 雙節點準備
+
+- 自動審查因使用額度用盡而未執行第一次共享資料夾設定。恢復後確認四個快照、E2 正式 CSV 和三種 E3 單節點短測資料仍在。
+- 透過 VMware 唯讀共享資料夾提供 Agent 身分設定腳本，由成員 A 在 Agent 桌面執行。重新接上 NAT 並重啟後，透過 DHCP 與 SSH 確認兩台 VM 有不同 MAC、主機名稱與 IP。Agent 為 `192.168.88.131`，Server 為 `192.168.88.132`，兩台皆使用 Linux `6.8.0-151-generic`。
+- Server 桌面黑畫面時 SSH 仍可用，安裝在等 sudo。依成員 A 指示正常重啟，登入後重新啟動安裝。K3s API 通過就緒檢查，Agent 透過短效憑證加入。兩台雙向 ICMP 通過，Server 列出兩個節點，兩台均以 e1000／NAT、4 vCPU、4 GB 配置運行。
+- 保存兩台尚未部署 Cilium 的基準快照，以目前 Server IP 覆寫組員環境的 Cilium API 位址。Cilium veth 部署後，兩台節點與 DaemonSet 均就緒。正式矩陣為三種模式 × 同／跨節點 × 三種 workload，每組十次、每次 10 秒，固定單連線。TCP_STREAM 為 1024 B，TCP_RR／TCP_CRR 的 request 和 response 各 64 B。
+- hostNetwork 同節點 TCP_CRR 初次批次在第六次遇到 K3s API 逾時。K3s 恢復後，使用既有 kubeconfig 執行 VM 內腳本副本，並在每次 TCP_CRR 後等待 65 秒。重試完成同節點 TCP_CRR，未把失敗批次寫入正式 CSV。
+- Windows 事件顯示 01:44:25 至 01:47:04 進入 Modern Standby，與 hostNetwork 跨節點 TCP_RR／TCP_CRR 重疊。保留四份未重疊的正式 CSV，將重疊資料與部份執行紀錄移出正式資料夾。啟用量測期間的暫時防睡眠請求，跨節點 TCP_RR 已補跑完成。
+- 01:56:29 至 02:01:44 再次出現 Modern Standby。保留已重跑且時間未重疊的 TCP_RR，另存當時進行中的跨節點 TCP_CRR 紀錄。暫時同時要求 Windows 保留螢幕與系統喚醒後，重新量測該組並完成 hostNetwork 的六個條件。
+- 約 02:53 完成雙節點 veth 叢集下的 hostNetwork 與 veth 共十二組正式量測。確認每組十次，CSV 與環境紀錄傳回本機的雜湊一致。Windows 事件記錄未顯示 02:04 之後有新的待機。
+- netkit 六組在約 03:37 完成。早上重啟 VM 後核對完成標記，在 Server 驗收全部十八組、共 180 次，產生 20 張比較圖。核對 02:04 至完成期間未出現新的 Windows 待機事件。
+- 複查發現跨節點 veth TCP_STREAM 波動約 14.3 倍，未確認原因，保留原始十次資料並標記待重跑。另修正摘要中文標題的字元編碼；原始 CSV 與圖表未改動。
+- 進一步複查發現 hostNetwork 與 netkit 的跨節點 TCP_STREAM 也大幅波動。保持相同測試條件，切換成對快照後補跑三種模式，各十次。veth 快照還原後 Agent 的 K3s 連線逾時，正常重啟 Agent 後恢復 Ready；補跑在叢集就緒後才開始。
+- 補跑 CSV 與 VM 原檔雜湊一致，當時 Windows 無待機事件，三種模式仍有波動。保留兩批資料，在 [E3 正式結果](../results/final/e3/README.md) 註記該吞吐比較的限制。依成員 A 指示發布 E3。E2 仍待補跑受待機影響的一組。E4、E5 與 E3.5 正式量測仍待進行。
