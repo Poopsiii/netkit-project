@@ -1,0 +1,4 @@
+THROUGHPUT=547.64
+THROUGHPUT_UNITS=10^6bits/s
+[ perf record: Woken up 2 times to write data ]
+[ perf record: Captured and wrote 1.460 MB results/e4/e3-veth-cross-node/perf.data (2033 samples) ]

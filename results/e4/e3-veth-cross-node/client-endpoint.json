@@ -1,0 +1,204 @@
+{
+  "id": 1434,
+  "spec": {
+    "label-configuration": {},
+    "options": {
+      "Debug": "Disabled",
+      "DebugLB": "Disabled",
+      "DebugPolicy": "Disabled",
+      "DropNotification": "Enabled",
+      "MonitorAggregationLevel": "Medium",
+      "PolicyAuditMode": "Disabled",
+      "PolicyVerdictNotification": "Enabled",
+      "SourceIPVerification": "Enabled",
+      "TraceNotification": "Enabled"
+    }
+  },
+  "status": {
+    "controllers": [
+      {
+        "configuration": {
+          "error-retry": true,
+          "error-retry-base": "2s",
+          "interval": "1s"
+        },
+        "name": "endpoint-1434-regeneration-recovery",
+        "status": {
+          "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+          "last-success-timestamp": "0001-01-01T00:00:00.000Z"
+        },
+        "uuid": "1f74ab53-d407-495b-8fac-b8913dcfab8e"
+      },
+      {
+        "configuration": {
+          "error-retry": true,
+          "interval": "5m0s"
+        },
+        "name": "resolve-identity-1434",
+        "status": {
+          "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+          "last-success-timestamp": "2026-12-10T10:47:26.881Z",
+          "success-count": 1
+        },
+        "uuid": "5f32b96b-e45c-4daf-b226-68affdc181ef"
+      },
+      {
+        "configuration": {
+          "error-retry": true
+        },
+        "name": "resolve-labels-e3-netperf/netperf-client",
+        "status": {
+          "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+          "last-success-timestamp": "2026-12-10T10:47:26.880Z",
+          "success-count": 1
+        },
+        "uuid": "26729715-514a-4722-adea-a308a203627a"
+      },
+      {
+        "configuration": {
+          "error-retry": true,
+          "interval": "15m0s"
+        },
+        "name": "sync-policymap-1434",
+        "status": {
+          "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+          "last-success-timestamp": "2026-12-10T10:47:27.018Z",
+          "success-count": 1
+        },
+        "uuid": "4d5bdf7a-9bab-43f1-b83c-1b1641b45aab"
+      },
+      {
+        "configuration": {
+          "error-retry": true,
+          "interval": "10s"
+        },
+        "name": "sync-to-k8s-ciliumendpoint (1434)",
+        "status": {
+          "last-failure-timestamp": "0001-01-01T00:00:00.000Z",
+          "last-success-timestamp": "2026-12-10T10:51:26.934Z",
+          "success-count": 26
+        },
+        "uuid": "a13d8f01-b8bd-4b9f-b9b6-6acf67ace9db"
+      }
+    ],
+    "external-identifiers": {
+      "cni-attachment-id": "76c982a7ee7c27c0340a5cf55ba083786e812b99dc97b1cd50c9dda16dd0660c:eth0"
+    },
+    "health": {
+      "bpf": "OK",
+      "connected": true,
+      "overallHealth": "OK",
+      "policy": "OK"
+    },
+    "identity": {
+      "id": 52119,
+      "labels": [
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=e3-netperf",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=e3-netperf"
+      ]
+    },
+    "labels": {
+      "realized": {},
+      "security-relevant": [
+        "k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name=e3-netperf",
+        "k8s:io.cilium.k8s.policy.cluster=default",
+        "k8s:io.cilium.k8s.policy.serviceaccount=default",
+        "k8s:io.kubernetes.pod.namespace=e3-netperf"
+      ]
+    },
+    "log": [
+      {
+        "code": "OK",
+        "message": "Successfully regenerated endpoint program (Reason: PeriodicRegeneration)",
+        "state": "ready",
+        "timestamp": "2026-12-10T10:50:07Z"
+      }
+    ],
+    "networking": {
+      "addressing": [
+        {
+          "ipv4": "10.42.0.185",
+          "ipv4-pool-name": "default"
+        }
+      ],
+      "container-interface-name": "eth0",
+      "host-mac": "7a:d9:e7:7a:cf:2d",
+      "interface-index": 29,
+      "interface-name": "lxcbc302e87d705",
+      "mac": "ea:10:6d:31:65:2a"
+    },
+    "policy": {
+      "proxy-policy-revision": 1,
+      "proxy-statistics": [],
+      "realized": {
+        "allowed-egress-identities": [
+          0,
+          11,
+          12,
+          13,
+          14
+        ],
+        "allowed-ingress-identities": [
+          0,
+          11,
+          12,
+          13,
+          14
+        ],
+        "build": 1,
+        "denied-egress-identities": null,
+        "denied-ingress-identities": null,
+        "id": 52119,
+        "l4": {
+          "egress": [],
+          "ingress": []
+        },
+        "policy-enabled": "none",
+        "policy-revision": 1
+      },
+      "spec": {
+        "allowed-egress-identities": [
+          0,
+          11,
+          12,
+          13,
+          14
+        ],
+        "allowed-ingress-identities": [
+          0,
+          11,
+          12,
+          13,
+          14
+        ],
+        "build": 1,
+        "denied-egress-identities": null,
+        "denied-ingress-identities": null,
+        "id": 52119,
+        "l4": {
+          "egress": [],
+          "ingress": []
+        },
+        "policy-enabled": "none",
+        "policy-revision": 1
+      }
+    },
+    "realized": {
+      "label-configuration": {},
+      "options": {
+        "Debug": "Disabled",
+        "DebugLB": "Disabled",
+        "DebugPolicy": "Disabled",
+        "DropNotification": "Enabled",
+        "MonitorAggregationLevel": "Medium",
+        "PolicyAuditMode": "Disabled",
+        "PolicyVerdictNotification": "Enabled",
+        "SourceIPVerification": "Enabled",
+        "TraceNotification": "Enabled"
+      }
+    },
+    "state": "ready"
+  }
+}

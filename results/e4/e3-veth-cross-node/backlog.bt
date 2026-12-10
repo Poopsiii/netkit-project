@@ -1,0 +1,13 @@
+#!/usr/bin/env bpftrace
+BEGIN
+{
+    printf("READY: whole-VM netif_rx counts by device, 15 seconds\n");
+}
+tracepoint:net:netif_rx
+{
+    @by_device[str(args->name)] = count();
+}
+interval:s:15
+{
+    exit();
+}
