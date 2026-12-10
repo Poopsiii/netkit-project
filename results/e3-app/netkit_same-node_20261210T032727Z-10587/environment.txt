@@ -1,0 +1,24 @@
+mode=netkit
+scenario=same-node
+client=node1
+server=node1
+threads=2
+connections=100
+wrk_seconds=30
+redis_requests=100000
+nginx_response_body_bytes=1024
+redis_value_bytes=64
+redis_pipeline=1
+redis_key=single_fixed_key
+redis_persistence=disabled
+NAME    STATUS   ROLES           AGE     VERSION        INTERNAL-IP      EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+node1   Ready    control-plane   5m24s   v1.37.2+k3s1   192.168.97.130   <none>        Ubuntu 24.04.5 LTS   6.8.0-155-generic (amd64)   containerd://2.3.7-k3s1
+NAME         READY   STATUS    RESTARTS   AGE   IP            NODE    NOMINATED NODE   READINESS GATES
+app-client   2/2     Running   0          26s   10.42.0.196   node1   <none>           <none>
+nginx        1/1     Running   0          26s   10.42.0.30    node1   <none>           <none>
+redis        1/1     Running   0          26s   10.42.0.153   node1   <none>           <none>
+app-client docker.io/library/redis@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335 docker.io/library/debian@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 
+nginx docker.io/library/nginx@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 
+redis docker.io/library/redis@sha256:2f66de68111e64c3927859f158f8e666066dae2b97d9f82770a6f37a5aa1c335 
+wrk	4.1.0-3+b2
+redis-benchmark 7.2.17
