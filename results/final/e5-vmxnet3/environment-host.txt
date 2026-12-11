@@ -19,3 +19,5 @@ started_utc=2026-12-11T07:46:43Z
 finished_utc=2026-12-11T08:07:22Z
 duration_seconds=10
 repetitions=10
+windows_sleep_events_during_run=none (System log, Kernel-Power 42/107 since 07:40Z)
+vm_boot_utc=2026-12-11T07:40:54Z (VM1), 07:40:53Z (VM2)
