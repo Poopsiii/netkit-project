@@ -41,3 +41,4 @@
 | 2026-12-11 | A／E1-4 E4 | OpenAI Codex | 驗收 E3 netkit 和 hostNetwork，整理結果 | 核對節點核心版本，對齊後只補跑 netkit 跨節點；在主 VM 檢查 hostNetwork 路由 | 核對 netkit 原批、補跑及 hostNetwork 檔案雜湊和待機紀錄，保留原始資料和環境差異 |
 | 2026-12-11 | A／E1-4 E3.5 | OpenAI Codex | 依 PR #12 在統一量測機跑應用層測試 | 補上 CSV 工具、修正服務路徑、恢復 Agent；保留原參數重試兩種模式的跨節點 | 同節點各完成 30 次；兩種跨節點均重現第一輪 NGINX 逾時，原始紀錄另存 |
 | 2026-12-11 | A／E1-4 E3.5 | OpenAI Codex | 診斷跨節點逾時，補跑並驗收 | 對齊兩台核心，改用持續 SSH 連線。兩種模式均以 25 連線補跑跨節點 | 兩個補跑批次各 30 次、45 檔雜湊相符。連同同節點共 120 次，記錄兩種拓撲的負載差異 |
+| 2026-12-11 | B／E5 正式量測 | Claude Code | 確認量測環境（Monitor Mode、電源設定）、撰寫正式量測與環境紀錄腳本、整理正式結果 | 新增 formal_mode.sh、record_env.sh；AI 發現開機後第一次設定時 vmxnet3 的 RSS 未生效，修正 setup_e5.sh 為先啟用網卡再設定並加入檢查；AI 暫時調整 Windows 電源設定（接電源時不休眠、最佳效能），量測後還原；更正 e5-log 的 VM 記憶體 | 由 vmware.log 確認兩台 VM 皆為 CPL0；量測結束時兩台 RSS 對照表皆為全 0；Windows 系統紀錄確認量測期間無睡眠事件；摘要表與圖由原始 CSV 重建並目視檢查 |
