@@ -51,6 +51,8 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("directories", nargs="+")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--data-label", default="Dev data",
+                        help="註腳中的資料說明，正式結果例如 \"Formal run 2026-12-11, 10 s per run, VMware CPL0\"")
     args = parser.parse_args()
 
     from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -98,7 +100,7 @@ def main():
                     fontsize=12, color=TEXT, x=0.01, ha="left")
     figure.text(0.01, -0.02,
                 "Median of 10 runs; whisker = min–max. netperf/netserver pinned to CPU 1 (-T 1,1); "
-                "vmxnet3 RX steered to queue 0; e1000 TSO/GSO off. Dev data, kernel 6.8.",
+                f"vmxnet3 RX steered to queue 0; e1000 TSO/GSO off. {args.data_label}, kernel 6.8.",
                 fontsize=8, color=TEXT_2, ha="left", va="top")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(args.output, dpi=160, bbox_inches="tight")

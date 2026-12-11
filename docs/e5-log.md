@@ -4,7 +4,7 @@ E5 比較 VMware 兩種虛擬網卡（e1000、vmxnet3）上，跨 VM 流量走 h
 
 ## 2026-12-04｜E5-1 第一階段：不掛 BPF
 
-環境：Windows 11 筆電上的 VMware Workstation，兩台 Ubuntu 24.04 VM（VM1 為原專題 VM，VM2 為 Full Clone），`6.8.0-151-generic`，各 4 vCPU／8 GB。兩台以 LAN Segment `e5-net` 的第二張網卡相連。以下皆為**開發資料**（每組 10 次、每次 5 秒），正式數據由 A 在量測機重跑。
+環境：Windows 11 筆電上的 VMware Workstation，兩台 Ubuntu 24.04 VM（VM1 為原專題 VM，VM2 為 Full Clone），`6.8.0-151-generic`，各 4 vCPU／4 GB（原寫 8 GB 有誤，12/11 依 `/proc/meminfo` 更正）。兩台以 LAN Segment `e5-net` 的第二張網卡相連。以下皆為**開發資料**（每組 10 次、每次 5 秒）。正式數據因 A 的量測機為 ULM，改由 B 在同一台筆電（CPL0）於 12/11 量測，見[正式結果](../results/final/e5/README.md)。
 
 ### 拓撲
 
@@ -119,4 +119,4 @@ veth-bpf 等同 Cilium 在 veth 模式下開啟 BPF host routing 的做法。只
 
 - 單一連線、綁單一 CPU；論文在 100G 實體網卡與多連線下量到的差距，在 VM 的虛擬網卡下無法重現其規模。
 - BPF 程式只處理 IPv4、/24 網段，用於量測，不是完整的 CNI 資料路徑。
-- 皆為開發資料，正式數據由 A 在量測機重跑。
+- 以上皆為開發資料（每次 5 秒）。正式數據（每次 10 秒、CPL0）見 [results/final/e5](../results/final/e5/README.md)，結論與開發資料一致。
