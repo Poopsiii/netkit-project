@@ -125,3 +125,13 @@ AI 使用與修正記錄見 [AI_USAGE.md](../AI_USAGE.md)。
 - 在 veth 跨節點相同 Pod 上各做一次 30 秒 NGINX 診斷。100 連線原條件再次有 100 次逾時；25 連線及維持 100 連線但將 wrk 逾時延長至 5 秒，均未報 socket errors。後者 p99 為 2.16 秒；這些結果尚不足以定位原因。七份診斷檔已核對 SHA-256，另存於 `results/final/e3-app/diagnostics/veth-cross-diag.NTM09I/`。
 - 切回 netkit 後發現 Agent 自動啟動到 `6.8.0-155`，由 A 授權一次重啟對齊 `6.8.0-151`。短測背景服務隨 Ubuntu 使用者工作階段結束，改以保持 SSH 連線的方式執行。25 連線的兩次 netkit NGINX 短測都未回報 socket 錯誤，七份原始檔已核對雜湊。
 - netkit 與 veth 跨節點均以 25 連線完成 NGINX、Redis SET、Redis GET 各十次。切回 veth 前保存兩台 netkit 快照，驗證 veth 環境兩台仍為 `6.8.0-151`。兩份跨節點產物各 45 檔，已比對 SHA-256，量測期間無 Windows 待機事件。加上先前 100 連線的兩個同節點批次，共四組、120 次。[E3.5 正式量測紀錄](../results/final/e3-app/README.md)
+
+## 2026-12-11｜E1-4 E5 量測前確認
+
+- 現有兩台目標 VM 均為 `6.8.0-151-generic`、4 vCPU、約 4 GiB RAM，只有一張 e1000 NAT 網卡，VMware 日誌皆顯示 `Monitor Mode: ULM`。與 E5 正式量測所需的非 ULM 主機、獨立實驗網卡及文件中的 8 GB 配置有差異。
+- 使用 Git `aa4d20b` 的腳本，分別在兩台 Ubuntu 使用者目錄執行語法檢查及 `make -C scripts/e5/bpf`。兩台都成功編譯 eBPF 物件與載入工具。正式量測待符合條件的主機及實驗網卡就緒。
+
+## 2026-12-11｜E1-5 Git 繳交整理
+
+- E5 由 B 在雙 VM 為 CPL0 的環境完成。A 核對兩種虛擬網卡共 200 次量測及中位數，修正 RSS 驗證和環境證據的表述，正式數據及圖表見 [E5 結果](../results/final/e5/README.md)。
+- 在 E4 與 E3.5 結果頁補上重現步驟，核對 README 的五項正式結果入口、頁面內相對連結、腳本路徑和量測限制。E3.5 保留同節點 100 連線與跨節點 25 連線的條件。
