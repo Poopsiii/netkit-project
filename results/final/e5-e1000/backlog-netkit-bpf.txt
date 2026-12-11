@@ -1,0 +1,14 @@
+# mode=netkit-bpf recorded_utc=2026-12-11T08:33:06Z
+# netperf TCP_RR 64 B, 5 s, -T 1,1
+16384  131072 64       64      5.00     2961.27   
+16384  131072
+Attaching 3 probes...
+E5 backlog 計數，10 秒後結束
+
+=== backlog 結果 ===
+
+@total: 0
+
+
+
+@total: 0

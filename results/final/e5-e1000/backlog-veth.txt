@@ -1,0 +1,16 @@
+# mode=veth recorded_utc=2026-12-11T08:21:04Z
+# netperf TCP_RR 64 B, 5 s, -T 1,1
+16384  131072 64       64      5.00     2610.10   
+16384  131072
+Attaching 3 probes...
+E5 backlog 計數，10 秒後結束
+
+=== backlog 結果 ===
+@by_device[e5c]: 13060
+@by_device[e5h]: 13064
+@total: 26124
+
+
+@by_device[e5c]: 13060
+@by_device[e5h]: 13064
+@total: 26124
