@@ -1,0 +1,16 @@
+# mode=netkit recorded_utc=2026-12-11T07:59:03Z
+# netperf TCP_RR 64 B, 5 s, -T 1,1
+16384  131072 64       64      5.00     13991.65   
+16384  131072
+Attaching 3 probes...
+E5 backlog 計數，10 秒後結束
+
+=== backlog 結果 ===
+@by_device[e5c]: 69969
+@by_device[e5h]: 69973
+@total: 139942
+
+
+@by_device[e5c]: 69969
+@by_device[e5h]: 69973
+@total: 139942
