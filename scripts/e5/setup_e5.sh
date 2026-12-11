@@ -78,9 +78,14 @@ nic_offload() {  # 依網卡類型調整，讓量測可重現（原因見檔頭�
             echo "e1000：已關閉 $nic 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）"
             ;;
         vmxnet3)
-            # Linux 6.8 的 vmxnet3 不支援 ethtool -L 改佇列數，改用 RSS 對照表把收包全導到佇列 0
+            # Linux 6.8 的 vmxnet3 不支援 ethtool -L 改佇列數，改用 RSS 對照表把收包全導到佇列 0。
+            # vmxnet3 每次啟用網卡都會把對照表重設為預設值，所以必須在網卡啟用後才設定（見 nic_up）。
             ethtool -X "$nic" equal 1
-            echo "vmxnet3：已將 $nic 的 RSS 收包全部導到佇列 0（與 e1000 同為單一收包佇列）"
+            if ethtool -x "$nic" | awk '$1 ~ /^[0-9]+:$/ { for (i = 2; i <= NF; i++) if ($i != 0) bad = 1 } END { exit !bad }'; then
+                echo "vmxnet3：$nic 的 RSS 對照表仍有非 0 佇列，設定未生效" >&2
+                exit 1
+            fi
+            echo "vmxnet3：已將 $nic 的 RSS 收包全部導到佇列 0（已確認對照表全為 0）"
             ;;
     esac
 }
@@ -88,8 +93,8 @@ nic_offload() {  # 依網卡類型調整，讓量測可重現（原因見檔頭�
 nic_up() {
     nic=$(find_nic)
     nm_release
+    ip link set "$nic" up  # 先啟用：vmxnet3 啟用時會重設 RSS 對照表
     nic_offload
-    ip link set "$nic" up
     if ! ip -4 addr show dev "$nic" | grep -q "192.168.50.$node/24"; then
         ip addr flush dev "$nic"
         ip addr add "192.168.50.$node/24" dev "$nic"
