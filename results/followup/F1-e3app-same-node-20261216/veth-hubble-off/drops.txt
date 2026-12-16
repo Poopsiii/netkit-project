@@ -1,0 +1,84 @@
+Press Ctrl-C to quit
+time=2026-12-16T10:17:06.468698797Z level=info msg="Initializing dissection cache..."
+xx drop (Unsupported L2 protocol) flow 0x8bfe82d to endpoint 0, ifindex 45, file bpf_lxc.c:1834, , identity health->unknown: 11:ff:fe:80:00:00 -> 60:08:2d:e8:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: :: -> ff02::16 icmp 143(0)
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: :: -> ff02::1:ff5d:401c icmp NeighborSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: :: -> ff02::16 icmp 143(0)
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: :: -> ff02::1:ffb8:1212 icmp NeighborSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: :: -> ff02::1:fffc:94f8 icmp NeighborSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::16 icmp 143(0)
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::16 icmp 143(0)
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::16 icmp 143(0)
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::16 icmp 143(0)
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::16 icmp 143(0)
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:b6 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:b6 LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:b6 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:b6 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:b6 LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:b6 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:b6 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::16 icmp 143(0)
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:b6 LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:aa LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:b6 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:aa LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:aa LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:aa LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:aa LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:aa LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:aa LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:aa LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:aa LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x8bfe82d to endpoint 0, ifindex 45, file bpf_lxc.c:1834, , identity health->unknown: 11:ff:fe:80:00:00 -> 60:08:2d:e8:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x8bfe82d to endpoint 0, ifindex 45, file bpf_lxc.c:1834, , identity health->unknown: 11:ff:fe:80:00:00 -> 60:08:2d:e8:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L2 protocol) flow 0x8bfe82d to endpoint 0, ifindex 45, file bpf_lxc.c:1834, , identity health->unknown: 11:ff:fe:80:00:00 -> 60:08:2d:e8:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L2 protocol) flow 0x8bfe82d to endpoint 0, ifindex 45, file bpf_lxc.c:1834, , identity health->unknown: 11:ff:fe:80:00:00 -> 60:08:2d:e8:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xa568b3e to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:0a:3e:8b:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0x76d89966 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:06:66:99:00:35 LLC
+xx drop (Unsupported L2 protocol) flow 0xc579a2be to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: 11:ff:fe:80:00:00 -> 60:05:be:a2:00:35 LLC
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 51, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::ecb1:14ff:feb8:1212 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 49, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::544c:f0ff:fefc:94f8 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 47, file bpf_lxc.c:1834, , identity 18540->unknown: fe80::2c62:5aff:fe5d:401c -> ff02::2 icmp RouterSolicitation
