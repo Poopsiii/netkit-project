@@ -1,0 +1,12 @@
+recorded_local=2026-12-16T14:47:51+08:00
+recorded_utc=2026-12-16T06:47:51Z
+host_os=Microsoft Windows 11 家用版 10.0.26300
+cpu=13th Gen Intel(R) Core(TM) i7-13620H
+host_ram_gb=23.7
+power_source=AC (BatteryStatus=2, charge 100%)
+power_overlay_ac=ded574b5-45a0-4f42-8737-46345c09c238 (best performance)
+hibernate_timeout_ac=0 during run (restored to 900 s at 2026-12-16T~07:00Z after the run)
+hyperv=off (hypervisorlaunchtype off since 2026-12-04)
+vmware_monitor_mode=2026-12-16T06:47:01.025Z -INFO vmware-vmx.exe 36296 [ws@4413 threadName="vmx"] Monitor Mode: CPL0
+running_vms=1 (VM1 only; vmware-vmx pid 36296 started 2026-12-16 14:47 local; VM2 powered off)
+vm1_experiment_nic=ethernet1.virtualDev = "e1000" (not used by E2: same-VM netns)
