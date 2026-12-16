@@ -1,0 +1,14 @@
+started_utc=2026-12-16T06:49:00Z
+git_commit=138036b
+hostname=ubuntu-VMware-Virtual-Platform
+kernel=6.8.0-151-generic
+nproc=4
+               total        used        free      shared  buff/cache   available
+Mem:            3867        1267        1951          34         913        2600
+Swap:           4095           0        4095
+loadavg=0.09 0.07 0.02 1/748 3539
+Netperf version 2.7.0
+workload=TCP_STREAM 4096 B, 1 connection, 10 s, 10 reps per mode, interleaved
+cpu_pinning=none
+finished_utc=2026-12-16T06:55:16Z
+loadavg_end=2.29 1.80 0.83 1/662 5538

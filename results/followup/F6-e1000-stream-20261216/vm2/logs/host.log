@@ -1,0 +1,206 @@
+Script started on 2026-12-16 16:05:28+08:00 [COMMAND="sudo bash scripts/followup/f6_e1000_stream.sh 2 results/followup/F6-e1000-stream-20261216 host" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="80" LINES="24"]
+[sudo] password for ubuntu: 
++ node=2
++ out=results/followup/F6-e1000-stream-20261216
++ mode=host
++ reps=3
++ secs=20
++ ((  EUID == 0  ))
++ case $node in
++ case $mode in
++ ns=-
++ target=192.168.50.2
++++ dirname -- scripts/followup/f6_e1000_stream.sh
+++ cd -- scripts/followup/../..
+++ pwd
++ root=/home/ubuntu/netkit-project
+++ getent passwd ubuntu
+++ cut -d: -f6
++ user_home=/home/ubuntu
++ fg=/home/ubuntu/FlameGraph
++ [[ -x /home/ubuntu/FlameGraph/flamegraph.pl ]]
++ [[ -x /home/ubuntu/FlameGraph/stackcollapse-perf.pl ]]
++ command -v perf
++ perf --version
+perf version 6.8.12
++ dir=results/followup/F6-e1000-stream-20261216/vm2
++ mkdir -p results/followup/F6-e1000-stream-20261216/vm2
++ bash /home/ubuntu/netkit-project/scripts/e5/setup_e5.sh 2 host
+e1000：已關閉 ens37 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）
+實驗網卡 ens37 已設定 192.168.50.2/24
+++ bash /home/ubuntu/netkit-project/scripts/e5/setup_e5.sh 2 status
+++ sed -n 's/^實驗網卡：\([^，]*\)，.*/\1/p'
++ nic=ens37
++ [[ -n ens37 ]]
++ [[ - == - ]]
++ run_in=()
++ env_file=results/followup/F6-e1000-stream-20261216/vm2/environment.txt
++ [[ ! -e results/followup/F6-e1000-stream-20261216/vm2/environment.txt ]]
+++ date -u +%Y-%m-%dT%H:%M:%SZ
++ echo started_utc=2026-12-16T08:05:30Z
+++ git -C /home/ubuntu/netkit-project rev-parse --short HEAD
++ echo git_commit=3d5d681
+++ hostname
++ echo hostname=netkit-vm2
+++ uname -r
++ echo kernel=6.8.0-151-generic
+++ nproc
++ echo nproc=4
++ free -m
++ perf --version
+++ git -C /home/ubuntu/FlameGraph rev-parse HEAD
++ echo flamegraph_commit=41fee1f99f9276008b7cd112fca19dc3ea84ac32
+++ ethtool -i ens37
+++ awk '/^driver:/{print $2}'
++ echo 'experiment_nic=ens37 driver=e1000'
++ ethtool -k ens37
++ grep -E '^(tcp-segmentation-offload|generic-segmentation-offload|generic-receive-offload|large-receive-offload):'
++ ethtool -c ens37
++ echo 'workload=TCP_STREAM 16384 B, 1 connection, 20 s, -T 1,1, perf 10 s (cpu-clock, 99 Hz, -g)'
++ [[ 2 == 2 ]]
++ [[ - != - ]]
++ echo 'VM2 已就緒（host）。現在到 VM1 執行同一模式的指令。'
+VM2 已就緒（host）。現在到 VM1 執行同一模式的指令。
+++ seq 3
++ for r in $(seq "$reps")
++ p=results/followup/F6-e1000-stream-20261216/vm2/host-run1
++ wait_rate above 20 600
++ set +x
++ return 0
++ sleep 3
++ snapshot results/followup/F6-e1000-stream-20261216/vm2/host-run1.before
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ - != - ]]
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ record results/followup/F6-e1000-stream-20261216/vm2/host-run1
++ perf record -e cpu-clock -F 99 -a -g -o results/followup/F6-e1000-stream-20261216/vm2/host-run1.perf.data -- sleep 10
++ perf script -i results/followup/F6-e1000-stream-20261216/vm2/host-run1.perf.data
++ /home/ubuntu/FlameGraph/stackcollapse-perf.pl
+++ basename results/followup/F6-e1000-stream-20261216/vm2/host-run1
++ /home/ubuntu/FlameGraph/flamegraph.pl --title 'F6 host vm2 host-run1' results/followup/F6-e1000-stream-20261216/vm2/host-run1.folded
++ rm -f results/followup/F6-e1000-stream-20261216/vm2/host-run1.perf.data
++ snapshot results/followup/F6-e1000-stream-20261216/vm2/host-run1.after
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ - != - ]]
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ wait_rate below 1 120
++ set +x
++ return 0
+++ date -u +%H:%M:%SZ
++ echo 'vm2 host run1 完成 08:06:16Z'
+vm2 host run1 完成 08:06:16Z
++ for r in $(seq "$reps")
++ p=results/followup/F6-e1000-stream-20261216/vm2/host-run2
++ wait_rate above 20 600
++ set +x
++ return 0
++ sleep 3
++ snapshot results/followup/F6-e1000-stream-20261216/vm2/host-run2.before
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ - != - ]]
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ record results/followup/F6-e1000-stream-20261216/vm2/host-run2
++ perf record -e cpu-clock -F 99 -a -g -o results/followup/F6-e1000-stream-20261216/vm2/host-run2.perf.data -- sleep 10
++ /home/ubuntu/FlameGraph/stackcollapse-perf.pl
++ perf script -i results/followup/F6-e1000-stream-20261216/vm2/host-run2.perf.data
+++ basename results/followup/F6-e1000-stream-20261216/vm2/host-run2
++ /home/ubuntu/FlameGraph/flamegraph.pl --title 'F6 host vm2 host-run2' results/followup/F6-e1000-stream-20261216/vm2/host-run2.folded
++ rm -f results/followup/F6-e1000-stream-20261216/vm2/host-run2.perf.data
++ snapshot results/followup/F6-e1000-stream-20261216/vm2/host-run2.after
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ - != - ]]
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ wait_rate below 1 120
++ set +x
++ return 0
+++ date -u +%H:%M:%SZ
++ echo 'vm2 host run2 完成 08:06:46Z'
+vm2 host run2 完成 08:06:46Z
++ for r in $(seq "$reps")
++ p=results/followup/F6-e1000-stream-20261216/vm2/host-run3
++ wait_rate above 20 600
++ set +x
++ return 0
++ sleep 3
++ snapshot results/followup/F6-e1000-stream-20261216/vm2/host-run3.before
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ - != - ]]
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ record results/followup/F6-e1000-stream-20261216/vm2/host-run3
++ perf record -e cpu-clock -F 99 -a -g -o results/followup/F6-e1000-stream-20261216/vm2/host-run3.perf.data -- sleep 10
++ /home/ubuntu/FlameGraph/stackcollapse-perf.pl
++ perf script -i results/followup/F6-e1000-stream-20261216/vm2/host-run3.perf.data
+++ basename results/followup/F6-e1000-stream-20261216/vm2/host-run3
++ /home/ubuntu/FlameGraph/flamegraph.pl --title 'F6 host vm2 host-run3' results/followup/F6-e1000-stream-20261216/vm2/host-run3.folded
++ rm -f results/followup/F6-e1000-stream-20261216/vm2/host-run3.perf.data
++ snapshot results/followup/F6-e1000-stream-20261216/vm2/host-run3.after
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ - != - ]]
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ wait_rate below 1 120
++ set +x
++ return 0
+++ date -u +%H:%M:%SZ
++ echo 'vm2 host run3 完成 08:07:16Z'
+vm2 host run3 完成 08:07:16Z
++ [[ -n ubuntu ]]
++ chown -R ubuntu: results/followup/F6-e1000-stream-20261216
++ chmod -R u+rwX,go+rX results/followup/F6-e1000-stream-20261216
++ echo '完成：vm2 host → results/followup/F6-e1000-stream-20261216/vm2'
+完成：vm2 host → results/followup/F6-e1000-stream-20261216/vm2
+
+Script done on 2026-12-16 16:07:16+08:00 [COMMAND_EXIT_CODE="0"]

@@ -1,0 +1,30 @@
+Script started on 2026-12-16 18:05:53+08:00 [COMMAND="sudo bash scripts/followup/f1_e3app.sh results/followup/F1-e3app-same-node-20261216 veth veth-hubble-off" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="80" LINES="24"]
+[sudo] password for ubuntu: 
++ out=results/followup/F1-e3app-same-node-20261216
++ mode=veth
++ label=veth-hubble-off
++ [[ veth == veth ]]
++ ((  EUID == 0  ))
++++ dirname -- scripts/followup/f1_e3app.sh
+++ cd -- scripts/followup/../..
+++ pwd
++ root=/home/ubuntu/netkit-project
++ export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
++ KUBECONFIG=/etc/rancher/k3s/k3s.yaml
++ dir=results/followup/F1-e3app-same-node-20261216/veth-hubble-off
++ [[ ! -e results/followup/F1-e3app-same-node-20261216/veth-hubble-off/COMPLETE ]]
++ mkdir -p results/followup/F1-e3app-same-node-20261216/veth-hubble-off
+++ kubectl get nodes -l node-role.kubernetes.io/control-plane -o 'jsonpath={.items[0].metadata.name}'
++ n1=ubuntu-vmware-virtual-platform
++ kubectl -n kube-system rollout restart daemonset/cilium
+daemonset.apps/cilium restarted
++ kubectl -n kube-system rollout status daemonset/cilium --timeout=300s
+Waiting for daemon set "cilium" rollout to finish: 0 out of 2 new pods have been updated...
+Waiting for daemon set "cilium" rollout to finish: 0 out of 2 new pods have been updated...
+Waiting for daemon set "cilium" rollout to finish: 1 out of 2 new pods have been updated...
+Waiting for daemon set "cilium" rollout to finish: 1 out of 2 new pods have been updated...
+Waiting for daemon set "cilium" rollout to finish: 0 of 2 updated pods are available...
+Waiting for daemon set "cilium" rollout to finish: 1 of 2 updated pods are available...
+error: timed out waiting for the condition
+
+Script done on 2026-12-16 18:10:55+08:00 [COMMAND_EXIT_CODE="1"]

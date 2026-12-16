@@ -1,0 +1,2 @@
+[ perf record: Woken up 2 times to write data ]
+[ perf record: Captured and wrote 1.609 MB results/followup/F6-e1000-stream-20261216/vm2/host-run3.perf.data (3960 samples) ]

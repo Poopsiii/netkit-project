@@ -1,0 +1,156 @@
+Script started on 2026-12-17 00:10:56+08:00 [COMMAND="sudo bash scripts/followup/f1_e3app.sh results/followup/F1-e3app-same-node-20261216 veth veth-2" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="80" LINES="24"]
+[sudo] password for ubuntu: 
++ out=results/followup/F1-e3app-same-node-20261216
++ mode=veth
++ label=veth-2
++ [[ veth == veth ]]
++ ((  EUID == 0  ))
++++ dirname -- scripts/followup/f1_e3app.sh
+++ cd -- scripts/followup/../..
+++ pwd
++ root=/home/ubuntu/netkit-project
++ export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
++ KUBECONFIG=/etc/rancher/k3s/k3s.yaml
++ dir=results/followup/F1-e3app-same-node-20261216/veth-2
++ [[ ! -e results/followup/F1-e3app-same-node-20261216/veth-2/COMPLETE ]]
++ mkdir -p results/followup/F1-e3app-same-node-20261216/veth-2
+++ kubectl get nodes -l node-role.kubernetes.io/control-plane -o 'jsonpath={.items[0].metadata.name}'
++ n1=ubuntu-vmware-virtual-platform
++ kubectl -n kube-system rollout restart daemonset/cilium
+daemonset.apps/cilium restarted
++ kubectl -n kube-system rollout status daemonset/cilium --timeout=300s
+Waiting for daemon set "cilium" rollout to finish: 0 out of 2 new pods have been updated...
+Waiting for daemon set "cilium" rollout to finish: 0 out of 2 new pods have been updated...
+Waiting for daemon set "cilium" rollout to finish: 0 of 2 updated pods are available...
+Waiting for daemon set "cilium" rollout to finish: 1 of 2 updated pods are available...
+daemon set "cilium" successfully rolled out
++ sleep 10
++ mon=11777
++ bt=11778
++ trap stop_bg EXIT
++ bpftrace -e 'tracepoint:net:netif_rx { @netif_rx[str(args->name)] = count(); }'
++ sleep 3
+++ agent_of ubuntu-vmware-virtual-platform
+++ kubectl -n kube-system get pods -l k8s-app=cilium --field-selector spec.nodeName=ubuntu-vmware-virtual-platform -o 'jsonpath={.items[0].metadata.name}'
++ kubectl -n kube-system exec cilium-v85f7 -c cilium-agent -- cilium-dbg monitor --type drop
+++ sort
+++ ls -d /home/ubuntu/netkit-project/results/e3-app/netkit_cross-node_20261210T051418Z-7487/ /home/ubuntu/netkit-project/results/e3-app/netkit_same-node_20261210T032727Z-10587/ /home/ubuntu/netkit-project/results/e3-app/summary/ /home/ubuntu/netkit-project/results/e3-app/veth_cross-node_20261210T150146Z-5615/ /home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261210T030152Z-15172/
++ before='/home/ubuntu/netkit-project/results/e3-app/netkit_cross-node_20261210T051418Z-7487/
+/home/ubuntu/netkit-project/results/e3-app/netkit_same-node_20261210T032727Z-10587/
+/home/ubuntu/netkit-project/results/e3-app/summary/
+/home/ubuntu/netkit-project/results/e3-app/veth_cross-node_20261210T150146Z-5615/
+/home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261210T030152Z-15172/'
++ CONNECTIONS=100
++ DURATION=30
++ THREADS=2
++ REDIS_REQUESTS=100000
++ bash /home/ubuntu/netkit-project/scripts/e3/app-benchmark.sh veth ubuntu-vmware-virtual-platform ubuntu-vmware-virtual-platform
+daemon set "cilium" successfully rolled out
+node/ubuntu-vmware-virtual-platform condition met
+node/ubuntu-vmware-virtual-platform condition met
+namespace/e3-app-1797437484-11844 created
+pod/nginx created
+pod/redis created
+pod/app-client created
+pod/nginx condition met
+pod/redis condition met
+pod/app-client condition met
+Warm-up: wrk
+Benchmark: wrk (10 repetitions)
+第 1/10 次
+第 2/10 次
+第 3/10 次
+第 4/10 次
+第 5/10 次
+第 6/10 次
+第 7/10 次
+第 8/10 次
+第 9/10 次
+第 10/10 次
+/home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844/wrk.csv
+Warm-up: redis-set
+Benchmark: redis-set (10 repetitions)
+第 1/10 次
+第 2/10 次
+第 3/10 次
+第 4/10 次
+第 5/10 次
+第 6/10 次
+第 7/10 次
+第 8/10 次
+第 9/10 次
+第 10/10 次
+/home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844/redis-set.csv
+Warm-up: redis-get
+Benchmark: redis-get (10 repetitions)
+第 1/10 次
+第 2/10 次
+第 3/10 次
+第 4/10 次
+第 5/10 次
+第 6/10 次
+第 7/10 次
+第 8/10 次
+第 9/10 次
+第 10/10 次
+/home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844/redis-get.csv
+daemon set "cilium" successfully rolled out
+Completed: /home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844
+namespace "e3-app-1797437484-11844" deleted
+++ tail -1
++++ printf '%s\n' '/home/ubuntu/netkit-project/results/e3-app/netkit_cross-node_20261210T051418Z-7487/
+/home/ubuntu/netkit-project/results/e3-app/netkit_same-node_20261210T032727Z-10587/
+/home/ubuntu/netkit-project/results/e3-app/summary/
+/home/ubuntu/netkit-project/results/e3-app/veth_cross-node_20261210T150146Z-5615/
+/home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261210T030152Z-15172/'
+++ comm -13 /dev/fd/63 /dev/fd/62
++++ sort
++++ ls -d /home/ubuntu/netkit-project/results/e3-app/netkit_cross-node_20261210T051418Z-7487/ /home/ubuntu/netkit-project/results/e3-app/netkit_same-node_20261210T032727Z-10587/ /home/ubuntu/netkit-project/results/e3-app/summary/ /home/ubuntu/netkit-project/results/e3-app/veth_cross-node_20261210T150146Z-5615/ /home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261210T030152Z-15172/ /home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844/
++ new=/home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844/
++ [[ -n /home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844/ ]]
++ [[ -e /home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844//COMPLETE ]]
++ stop_bg
++ kill -INT 11778
++ kill 11777
++ wait 11778 11777
++ true
++ trap - EXIT
++ mv /home/ubuntu/netkit-project/results/e3-app/veth_same-node_20261216T161124Z-11844/ results/followup/F1-e3app-same-node-20261216/veth-2/app-benchmark
+++ grep -c 'xx drop' results/followup/F1-e3app-same-node-20261216/veth-2/drops.txt
++ echo 'drop 事件行數：83'
+drop 事件行數：83
++ sort -t: -k2 -n results/followup/F1-e3app-same-node-20261216/veth-2/backlog.txt
++ tail -n 8
+@netif_rx[lxc_health]: 78
+@netif_rx[lxc20d4ae3cfe35]: 1053
+@netif_rx[lxcf8f67b207879]: 2692
+@netif_rx[eth0]: 4391
+@netif_rx[lo]: 24422
+@netif_rx[lxc610439d75199]: 2008724
+@netif_rx[lxcd83830f1c8f0]: 68240304
+@netif_rx[lxcece9d9e051d6]: 70266649
++ for op in wrk redis-set redis-get
+++ awk -F, '$11=="rate_ops_s"{print $13}' results/followup/F1-e3app-same-node-20261216/veth-2/app-benchmark/wrk.csv
+++ sort -n
+++ awk '{a[NR]=$1} END{print (a[5]+a[6])/2}'
++ echo 'wrk rate_ops_s 中位數：111365'
+wrk rate_ops_s 中位數：111365
++ for op in wrk redis-set redis-get
+++ awk -F, '$11=="rate_ops_s"{print $13}' results/followup/F1-e3app-same-node-20261216/veth-2/app-benchmark/redis-set.csv
+++ sort -n
+++ awk '{a[NR]=$1} END{print (a[5]+a[6])/2}'
++ echo 'redis-set rate_ops_s 中位數：167650'
+redis-set rate_ops_s 中位數：167650
++ for op in wrk redis-set redis-get
+++ awk -F, '$11=="rate_ops_s"{print $13}' results/followup/F1-e3app-same-node-20261216/veth-2/app-benchmark/redis-get.csv
+++ sort -n
+++ awk '{a[NR]=$1} END{print (a[5]+a[6])/2}'
++ echo 'redis-get rate_ops_s 中位數：166667'
+redis-get rate_ops_s 中位數：166667
++ date -u +%Y-%m-%dT%H:%M:%SZ
++ [[ -n ubuntu ]]
++ chown -R ubuntu: results/followup/F1-e3app-same-node-20261216
++ echo 完成：results/followup/F1-e3app-same-node-20261216/veth-2
+完成：results/followup/F1-e3app-same-node-20261216/veth-2
+
+Script done on 2026-12-17 00:17:14+08:00 [COMMAND_EXIT_CODE="0"]

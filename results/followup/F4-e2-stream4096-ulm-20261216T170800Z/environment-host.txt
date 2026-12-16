@@ -1,0 +1,13 @@
+recorded_local=2026-12-17T01:08+08:00
+recorded_utc=2026-12-16T17:08Z
+host_os=Microsoft Windows 11 家用版 10.0.26300
+cpu=13th Gen Intel(R) Core(TM) i7-13620H
+host_ram_gb=23.7
+power_source=AC
+power_overlay_ac=ded574b5-45a0-4f42-8737-46345c09c238 (best performance)
+sleep_timeout_ac=never; hibernate_timeout_ac=900 s (restored; run is shorter than 15 min)
+hyperv=on (hypervisorlaunchtype auto, re-enabled 2026-12-17; HypervisorPresent=True)
+vbs=running (VirtualizationBasedSecurityStatus=2); memory_integrity(HVCI)=on (SecurityServicesRunning=2)
+host_boot=2026-12-17T01:04:37+08:00
+vmware_monitor_mode=2026-12-16T17:06:16.751Z -INFO vmware-vmx.exe 24248 [ws@4413 threadName="vmx"] Monitor Mode: ULM
+running_vms=1 (VM1 only; vmware-vmx pid 24248 started 2026-12-17 01:06 local; VM2 powered off)

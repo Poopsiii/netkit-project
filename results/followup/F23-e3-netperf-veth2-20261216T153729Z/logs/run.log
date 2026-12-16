@@ -1,0 +1,4628 @@
+Script started on 2026-12-16 23:37:29+08:00 [COMMAND="sudo REPS=5 bash scripts/followup/f23_e3_netperf.sh results/followup/F23-e3-netperf-veth2-20261216T153729Z veth" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="80" LINES="24"]
+[sudo] password for ubuntu: 
++ out=results/followup/F23-e3-netperf-veth2-20261216T153729Z
++ mode=veth
++ [[ veth == veth ]]
++ ((  EUID == 0  ))
++ reps=5
++ secs=10
++ cooldown=65
++++ dirname -- scripts/followup/f23_e3_netperf.sh
+++ cd -- scripts/followup/../..
+++ pwd
++ root=/home/ubuntu/netkit-project
++ ns=e3-netperf
++ nic=ens33
++ [[ ! -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/COMPLETE ]]
++ mkdir -p results/followup/F23-e3-netperf-veth2-20261216T153729Z/logs
+++ k -n kube-system get cm cilium-config -o 'jsonpath={.data.datapath-mode}'
+++ k3s kubectl -n kube-system get cm cilium-config -o 'jsonpath={.data.datapath-mode}'
++ actual=veth
++ [[ veth == \v\e\t\h ]]
++ k get cm -n e3-netperf netperf-270-amd64
++ k3s kubectl get cm -n e3-netperf netperf-270-amd64
+++ k get nodes -l node-role.kubernetes.io/control-plane -o 'jsonpath={.items[0].metadata.name}'
+++ k3s kubectl get nodes -l node-role.kubernetes.io/control-plane -o 'jsonpath={.items[0].metadata.name}'
++ n1=ubuntu-vmware-virtual-platform
+++ k get nodes -o 'jsonpath={range .items[*]}{.metadata.name}{"\n"}{end}'
+++ k3s kubectl get nodes -o 'jsonpath={range .items[*]}{.metadata.name}{"\n"}{end}'
+++ grep -vx ubuntu-vmware-virtual-platform
+++ head -1
++ n2=netkit-vm2
++ [[ -n ubuntu-vmware-virtual-platform ]]
++ [[ -n netkit-vm2 ]]
+++ ip_of ubuntu-vmware-virtual-platform
+++ k get node ubuntu-vmware-virtual-platform -o 'jsonpath={.status.addresses[?(@.type=="InternalIP")].address}'
+++ k3s kubectl get node ubuntu-vmware-virtual-platform -o 'jsonpath={.status.addresses[?(@.type=="InternalIP")].address}'
++ n1ip=192.168.5.131
+++ ip_of netkit-vm2
+++ k get node netkit-vm2 -o 'jsonpath={.status.addresses[?(@.type=="InternalIP")].address}'
+++ k3s kubectl get node netkit-vm2 -o 'jsonpath={.status.addresses[?(@.type=="InternalIP")].address}'
++ n2ip=192.168.5.132
++ ethtool -K ens33 tso off gso off
++ grep -E '^(tcp-segmentation-offload|generic-segmentation-offload):'
++ ethtool -k ens33
++ grep -q ': on'
++ k -n e3-netperf delete pod -l app=f23 --ignore-not-found --wait=true
++ k3s kubectl -n e3-netperf delete pod -l app=f23 --ignore-not-found --wait=true
+No resources found
++ k -n e3-netperf delete pod netperf-client netperf-server --ignore-not-found --wait=true
++ k3s kubectl -n e3-netperf delete pod netperf-client netperf-server --ignore-not-found --wait=true
++ pod client-pod ubuntu-vmware-virtual-platform false client
++ local cmd
++ [[ client == client ]]
++ cmd='["/bin/sleep", "infinity"]'
++ cat
++ pod client-host ubuntu-vmware-virtual-platform true client
++ local cmd
++ [[ client == client ]]
++ cmd='["/bin/sleep", "infinity"]'
++ cat
++ pod server-pod-n1 ubuntu-vmware-virtual-platform false server
++ local cmd
++ [[ server == client ]]
++ cmd='["/opt/netperf/netserver", "-D", "-4", "-p", "22065"]'
++ cat
++ pod server-pod-n2 netkit-vm2 false server
++ local cmd
++ [[ server == client ]]
++ cmd='["/opt/netperf/netserver", "-D", "-4", "-p", "22065"]'
++ cat
++ pod server-host-n1 ubuntu-vmware-virtual-platform true server
++ local cmd
++ [[ server == client ]]
++ cmd='["/opt/netperf/netserver", "-D", "-4", "-p", "22065"]'
++ cat
++ pod server-host-n2 netkit-vm2 true server
++ local cmd
++ [[ server == client ]]
++ cmd='["/opt/netperf/netserver", "-D", "-4", "-p", "22065"]'
++ cat
++ k apply -f results/followup/F23-e3-netperf-veth2-20261216T153729Z/pods.yaml
++ k3s kubectl apply -f results/followup/F23-e3-netperf-veth2-20261216T153729Z/pods.yaml
+pod/client-pod created
+pod/client-host created
+pod/server-pod-n1 created
+pod/server-pod-n2 created
+pod/server-host-n1 created
+pod/server-host-n2 created
++ k -n e3-netperf wait --for=condition=Ready pod -l app=f23 --timeout=300s
++ k3s kubectl -n e3-netperf wait --for=condition=Ready pod -l app=f23 --timeout=300s
+pod/client-host condition met
+pod/client-pod condition met
+pod/server-host-n1 condition met
+pod/server-host-n2 condition met
+pod/server-pod-n1 condition met
+pod/server-pod-n2 condition met
++ k -n e3-netperf get pods -o wide
++ k3s kubectl -n e3-netperf get pods -o wide
+NAME             READY   STATUS    RESTARTS   AGE   IP              NODE                             NOMINATED NODE   READINESS GATES
+client-host      1/1     Running   0          8s    192.168.5.131   ubuntu-vmware-virtual-platform   <none>           <none>
+client-pod       1/1     Running   0          8s    10.42.0.88      ubuntu-vmware-virtual-platform   <none>           <none>
+server-host-n1   1/1     Running   0          8s    192.168.5.131   ubuntu-vmware-virtual-platform   <none>           <none>
+server-host-n2   1/1     Running   0          8s    192.168.5.132   netkit-vm2                       <none>           <none>
+server-pod-n1    1/1     Running   0          8s    10.42.0.173     ubuntu-vmware-virtual-platform   <none>           <none>
+server-pod-n2    1/1     Running   0          8s    10.42.1.148     netkit-vm2                       <none>           <none>
++ declare -A target client
+++ podip server-pod-n1
+++ k -n e3-netperf get pod server-pod-n1 -o 'jsonpath={.status.podIP}'
+++ k3s kubectl -n e3-netperf get pod server-pod-n1 -o 'jsonpath={.status.podIP}'
++ target[pod,same-node]=10.42.0.173
+++ podip server-pod-n2
+++ k -n e3-netperf get pod server-pod-n2 -o 'jsonpath={.status.podIP}'
+++ k3s kubectl -n e3-netperf get pod server-pod-n2 -o 'jsonpath={.status.podIP}'
++ target[pod,cross-node]=10.42.1.148
++ target[host,same-node]=192.168.5.131
++ target[host,cross-node]=192.168.5.132
++ client[pod]=client-pod
++ client[host]=client-host
++ header=experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ cells=("cross-node TCP_STREAM 1024" "cross-node TCP_RR 64" "cross-node TCP_CRR 64" "same-node TCP_RR 64" "same-node TCP_CRR 64")
++ [[ -n '' ]]
++ (( run = 1 ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(host pod)
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_STREAM 1024 1
++ local net=host sc=cross-node test=TCP_STREAM size=1024 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:37:41.255+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -f m -H 192.168.5.132 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2047.45
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2047.45
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2047.45
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2047.45
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=9729 -v b=10782 -v c=86359 -v d=90361 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=1 -v st=2026-12-16T15:37:41.255+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=26.312 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2047.45
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2047.45
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2047.45
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=hostNetwork scenario=cross-node test=TCP_STREAM started=2026-12-16T15:37:41.255+00:00 value=2047.45 retrans_local=0 retrans_remote=0 loadavg=1.14 1.00 0.44'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod cross-node TCP_STREAM 1024 1
++ local net=pod sc=cross-node test=TCP_STREAM size=1024 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:37:53.392+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -f m -H 10.42.1.148 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2227.39
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=72
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2227.39
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=72
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2227.39
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=72
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2227.39
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=72
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=10802 -v b=11890 -v c=91159 -v d=95164 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=1 -v st=2026-12-16T15:37:53.392+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=27.166 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2227.39
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=72
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2227.39
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=72
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2227.39
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=72
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=veth scenario=cross-node test=TCP_STREAM started=2026-12-16T15:37:53.392+00:00 value=2227.39 retrans_local=72 retrans_remote=0 loadavg=1.05 0.99 0.44'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_RR 64 1
++ local net=host sc=cross-node test=TCP_RR size=64 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:38:05.523+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2502.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=399.43
+P99_LATENCY=4851
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2502.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=399.43
+P99_LATENCY=4851
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2502.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=399.43
+P99_LATENCY=4851
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2502.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=399.43
+P99_LATENCY=4851
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=11908 -v b=12109 -v c=95962 -v d=99956 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=cross-node -v p=64 -v r=1 -v st=2026-12-16T15:38:05.523+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=5.033 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2502.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=399.43
+P99_LATENCY=4851
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ printf '%s\n' 'THROUGHPUT=2502.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=399.43
+P99_LATENCY=4851
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2502.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=399.43
+P99_LATENCY=4851
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=hostNetwork scenario=cross-node test=TCP_RR started=2026-12-16T15:38:05.523+00:00 value=2502.59 retrans_local=0 retrans_remote=0 loadavg=0.97 0.97 0.44'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod cross-node TCP_RR 64 1
++ local net=pod sc=cross-node test=TCP_RR size=64 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:38:17.638+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2443.16
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=409.00
+P99_LATENCY=4817
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2443.16
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=409.00
+P99_LATENCY=4817
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2443.16
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=409.00
+P99_LATENCY=4817
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2443.16
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=409.00
+P99_LATENCY=4817
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=12124 -v b=12308 -v c=100750 -v d=104753 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=cross-node -v p=64 -v r=1 -v st=2026-12-16T15:38:17.638+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=4.597 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2443.16
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=409.00
+P99_LATENCY=4817
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2443.16
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=409.00
+P99_LATENCY=4817
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2443.16
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=409.00
+P99_LATENCY=4817
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=veth scenario=cross-node test=TCP_RR started=2026-12-16T15:38:17.638+00:00 value=2443.16 retrans_local=0 retrans_remote=0 loadavg=0.75 0.92 0.44'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_CRR 64 1
++ local net=host sc=cross-node test=TCP_CRR size=64 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:38:29.756+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=670.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1491.79
+P99_LATENCY=8436
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=670.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1491.79
+P99_LATENCY=8436
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=670.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1491.79
+P99_LATENCY=8436
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=670.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1491.79
+P99_LATENCY=8436
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=12324 -v b=12655 -v c=105551 -v d=111105 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=cross-node -v p=64 -v r=1 -v st=2026-12-16T15:38:29.756+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=5.960 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=670.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1491.79
+P99_LATENCY=8436
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ printf '%s\n' 'THROUGHPUT=670.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1491.79
+P99_LATENCY=8436
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=670.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1491.79
+P99_LATENCY=8436
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=hostNetwork scenario=cross-node test=TCP_CRR started=2026-12-16T15:38:29.756+00:00 value=670.17 retrans_local=0 retrans_remote=-1 loadavg=0.82 0.93 0.45'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one pod cross-node TCP_CRR 64 1
++ local net=pod sc=cross-node test=TCP_CRR size=64 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:39:48.867+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=639.97
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1562.03
+P99_LATENCY=8614
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=639.97
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1562.03
+P99_LATENCY=8614
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=639.97
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1562.03
+P99_LATENCY=8614
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=639.97
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1562.03
+P99_LATENCY=8614
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=13220 -v b=13603 -v c=136881 -v d=142417 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=cross-node -v p=64 -v r=1 -v st=2026-12-16T15:39:48.867+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=6.918 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=639.97
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1562.03
+P99_LATENCY=8614
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=639.97
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1562.03
+P99_LATENCY=8614
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=639.97
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1562.03
+P99_LATENCY=8614
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=veth scenario=cross-node test=TCP_CRR started=2026-12-16T15:39:48.867+00:00 value=639.97 retrans_local=0 retrans_remote=-1 loadavg=0.53 0.79 0.44'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host same-node TCP_RR 64 1
++ local net=host sc=same-node test=TCP_RR size=64 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:41:07.981+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=26096.98
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.27
+P99_LATENCY=98
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=26096.98
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.27
+P99_LATENCY=98
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=26096.98
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.27
+P99_LATENCY=98
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=26096.98
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.27
+P99_LATENCY=98
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=14185 -v b=15185 -v c=168193 -v d=172246 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=same-node -v p=64 -v r=1 -v st=2026-12-16T15:41:07.981+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=24.673 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=26096.98
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.27
+P99_LATENCY=98
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=26096.98
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.27
+P99_LATENCY=98
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=26096.98
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.27
+P99_LATENCY=98
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=hostNetwork scenario=same-node test=TCP_RR started=2026-12-16T15:41:07.981+00:00 value=26096.98 retrans_local=0 retrans_remote=0 loadavg=0.43 0.68 0.43'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod same-node TCP_RR 64 1
++ local net=pod sc=same-node test=TCP_RR size=64 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:41:20.090+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=27491.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.32
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=27491.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.32
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=27491.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.32
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=27491.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.32
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=15202 -v b=16169 -v c=173045 -v d=177074 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=same-node -v p=64 -v r=1 -v st=2026-12-16T15:41:20.090+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=24.001 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=27491.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.32
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=27491.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.32
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=27491.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.32
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=veth scenario=same-node test=TCP_RR started=2026-12-16T15:41:20.090+00:00 value=27491.01 retrans_local=0 retrans_remote=0 loadavg=0.67 0.73 0.45'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host same-node TCP_CRR 64 1
++ local net=host sc=same-node test=TCP_CRR size=64 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:41:32.196+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=13851.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.12
+P99_LATENCY=149
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=13851.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.12
+P99_LATENCY=149
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=13851.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.12
+P99_LATENCY=149
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=13851.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.12
+P99_LATENCY=149
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=16190 -v b=17153 -v c=177873 -v d=183258 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=same-node -v p=64 -v r=1 -v st=2026-12-16T15:41:32.196+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=17.883 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=13851.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.12
+P99_LATENCY=149
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=13851.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.12
+P99_LATENCY=149
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=13851.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.12
+P99_LATENCY=149
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=hostNetwork scenario=same-node test=TCP_CRR started=2026-12-16T15:41:32.196+00:00 value=13851.36 retrans_local=-1 retrans_remote=-1 loadavg=0.90 0.78 0.47'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one pod same-node TCP_CRR 64 1
++ local net=pod sc=same-node test=TCP_CRR size=64 run=1 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:42:51.303+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=9023.14
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.73
+P99_LATENCY=226
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=9023.14
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.73
+P99_LATENCY=226
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=9023.14
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.73
+P99_LATENCY=226
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=9023.14
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.73
+P99_LATENCY=226
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=17671 -v b=18894 -v c=209031 -v d=213821 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=same-node -v p=64 -v r=1 -v st=2026-12-16T15:42:51.303+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=25.532 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=9023.14
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.73
+P99_LATENCY=226
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ printf '%s\n' 'THROUGHPUT=9023.14
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.73
+P99_LATENCY=226
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=9023.14
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.73
+P99_LATENCY=226
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 net=veth scenario=same-node test=TCP_CRR started=2026-12-16T15:42:51.303+00:00 value=9023.14 retrans_local=0 retrans_remote=-1 loadavg=0.92 0.78 0.49'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(pod host)
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod cross-node TCP_STREAM 1024 2
++ local net=pod sc=cross-node test=TCP_STREAM size=1024 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:44:10.413+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -f m -H 10.42.1.148 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2181.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=138
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2181.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=138
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2181.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=138
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2181.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=138
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=19578 -v b=20664 -v c=239576 -v d=243583 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=2 -v st=2026-12-16T15:44:10.413+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=27.103 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2181.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=138
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2181.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=138
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2181.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=138
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=veth scenario=cross-node test=TCP_STREAM started=2026-12-16T15:44:10.413+00:00 value=2181.99 retrans_local=138 retrans_remote=0 loadavg=0.62 0.68 0.47'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one host cross-node TCP_STREAM 1024 2
++ local net=host sc=cross-node test=TCP_STREAM size=1024 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:44:22.535+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -f m -H 192.168.5.132 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2103.68
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2103.68
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2103.68
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2103.68
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=20685 -v b=21784 -v c=244381 -v d=248386 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=2 -v st=2026-12-16T15:44:22.535+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=27.441 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2103.68
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2103.68
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2103.68
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=hostNetwork scenario=cross-node test=TCP_STREAM started=2026-12-16T15:44:22.535+00:00 value=2103.68 retrans_local=0 retrans_remote=0 loadavg=0.64 0.68 0.47'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod cross-node TCP_RR 64 2
++ local net=pod sc=cross-node test=TCP_RR size=64 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:44:34.658+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2625.51
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=380.59
+P99_LATENCY=4765
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2625.51
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=380.59
+P99_LATENCY=4765
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2625.51
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=380.59
+P99_LATENCY=4765
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2625.51
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=380.59
+P99_LATENCY=4765
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=21799 -v b=21992 -v c=249183 -v d=253174 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=cross-node -v p=64 -v r=2 -v st=2026-12-16T15:44:34.658+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=4.836 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2625.51
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=380.59
+P99_LATENCY=4765
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2625.51
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=380.59
+P99_LATENCY=4765
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2625.51
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=380.59
+P99_LATENCY=4765
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=veth scenario=cross-node test=TCP_RR started=2026-12-16T15:44:34.658+00:00 value=2625.51 retrans_local=0 retrans_remote=0 loadavg=0.54 0.66 0.47'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one host cross-node TCP_RR 64 2
++ local net=host sc=cross-node test=TCP_RR size=64 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:44:46.772+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2471.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=404.47
+P99_LATENCY=4702
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2471.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=404.47
+P99_LATENCY=4702
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2471.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=404.47
+P99_LATENCY=4702
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2471.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=404.47
+P99_LATENCY=4702
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=22009 -v b=22196 -v c=253971 -v d=257969 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=cross-node -v p=64 -v r=2 -v st=2026-12-16T15:44:46.772+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=4.677 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2471.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=404.47
+P99_LATENCY=4702
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2471.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=404.47
+P99_LATENCY=4702
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2471.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=404.47
+P99_LATENCY=4702
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=hostNetwork scenario=cross-node test=TCP_RR started=2026-12-16T15:44:46.772+00:00 value=2471.12 retrans_local=0 retrans_remote=0 loadavg=0.50 0.64 0.47'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod cross-node TCP_CRR 64 2
++ local net=pod sc=cross-node test=TCP_CRR size=64 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:44:58.887+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=613.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1629.78
+P99_LATENCY=8750
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=613.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1629.78
+P99_LATENCY=8750
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=613.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1629.78
+P99_LATENCY=8750
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=613.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1629.78
+P99_LATENCY=8750
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=22211 -v b=22632 -v c=258767 -v d=264306 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=cross-node -v p=64 -v r=2 -v st=2026-12-16T15:44:58.887+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=7.601 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=613.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1629.78
+P99_LATENCY=8750
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=613.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1629.78
+P99_LATENCY=8750
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=613.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1629.78
+P99_LATENCY=8750
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=veth scenario=cross-node test=TCP_CRR started=2026-12-16T15:44:58.887+00:00 value=613.38 retrans_local=0 retrans_remote=-1 loadavg=0.75 0.69 0.48'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one host cross-node TCP_CRR 64 2
++ local net=host sc=cross-node test=TCP_CRR size=64 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:46:17.996+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=669.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1493.56
+P99_LATENCY=8161
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=669.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1493.56
+P99_LATENCY=8161
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=669.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1493.56
+P99_LATENCY=8161
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=669.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1493.56
+P99_LATENCY=8161
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=23384 -v b=23629 -v c=290048 -v d=295613 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=cross-node -v p=64 -v r=2 -v st=2026-12-16T15:46:17.996+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=4.403 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=669.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1493.56
+P99_LATENCY=8161
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=669.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1493.56
+P99_LATENCY=8161
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=669.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1493.56
+P99_LATENCY=8161
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=hostNetwork scenario=cross-node test=TCP_CRR started=2026-12-16T15:46:17.996+00:00 value=669.29 retrans_local=0 retrans_remote=-1 loadavg=0.46 0.62 0.47'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod same-node TCP_RR 64 2
++ local net=pod sc=same-node test=TCP_RR size=64 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:47:37.115+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=27353.66
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.50
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=27353.66
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.50
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=27353.66
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.50
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=27353.66
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.50
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=24186 -v b=25133 -v c=321392 -v d=325410 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=same-node -v p=64 -v r=2 -v st=2026-12-16T15:47:37.115+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=23.569 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=27353.66
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.50
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=27353.66
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.50
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=27353.66
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.50
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=veth scenario=same-node test=TCP_RR started=2026-12-16T15:47:37.115+00:00 value=27353.66 retrans_local=0 retrans_remote=0 loadavg=0.53 0.57 0.46'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one host same-node TCP_RR 64 2
++ local net=host sc=same-node test=TCP_RR size=64 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:47:49.224+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=26188.60
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.13
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=26188.60
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.13
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=26188.60
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.13
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=26188.60
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.13
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=25150 -v b=26134 -v c=326209 -v d=330258 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=same-node -v p=64 -v r=2 -v st=2026-12-16T15:47:49.224+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=24.302 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=26188.60
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.13
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=26188.60
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.13
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=26188.60
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.13
+P99_LATENCY=93
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=hostNetwork scenario=same-node test=TCP_RR started=2026-12-16T15:47:49.224+00:00 value=26188.60 retrans_local=0 retrans_remote=0 loadavg=0.83 0.64 0.49'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod same-node TCP_CRR 64 2
++ local net=pod sc=same-node test=TCP_CRR size=64 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:48:01.332+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=8949.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.64
+P99_LATENCY=232
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=8949.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.64
+P99_LATENCY=232
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=8949.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.64
+P99_LATENCY=232
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=8949.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.64
+P99_LATENCY=232
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=26156 -v b=27378 -v c=331057 -v d=335864 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=same-node -v p=64 -v r=2 -v st=2026-12-16T15:48:01.332+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=25.421 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=8949.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.64
+P99_LATENCY=232
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=8949.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.64
+P99_LATENCY=232
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=8949.17
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.64
+P99_LATENCY=232
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=veth scenario=same-node test=TCP_CRR started=2026-12-16T15:48:01.332+00:00 value=8949.17 retrans_local=0 retrans_remote=-1 loadavg=1.11 0.71 0.51'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one host same-node TCP_CRR 64 2
++ local net=host sc=same-node test=TCP_CRR size=64 run=2 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:49:20.442+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=13920.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=71.78
+P99_LATENCY=151
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=13920.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=71.78
+P99_LATENCY=151
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=13920.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=71.78
+P99_LATENCY=151
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=13920.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=71.78
+P99_LATENCY=151
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=28000 -v b=28983 -v c=361623 -v d=367018 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=same-node -v p=64 -v r=2 -v st=2026-12-16T15:49:20.442+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=18.221 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=13920.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=71.78
+P99_LATENCY=151
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=13920.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=71.78
+P99_LATENCY=151
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=13920.36
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=71.78
+P99_LATENCY=151
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 net=hostNetwork scenario=same-node test=TCP_CRR started=2026-12-16T15:49:20.442+00:00 value=13920.36 retrans_local=-1 retrans_remote=-1 loadavg=0.83 0.68 0.52'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(host pod)
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_STREAM 1024 3
++ local net=host sc=cross-node test=TCP_STREAM size=1024 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:50:39.553+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -f m -H 192.168.5.132 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=1998.56
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=1998.56
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=1998.56
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=1998.56
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=29530 -v b=30639 -v c=392780 -v d=396783 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=3 -v st=2026-12-16T15:50:39.553+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=27.704 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=1998.56
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=1998.56
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=1998.56
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=hostNetwork scenario=cross-node test=TCP_STREAM started=2026-12-16T15:50:39.553+00:00 value=1998.56 retrans_local=0 retrans_remote=0 loadavg=0.59 0.63 0.51'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod cross-node TCP_STREAM 1024 3
++ local net=pod sc=cross-node test=TCP_STREAM size=1024 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:50:51.683+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -f m -H 10.42.1.148 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2200.51
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=20
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2200.51
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=20
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2200.51
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=20
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2200.51
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=20
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=30655 -v b=31759 -v c=397578 -v d=401595 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=3 -v st=2026-12-16T15:50:51.683+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=27.483 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2200.51
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=20
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2200.51
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=20
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2200.51
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=20
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=veth scenario=cross-node test=TCP_STREAM started=2026-12-16T15:50:51.683+00:00 value=2200.51 retrans_local=20 retrans_remote=0 loadavg=0.61 0.63 0.51'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_RR 64 3
++ local net=host sc=cross-node test=TCP_RR size=64 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:51:03.809+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2476.42
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=403.59
+P99_LATENCY=4782
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2476.42
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=403.59
+P99_LATENCY=4782
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2476.42
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=403.59
+P99_LATENCY=4782
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2476.42
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=403.59
+P99_LATENCY=4782
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=31810 -v b=32056 -v c=402395 -v d=406398 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=cross-node -v p=64 -v r=3 -v st=2026-12-16T15:51:03.809+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=6.145 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2476.42
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=403.59
+P99_LATENCY=4782
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2476.42
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=403.59
+P99_LATENCY=4782
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2476.42
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=403.59
+P99_LATENCY=4782
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=hostNetwork scenario=cross-node test=TCP_RR started=2026-12-16T15:51:03.809+00:00 value=2476.42 retrans_local=0 retrans_remote=0 loadavg=0.59 0.63 0.51'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod cross-node TCP_RR 64 3
++ local net=pod sc=cross-node test=TCP_RR size=64 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:51:15.948+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2743.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=364.27
+P99_LATENCY=4783
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2743.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=364.27
+P99_LATENCY=4783
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2743.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=364.27
+P99_LATENCY=4783
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2743.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=364.27
+P99_LATENCY=4783
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=32074 -v b=32264 -v c=407198 -v d=411187 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=cross-node -v p=64 -v r=3 -v st=2026-12-16T15:51:15.948+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=4.763 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2743.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=364.27
+P99_LATENCY=4783
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2743.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=364.27
+P99_LATENCY=4783
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2743.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=364.27
+P99_LATENCY=4783
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=veth scenario=cross-node test=TCP_RR started=2026-12-16T15:51:15.948+00:00 value=2743.89 retrans_local=0 retrans_remote=0 loadavg=0.50 0.61 0.51'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_CRR 64 3
++ local net=host sc=cross-node test=TCP_CRR size=64 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:51:28.063+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=607.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1646.24
+P99_LATENCY=8400
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=607.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1646.24
+P99_LATENCY=8400
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=607.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1646.24
+P99_LATENCY=8400
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=607.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1646.24
+P99_LATENCY=8400
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=32282 -v b=32647 -v c=411987 -v d=417540 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=cross-node -v p=64 -v r=3 -v st=2026-12-16T15:51:28.063+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=6.573 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=607.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1646.24
+P99_LATENCY=8400
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=607.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1646.24
+P99_LATENCY=8400
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=607.29
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1646.24
+P99_LATENCY=8400
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=hostNetwork scenario=cross-node test=TCP_CRR started=2026-12-16T15:51:28.063+00:00 value=607.29 retrans_local=0 retrans_remote=-1 loadavg=0.50 0.60 0.51'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one pod cross-node TCP_CRR 64 3
++ local net=pod sc=cross-node test=TCP_CRR size=64 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:52:47.179+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=612.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1631.25
+P99_LATENCY=8441
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=612.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1631.25
+P99_LATENCY=8441
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=612.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1631.25
+P99_LATENCY=8441
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=612.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1631.25
+P99_LATENCY=8441
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=33187 -v b=33566 -v c=443298 -v d=448847 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=cross-node -v p=64 -v r=3 -v st=2026-12-16T15:52:47.179+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=6.830 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=612.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1631.25
+P99_LATENCY=8441
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=612.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1631.25
+P99_LATENCY=8441
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=612.59
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1631.25
+P99_LATENCY=8441
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=veth scenario=cross-node test=TCP_CRR started=2026-12-16T15:52:47.179+00:00 value=612.59 retrans_local=0 retrans_remote=-1 loadavg=0.69 0.61 0.52'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host same-node TCP_RR 64 3
++ local net=host sc=same-node test=TCP_RR size=64 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:54:06.291+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=26058.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.32
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=26058.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.32
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=26058.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.32
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=26058.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.32
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=34104 -v b=35080 -v c=474623 -v d=478653 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=same-node -v p=64 -v r=3 -v st=2026-12-16T15:54:06.291+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=24.218 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=26058.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.32
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=26058.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.32
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=26058.12
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.32
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=hostNetwork scenario=same-node test=TCP_RR started=2026-12-16T15:54:06.291+00:00 value=26058.12 retrans_local=0 retrans_remote=0 loadavg=0.93 0.70 0.56'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod same-node TCP_RR 64 3
++ local net=pod sc=same-node test=TCP_RR size=64 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:54:18.398+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=27246.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.64
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=27246.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.64
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=27246.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.64
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=27246.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.64
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=35112 -v b=36061 -v c=479449 -v d=483463 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=same-node -v p=64 -v r=3 -v st=2026-12-16T15:54:18.398+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=23.642 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=27246.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.64
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=27246.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.64
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=27246.01
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.64
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=veth scenario=same-node test=TCP_RR started=2026-12-16T15:54:18.398+00:00 value=27246.01 retrans_local=0 retrans_remote=0 loadavg=1.10 0.74 0.57'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host same-node TCP_CRR 64 3
++ local net=host sc=same-node test=TCP_CRR size=64 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:54:30.506+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=13680.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.02
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=13680.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.02
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=13680.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.02
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=13680.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.02
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=36077 -v b=37026 -v c=484262 -v d=489636 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=same-node -v p=64 -v r=3 -v st=2026-12-16T15:54:30.506+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=17.659 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=13680.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.02
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=13680.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.02
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=13680.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.02
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=hostNetwork scenario=same-node test=TCP_CRR started=2026-12-16T15:54:30.506+00:00 value=13680.95 retrans_local=-1 retrans_remote=-1 loadavg=1.34 0.82 0.60'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one pod same-node TCP_CRR 64 3
++ local net=pod sc=same-node test=TCP_CRR size=64 run=3 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:55:49.621+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=8921.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.99
+P99_LATENCY=240
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=8921.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.99
+P99_LATENCY=240
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=8921.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.99
+P99_LATENCY=240
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=8921.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.99
+P99_LATENCY=240
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=37544 -v b=38775 -v c=515415 -v d=520226 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=same-node -v p=64 -v r=3 -v st=2026-12-16T15:55:49.621+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=25.587 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=8921.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.99
+P99_LATENCY=240
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=8921.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.99
+P99_LATENCY=240
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=8921.38
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=111.99
+P99_LATENCY=240
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 net=veth scenario=same-node test=TCP_CRR started=2026-12-16T15:55:49.621+00:00 value=8921.38 retrans_local=-1 retrans_remote=-1 loadavg=0.55 0.67 0.56'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(pod host)
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod cross-node TCP_STREAM 1024 4
++ local net=pod sc=cross-node test=TCP_STREAM size=1024 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:57:08.738+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -f m -H 10.42.1.148 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2204.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=181
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2204.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=181
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2204.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=181
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2204.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=181
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=39601 -v b=40686 -v c=545960 -v d=549960 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=4 -v st=2026-12-16T15:57:08.738+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=27.125 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2204.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=181
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2204.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=181
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2204.99
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=181
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=veth scenario=cross-node test=TCP_STREAM started=2026-12-16T15:57:08.738+00:00 value=2204.99 retrans_local=181 retrans_remote=0 loadavg=0.20 0.53 0.52'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one host cross-node TCP_STREAM 1024 4
++ local net=host sc=cross-node test=TCP_STREAM size=1024 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:57:20.866+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -f m -H 192.168.5.132 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2050.29
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2050.29
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2050.29
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2050.29
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=40706 -v b=41772 -v c=550758 -v d=554759 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=4 -v st=2026-12-16T15:57:20.866+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=26.643 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2050.29
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2050.29
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2050.29
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=hostNetwork scenario=cross-node test=TCP_STREAM started=2026-12-16T15:57:20.866+00:00 value=2050.29 retrans_local=0 retrans_remote=0 loadavg=0.24 0.53 0.52'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod cross-node TCP_RR 64 4
++ local net=pod sc=cross-node test=TCP_RR size=64 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:57:32.995+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2506.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=398.77
+P99_LATENCY=4775
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2506.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=398.77
+P99_LATENCY=4775
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2506.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=398.77
+P99_LATENCY=4775
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2506.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=398.77
+P99_LATENCY=4775
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=41790 -v b=41989 -v c=555557 -v d=559555 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=cross-node -v p=64 -v r=4 -v st=2026-12-16T15:57:32.995+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=4.977 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2506.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=398.77
+P99_LATENCY=4775
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2506.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=398.77
+P99_LATENCY=4775
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2506.95
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=398.77
+P99_LATENCY=4775
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=veth scenario=cross-node test=TCP_RR started=2026-12-16T15:57:32.995+00:00 value=2506.95 retrans_local=0 retrans_remote=0 loadavg=0.34 0.54 0.52'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one host cross-node TCP_RR 64 4
++ local net=host sc=cross-node test=TCP_RR size=64 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:57:45.109+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2466.78
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=405.18
+P99_LATENCY=4811
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2466.78
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=405.18
+P99_LATENCY=4811
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2466.78
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=405.18
+P99_LATENCY=4811
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2466.78
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=405.18
+P99_LATENCY=4811
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=42008 -v b=42205 -v c=560353 -v d=564344 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=cross-node -v p=64 -v r=4 -v st=2026-12-16T15:57:45.109+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=4.936 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2466.78
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=405.18
+P99_LATENCY=4811
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2466.78
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=405.18
+P99_LATENCY=4811
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2466.78
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=405.18
+P99_LATENCY=4811
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=hostNetwork scenario=cross-node test=TCP_RR started=2026-12-16T15:57:45.109+00:00 value=2466.78 retrans_local=0 retrans_remote=0 loadavg=0.37 0.54 0.52'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod cross-node TCP_CRR 64 4
++ local net=pod sc=cross-node test=TCP_CRR size=64 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:57:57.224+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=696.70
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1435.14
+P99_LATENCY=8545
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=696.70
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1435.14
+P99_LATENCY=8545
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=696.70
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1435.14
+P99_LATENCY=8545
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=696.70
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1435.14
+P99_LATENCY=8545
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=42223 -v b=42632 -v c=565142 -v d=570669 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=cross-node -v p=64 -v r=4 -v st=2026-12-16T15:57:57.224+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=7.400 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=696.70
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1435.14
+P99_LATENCY=8545
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=696.70
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1435.14
+P99_LATENCY=8545
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=696.70
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1435.14
+P99_LATENCY=8545
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=veth scenario=cross-node test=TCP_CRR started=2026-12-16T15:57:57.224+00:00 value=696.70 retrans_local=-1 retrans_remote=-1 loadavg=0.44 0.54 0.53'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one host cross-node TCP_CRR 64 4
++ local net=host sc=cross-node test=TCP_CRR size=64 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T15:59:16.332+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=611.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1634.08
+P99_LATENCY=8078
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=611.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1634.08
+P99_LATENCY=8078
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=611.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1634.08
+P99_LATENCY=8078
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=611.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1634.08
+P99_LATENCY=8078
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=43232 -v b=43609 -v c=596435 -v d=601998 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=cross-node -v p=64 -v r=4 -v st=2026-12-16T15:59:16.332+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=6.777 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=611.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1634.08
+P99_LATENCY=8078
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=611.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1634.08
+P99_LATENCY=8078
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=611.89
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1634.08
+P99_LATENCY=8078
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=hostNetwork scenario=cross-node test=TCP_CRR started=2026-12-16T15:59:16.332+00:00 value=611.89 retrans_local=-1 retrans_remote=-1 loadavg=0.72 0.56 0.53'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod same-node TCP_RR 64 4
++ local net=pod sc=same-node test=TCP_RR size=64 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:00:35.448+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=27611.64
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.16
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=27611.64
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.16
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=27611.64
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.16
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=27611.64
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.16
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=44285 -v b=45254 -v c=627762 -v d=631793 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=same-node -v p=64 -v r=4 -v st=2026-12-16T16:00:35.448+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=24.039 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=27611.64
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.16
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=27611.64
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.16
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=27611.64
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.16
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=veth scenario=same-node test=TCP_RR started=2026-12-16T16:00:35.448+00:00 value=27611.64 retrans_local=0 retrans_remote=0 loadavg=0.82 0.59 0.54'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one host same-node TCP_RR 64 4
++ local net=host sc=same-node test=TCP_RR size=64 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:00:47.566+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=26403.45
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=37.82
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=26403.45
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=37.82
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=26403.45
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=37.82
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=26403.45
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=37.82
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=45269 -v b=46271 -v c=632590 -v d=636652 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=same-node -v p=64 -v r=4 -v st=2026-12-16T16:00:47.566+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=24.668 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=26403.45
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=37.82
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=26403.45
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=37.82
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=26403.45
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=37.82
+P99_LATENCY=92
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=hostNetwork scenario=same-node test=TCP_RR started=2026-12-16T16:00:47.566+00:00 value=26403.45 retrans_local=0 retrans_remote=0 loadavg=0.94 0.63 0.56'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one pod same-node TCP_CRR 64 4
++ local net=pod sc=same-node test=TCP_CRR size=64 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:00:59.677+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=9027.13
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.68
+P99_LATENCY=228
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=9027.13
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.68
+P99_LATENCY=228
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=9027.13
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.68
+P99_LATENCY=228
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=9027.13
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.68
+P99_LATENCY=228
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=46286 -v b=47525 -v c=637451 -v d=642246 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=same-node -v p=64 -v r=4 -v st=2026-12-16T16:00:59.677+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=25.839 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=9027.13
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.68
+P99_LATENCY=228
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=9027.13
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.68
+P99_LATENCY=228
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=9027.13
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.68
+P99_LATENCY=228
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=veth scenario=same-node test=TCP_CRR started=2026-12-16T16:00:59.677+00:00 value=9027.13 retrans_local=-1 retrans_remote=-1 loadavg=1.22 0.71 0.58'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one host same-node TCP_CRR 64 4
++ local net=host sc=same-node test=TCP_CRR size=64 run=4 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:02:18.784+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=13625.88
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.32
+P99_LATENCY=156
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=13625.88
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.32
+P99_LATENCY=156
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=13625.88
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.32
+P99_LATENCY=156
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=13625.88
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.32
+P99_LATENCY=156
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=48066 -v b=49056 -v c=668017 -v d=673410 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=same-node -v p=64 -v r=4 -v st=2026-12-16T16:02:18.784+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=18.357 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=13625.88
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.32
+P99_LATENCY=156
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=13625.88
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.32
+P99_LATENCY=156
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=13625.88
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=73.32
+P99_LATENCY=156
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 net=hostNetwork scenario=same-node test=TCP_CRR started=2026-12-16T16:02:18.784+00:00 value=13625.88 retrans_local=0 retrans_remote=-1 loadavg=0.69 0.66 0.58'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(host pod)
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_STREAM 1024 5
++ local net=host sc=cross-node test=TCP_STREAM size=1024 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_STREAM.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:03:37.902+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -f m -H 192.168.5.132 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2019.34
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2019.34
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2019.34
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2019.34
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=49600 -v b=50718 -v c=699198 -v d=703199 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=5 -v st=2026-12-16T16:03:37.902+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=27.943 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2019.34
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2019.34
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2019.34
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=hostNetwork scenario=cross-node test=TCP_STREAM started=2026-12-16T16:03:37.902+00:00 value=2019.34 retrans_local=0 retrans_remote=0 loadavg=0.40 0.57 0.55'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod cross-node TCP_STREAM 1024 5
++ local net=pod sc=cross-node test=TCP_STREAM size=1024 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_STREAM.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-f m)
++ opt=(-m "$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:03:50.050+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -f m -H 10.42.1.148 -p 22065 -t TCP_STREAM -l 10 -T 1,1 -P 0 -- -m 1024 -k THROUGHPUT,THROUGHPUT_UNITS,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2117.46
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=108
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2117.46
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=108
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2117.46
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=108
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2117.46
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=108
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=50736 -v b=51812 -v c=703999 -v d=707986 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_STREAM -v s=cross-node -v p=1024 -v r=5 -v st=2026-12-16T16:03:50.050+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=26.988 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2117.46
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=108
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2117.46
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=108
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2117.46
+THROUGHPUT_UNITS=10^6bits/s
+LOCAL_TRANSPORT_RETRANS=108
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=veth scenario=cross-node test=TCP_STREAM started=2026-12-16T16:03:50.050+00:00 value=2117.46 retrans_local=108 retrans_remote=0 loadavg=0.49 0.59 0.55'
++ [[ TCP_STREAM == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_RR 64 5
++ local net=host sc=cross-node test=TCP_RR size=64 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_RR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:04:02.181+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2649.69
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=377.18
+P99_LATENCY=4780
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2649.69
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=377.18
+P99_LATENCY=4780
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2649.69
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=377.18
+P99_LATENCY=4780
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2649.69
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=377.18
+P99_LATENCY=4780
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=51829 -v b=52056 -v c=708784 -v d=712770 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=cross-node -v p=64 -v r=5 -v st=2026-12-16T16:04:02.181+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=5.695 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2649.69
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=377.18
+P99_LATENCY=4780
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2649.69
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=377.18
+P99_LATENCY=4780
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2649.69
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=377.18
+P99_LATENCY=4780
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=hostNetwork scenario=cross-node test=TCP_RR started=2026-12-16T16:04:02.181+00:00 value=2649.69 retrans_local=0 retrans_remote=0 loadavg=0.54 0.59 0.55'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod cross-node TCP_RR 64 5
++ local net=pod sc=cross-node test=TCP_RR size=64 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_RR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:04:14.298+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_RR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=2872.92
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=347.82
+P99_LATENCY=4748
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=2872.92
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=347.82
+P99_LATENCY=4748
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=2872.92
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=347.82
+P99_LATENCY=4748
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=2872.92
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=347.82
+P99_LATENCY=4748
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=52071 -v b=52266 -v c=713567 -v d=717558 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=cross-node -v p=64 -v r=5 -v st=2026-12-16T16:04:14.298+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=4.886 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=2872.92
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=347.82
+P99_LATENCY=4748
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=2872.92
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=347.82
+P99_LATENCY=4748
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=2872.92
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=347.82
+P99_LATENCY=4748
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=veth scenario=cross-node test=TCP_RR started=2026-12-16T16:04:14.298+00:00 value=2872.92 retrans_local=0 retrans_remote=0 loadavg=0.53 0.59 0.55'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host cross-node TCP_CRR 64 5
++ local net=host sc=cross-node test=TCP_CRR size=64 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_cross-node_TCP_CRR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:04:26.420+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.132 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=642.46
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1556.13
+P99_LATENCY=8150
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=642.46
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1556.13
+P99_LATENCY=8150
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=642.46
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1556.13
+P99_LATENCY=8150
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=642.46
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1556.13
+P99_LATENCY=8150
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=52288 -v b=52652 -v c=718360 -v d=723903 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=cross-node -v p=64 -v r=5 -v st=2026-12-16T16:04:26.420+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=6.567 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=642.46
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1556.13
+P99_LATENCY=8150
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=642.46
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1556.13
+P99_LATENCY=8150
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=642.46
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1556.13
+P99_LATENCY=8150
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=hostNetwork scenario=cross-node test=TCP_CRR started=2026-12-16T16:04:26.420+00:00 value=642.46 retrans_local=0 retrans_remote=-1 loadavg=0.89 0.67 0.58'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one pod cross-node TCP_CRR 64 5
++ local net=pod sc=cross-node test=TCP_CRR size=64 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_cross-node_TCP_CRR.csv ]]
++ [[ cross-node == cross-node ]]
++ pin=1,1
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:05:45.531+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.1.148 -p 22065 -t TCP_CRR -l 10 -T 1,1 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=607.47
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1645.58
+P99_LATENCY=8562
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=607.47
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1645.58
+P99_LATENCY=8562
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=607.47
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1645.58
+P99_LATENCY=8562
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=607.47
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1645.58
+P99_LATENCY=8562
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=53350 -v b=53829 -v c=749657 -v d=755194 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=cross-node -v p=64 -v r=5 -v st=2026-12-16T16:05:45.531+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=8.651 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=607.47
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1645.58
+P99_LATENCY=8562
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=607.47
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1645.58
+P99_LATENCY=8562
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=607.47
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=1645.58
+P99_LATENCY=8562
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=veth scenario=cross-node test=TCP_CRR started=2026-12-16T16:05:45.531+00:00 value=607.47 retrans_local=0 retrans_remote=-1 loadavg=0.60 0.62 0.57'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host same-node TCP_RR 64 5
++ local net=host sc=same-node test=TCP_RR size=64 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_RR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:07:04.639+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=26238.40
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.05
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=26238.40
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.05
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=26238.40
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.05
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=26238.40
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.05
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=54523 -v b=55512 -v c=780951 -v d=784994 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_RR -v s=same-node -v p=64 -v r=5 -v st=2026-12-16T16:07:04.639+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=24.462 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=26238.40
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.05
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=26238.40
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.05
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=26238.40
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=38.05
+P99_LATENCY=94
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=hostNetwork scenario=same-node test=TCP_RR started=2026-12-16T16:07:04.639+00:00 value=26238.40 retrans_local=0 retrans_remote=0 loadavg=0.67 0.62 0.57'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for net in "${order[@]}"
++ one pod same-node TCP_RR 64 5
++ local net=pod sc=same-node test=TCP_RR size=64 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_RR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:07:16.749+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_RR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=27559.65
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.22
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=27559.65
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.22
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+THROUGHPUT=27559.65
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.22
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0
++ printf '%s\n' 'THROUGHPUT=27559.65
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.22
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ hostname
+++ uname -r
+++ awk -v a=55528 -v b=56499 -v c=785793 -v d=789825 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_RR -v s=same-node -v p=64 -v r=5 -v st=2026-12-16T16:07:16.749+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=24.082 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=27559.65
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.22
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ printf '%s\n' 'THROUGHPUT=27559.65
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.22
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=27559.65
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=36.22
+P99_LATENCY=91
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=0'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=veth scenario=same-node test=TCP_RR started=2026-12-16T16:07:16.749+00:00 value=27559.65 retrans_local=0 retrans_remote=0 loadavg=0.76 0.64 0.57'
++ [[ TCP_RR == TCP_CRR ]]
++ sleep 2
++ for cell in "${cells[@]}"
++ read -r sc test size
++ for net in "${order[@]}"
++ one host same-node TCP_CRR 64 5
++ local net=host sc=same-node test=TCP_CRR size=64 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ host == host ]]
++ name=hostNetwork
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/hostNetwork_same-node_TCP_CRR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:07:28.862+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-host -- /opt/netperf/netperf -j -H 192.168.5.131 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=13844.10
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.17
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=13844.10
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.17
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=13844.10
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.17
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=13844.10
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.17
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=56518 -v b=57524 -v c=790626 -v d=796031 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=hostNetwork -v w=TCP_CRR -v s=same-node -v p=64 -v r=5 -v st=2026-12-16T16:07:28.862+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=18.612 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=13844.10
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.17
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=13844.10
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.17
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=13844.10
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=72.17
+P99_LATENCY=157
+LOCAL_TRANSPORT_RETRANS=0
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=hostNetwork scenario=same-node test=TCP_CRR started=2026-12-16T16:07:28.862+00:00 value=13844.10 retrans_local=0 retrans_remote=-1 loadavg=0.94 0.69 0.59'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ for net in "${order[@]}"
++ one pod same-node TCP_CRR 64 5
++ local net=pod sc=same-node test=TCP_CRR size=64 run=5 name f pin fmt opt keys started raw b1 t1 b2 t2
++ [[ pod == host ]]
++ name=veth
++ f=results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv
++ [[ -e results/followup/F23-e3-netperf-veth2-20261216T153729Z/veth_same-node_TCP_CRR.csv ]]
++ [[ same-node == cross-node ]]
++ pin=1,2
++ case $test in
++ fmt=(-j)
++ opt=(-r "$size,$size")
++ keys=THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY
++ keys+=,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T16:08:47.974+00:00
++ read -r b1 t1
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
+++ timeout 70s k3s kubectl -n e3-netperf exec client-pod -- /opt/netperf/netperf -j -H 10.42.0.173 -p 22065 -t TCP_CRR -l 10 -T 1,2 -P 0 -- -r 64,64 -k THROUGHPUT,THROUGHPUT_UNITS,MEAN_LATENCY,P99_LATENCY,LOCAL_TRANSPORT_RETRANS,REMOTE_TRANSPORT_RETRANS
++ raw='THROUGHPUT=9036.25
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.56
+P99_LATENCY=225
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
++ read -r b2 t2
+++ cpu_snapshot
+++ awk '/^cpu /{b=$2+$3+$4+$7+$8+$9; print b, b+$5+$6; exit}' /proc/stat
++ printf '%s\n' 'THROUGHPUT=9036.25
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.56
+P99_LATENCY=225
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+THROUGHPUT=9036.25
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.56
+P99_LATENCY=225
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1
++ printf '%s\n' 'THROUGHPUT=9036.25
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.56
+P99_LATENCY=225
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ hostname
+++ uname -r
+++ awk -v a=58059 -v b=59281 -v c=821788 -v d=826586 'BEGIN{printf "%.3f", 100*(b-a)/(d-c)}'
++ awk -F= -v OFS=, -v e=e3 -v m=veth -v w=TCP_CRR -v s=same-node -v p=64 -v r=5 -v st=2026-12-16T16:08:47.974+00:00 -v h=ubuntu-VMware-Virtual-Platform -v kr=6.8.0-151-generic -v cpu=25.469 '
+        { v[$1] = $2 }
+        END {
+            if (!(v["THROUGHPUT"] > 0)) { print "netperf 沒有有效結果" > "/dev/stderr"; exit 1 }
+            pre = e OFS m OFS w OFS s OFS p OFS 1 OFS r OFS st OFS h OFS kr
+            if (w == "TCP_STREAM") {
+                if (v["THROUGHPUT_UNITS"] != "10^6bits/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "throughput_mbps", "Mbit/s", v["THROUGHPUT"]
+            } else {
+                if (v["THROUGHPUT_UNITS"] != "Trans/s") { print "單位錯誤" > "/dev/stderr"; exit 1 }
+                print pre, "rate_ops_s", "ops/s", v["THROUGHPUT"]
+                print pre, "latency_mean_us", "us", v["MEAN_LATENCY"]
+                print pre, "latency_p99_us", "us", v["P99_LATENCY"]
+            }
+            print pre, "cpu_pct", "%", cpu
+        }'
+++ printf '%s\n' 'THROUGHPUT=9036.25
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.56
+P99_LATENCY=225
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^THROUGHPUT=//p'
+++ printf '%s\n' 'THROUGHPUT=9036.25
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.56
+P99_LATENCY=225
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^LOCAL_TRANSPORT_RETRANS=//p'
+++ printf '%s\n' 'THROUGHPUT=9036.25
+THROUGHPUT_UNITS=Trans/s
+MEAN_LATENCY=110.56
+P99_LATENCY=225
+LOCAL_TRANSPORT_RETRANS=-1
+REMOTE_TRANSPORT_RETRANS=-1'
+++ sed -n 's/^REMOTE_TRANSPORT_RETRANS=//p'
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 net=veth scenario=same-node test=TCP_CRR started=2026-12-16T16:08:47.974+00:00 value=9036.25 retrans_local=-1 retrans_remote=-1 loadavg=0.80 0.68 0.59'
++ [[ TCP_CRR == TCP_CRR ]]
++ sleep 65
++ (( run++  ))
++ (( run <= reps ))
++ k -n e3-netperf delete pod -l app=f23 --wait=false
++ k3s kubectl -n e3-netperf delete pod -l app=f23 --wait=false
+pod "client-host" deleted from e3-netperf namespace
+pod "client-pod" deleted from e3-netperf namespace
+pod "server-host-n1" deleted from e3-netperf namespace
+pod "server-host-n2" deleted from e3-netperf namespace
+pod "server-pod-n1" deleted from e3-netperf namespace
+pod "server-pod-n2" deleted from e3-netperf namespace
++ date -u +%Y-%m-%dT%H:%M:%SZ
++ [[ -n ubuntu ]]
++ chown -R ubuntu: results/followup/F23-e3-netperf-veth2-20261216T153729Z
++ echo 完成：results/followup/F23-e3-netperf-veth2-20261216T153729Z
+完成：results/followup/F23-e3-netperf-veth2-20261216T153729Z
+
+Script done on 2026-12-17 00:10:07+08:00 [COMMAND_EXIT_CODE="0"]

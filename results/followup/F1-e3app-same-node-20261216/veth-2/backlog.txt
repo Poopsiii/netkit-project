@@ -1,0 +1,14 @@
+Attaching 1 probe...
+
+
+@netif_rx[lxc47a661c0a106]: 1
+@netif_rx[lxc4456e57d65ad]: 38
+@netif_rx[cilium]: 58
+@netif_rx[lxc_health]: 78
+@netif_rx[lxc20d4ae3cfe35]: 1053
+@netif_rx[lxcf8f67b207879]: 2692
+@netif_rx[eth0]: 4391
+@netif_rx[lo]: 24422
+@netif_rx[lxc610439d75199]: 2008724
+@netif_rx[lxcd83830f1c8f0]: 68240304
+@netif_rx[lxcece9d9e051d6]: 70266649
