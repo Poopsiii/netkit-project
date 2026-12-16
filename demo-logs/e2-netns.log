@@ -1,0 +1,756 @@
+Script started on 2026-12-17 00:42:36+08:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="80" LINES="24"]
+[?2004h]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ [7mwhoami; hostname; date[27m
+[7muname -r[27m
+[7mgit log --oneline -1[27m
+
+[7msudo bash -x scripts/e2/setup_netns.sh veth[27m
+[7msudo ip netns exec e2-srv netserver[27m
+[7msudo ip netns exec e2-cli netperf -H 10.201.2.2 -t TCP_RR -l 5 -v 2 -- -r 64,64[27m
+[7msudo pkill -x netserver; sudo bash -x scripts/e2/setup_netns.sh down[27m
+
+[7msudo bash -x scripts/e2/setup_netns.sh netkit[27m
+[7msudo ip netns exec e2-srv netserver[27m
+[7msudo ip netns exec e2-cli netperf -H 10.201.2.2 -t TCP_RR -l 5 -v 2 -- -r 64,64[27m
+[7msudo pkill -x netserver; sudo bash -x scripts/e2/setup_netns.sh down[27m
+
+[7mgrep -E "^\| (workload|TCP_RR \| 64 )" results/final/e2/summary.md | head -3[27m
+[7mexit[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ whoami; hostname; date
+uname -r
+git log --oneline -1
+
+sudo bash -x scripts/e2/setup_netns.sh veth
+sudo ip netns exec e2-srv netserver
+sudo ip netns exec e2-cli netperf -H 10.201.2.2 -t TCP_RR -l 5 -v 2 -- -r 64,64
+sudo pkill -x netserver; sudo bash -x scripts/e2/setup_netns.sh down
+
+sudo bash -x scripts/e2/setup_netns.sh netkit
+sudo ip netns exec e2-srv netserver
+sudo ip netns exec e2-cli netperf -H 10.201.2.2 -t TCP_RR -l 5 -v 2 -- -r 64,64
+sudo pkill -x netserver; sudo bash -x scripts/e2/setup_netns.sh down
+
+grep -E "^\| (workload|TCP_RR \| 64 )" results/final/e2/summary.md | head -3
+exit
+[?2004lubuntu
+ubuntu-VMware-Virtual-Platform
+Thu Dec 17 12:42:55 AM CST 2026
+6.8.0-151-generic
+[?1h=[33m58f4e38[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mb/followup[m[33m, [m[1;31morigin/b/followup[m[33m)[m F23/F1 veth 第二輪主機環境紀錄[m
+[K[?1l>[sudo] password for ubuntu: 
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ CLI=e2-cli
++ SRV=e2-srv
++ STATE=/run/e2-netns.ip_forward
++ ((  EUID == 0  ))
++ case ${1:-} in
++ up veth
++ local mode=veth
++ down
++ ip netns del e2-cli
++ true
++ ip netns del e2-srv
++ true
++ ip link del e2h1
++ true
++ ip link del e2h2
++ true
++ [[ -f /run/e2-netns.ip_forward ]]
++ ip netns add e2-srv
++ ip -n e2-srv link set lo up
++ [[ veth == loopback ]]
++ ip netns add e2-cli
++ ip -n e2-cli link set lo up
++ sysctl -n net.ipv4.ip_forward
++ sysctl -qw net.ipv4.ip_forward=1
++ wire veth 1 e2-cli
++ local mode=veth i=1 ns=e2-cli
++ make_pair veth e2h1 e2c1 e2-cli
++ local mode=veth hdev=e2h1 cdev=e2c1 ns=e2-cli
++ case $mode in
++ ip link add e2h1 type veth peer name e2c1
++ ip link set e2c1 netns e2-cli
++ ip addr add 10.201.1.1/24 dev e2h1
++ ip link set e2h1 up
++ ip -n e2-cli addr add 10.201.1.2/24 dev e2c1
++ ip -n e2-cli link set e2c1 up
++ ip -n e2-cli route add default via 10.201.1.1 dev e2c1
++ wire veth 2 e2-srv
++ local mode=veth i=2 ns=e2-srv
++ make_pair veth e2h2 e2c2 e2-srv
++ local mode=veth hdev=e2h2 cdev=e2c2 ns=e2-srv
++ case $mode in
++ ip link add e2h2 type veth peer name e2c2
++ ip link set e2c2 netns e2-srv
++ ip addr add 10.201.2.1/24 dev e2h2
++ ip link set e2h2 up
++ ip -n e2-srv addr add 10.201.2.2/24 dev e2c2
++ ip -n e2-srv link set e2c2 up
++ ip -n e2-srv route add default via 10.201.2.1 dev e2c2
++ ip netns exec e2-cli ping -c 3 -W 1 10.201.2.2
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.067 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.048 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.037 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2054ms
+rtt min/avg/max/mdev = 0.037/0.050/0.067/0.012 ms
++ echo 'CLIENT_NS=e2-cli TARGET=10.201.2.2'
+CLIENT_NS=e2-cli TARGET=10.201.2.2
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+MIGRATED TCP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 10.201.2.2 () port 0 AF_INET : demo : first burst 0
+Local /Remote
+Socket Size   Request  Resp.   Elapsed  Trans.
+Send   Recv   Size     Size    Time     Rate         
+bytes  Bytes  bytes    bytes   secs.    per sec   
+
+16384  131072 64       64      5.00     28977.11   
+16384  131072
+Alignment      Offset         RoundTrip  Trans    Throughput
+Local  Remote  Local  Remote  Latency    Rate     10^6bits/s
+Send   Recv    Send   Recv    usec/Tran  per sec  Outbound   Inbound
+    8      0       0      0   34.510   28977.110 14.836    14.836
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ CLI=e2-cli
++ SRV=e2-srv
++ STATE=/run/e2-netns.ip_forward
++ ((  EUID == 0  ))
++ case ${1:-} in
++ down
++ ip netns del e2-cli
++ ip netns del e2-srv
++ ip link del e2h1
++ true
++ ip link del e2h2
++ [[ -f /run/e2-netns.ip_forward ]]
+++ cat /run/e2-netns.ip_forward
++ sysctl -qw net.ipv4.ip_forward=0
++ rm -f /run/e2-netns.ip_forward
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ CLI=e2-cli
++ SRV=e2-srv
++ STATE=/run/e2-netns.ip_forward
++ ((  EUID == 0  ))
++ case ${1:-} in
++ up netkit
++ local mode=netkit
++ down
++ ip netns del e2-cli
++ true
++ ip netns del e2-srv
++ true
++ ip link del e2h1
++ true
++ ip link del e2h2
++ true
++ [[ -f /run/e2-netns.ip_forward ]]
++ ip netns add e2-srv
++ ip -n e2-srv link set lo up
++ [[ netkit == loopback ]]
++ ip netns add e2-cli
++ ip -n e2-cli link set lo up
++ sysctl -n net.ipv4.ip_forward
++ sysctl -qw net.ipv4.ip_forward=1
++ wire netkit 1 e2-cli
++ local mode=netkit i=1 ns=e2-cli
++ make_pair netkit e2h1 e2c1 e2-cli
++ local mode=netkit hdev=e2h1 cdev=e2c1 ns=e2-cli
++ case $mode in
++ /usr/local/bin/ip-netkit link add e2h1 type netkit peer name e2c1
++ ip link set e2c1 netns e2-cli
++ ip addr add 10.201.1.1/24 dev e2h1
++ ip link set e2h1 up
++ ip -n e2-cli addr add 10.201.1.2/24 dev e2c1
++ ip -n e2-cli link set e2c1 up
++ ip -n e2-cli route add default via 10.201.1.1 dev e2c1
++ wire netkit 2 e2-srv
++ local mode=netkit i=2 ns=e2-srv
++ make_pair netkit e2h2 e2c2 e2-srv
++ local mode=netkit hdev=e2h2 cdev=e2c2 ns=e2-srv
++ case $mode in
++ /usr/local/bin/ip-netkit link add e2h2 type netkit peer name e2c2
++ ip link set e2c2 netns e2-srv
++ ip addr add 10.201.2.1/24 dev e2h2
++ ip link set e2h2 up
++ ip -n e2-srv addr add 10.201.2.2/24 dev e2c2
++ ip -n e2-srv link set e2c2 up
++ ip -n e2-srv route add default via 10.201.2.1 dev e2c2
++ ip netns exec e2-cli ping -c 3 -W 1 10.201.2.2
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.031 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.027 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.048 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2028ms
+rtt min/avg/max/mdev = 0.027/0.035/0.048/0.009 ms
++ echo 'CLIENT_NS=e2-cli TARGET=10.201.2.2'
+CLIENT_NS=e2-cli TARGET=10.201.2.2
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+MIGRATED TCP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 10.201.2.2 () port 0 AF_INET : demo : first burst 0
+Local /Remote
+Socket Size   Request  Resp.   Elapsed  Trans.
+Send   Recv   Size     Size    Time     Rate         
+bytes  Bytes  bytes    bytes   secs.    per sec   
+
+16384  131072 64       64      5.00     28566.61   
+16384  131072
+Alignment      Offset         RoundTrip  Trans    Throughput
+Local  Remote  Local  Remote  Latency    Rate     10^6bits/s
+Send   Recv    Send   Recv    usec/Tran  per sec  Outbound   Inbound
+    8      0       0      0   35.006   28566.612 14.626    14.626
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ CLI=e2-cli
++ SRV=e2-srv
++ STATE=/run/e2-netns.ip_forward
++ ((  EUID == 0  ))
++ case ${1:-} in
++ down
++ ip netns del e2-cli
++ ip netns del e2-srv
++ ip link del e2h1
++ ip link del e2h2
++ true
++ [[ -f /run/e2-netns.ip_forward ]]
+++ cat /run/e2-netns.ip_forward
++ sysctl -qw net.ipv4.ip_forward=0
++ rm -f /run/e2-netns.ip_forward
+| workload | payload B | conns | loopback | veth | netkit | netkit vs veth | 最大／最小 |
+| workload | payload B | conns | loopback | veth | netkit | netkit vs veth | 最大／最小 |
+| TCP_RR | 64 | 1 | 7115.5 | 7263.5 | 7270.8 | +0.1% | 1.03× |
+exit
+
+Script done on 2026-12-17 00:43:12+08:00 [COMMAND_EXIT_CODE="0"]
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             [?2004h]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ [7mwhoami; hostname; date[27m
+[7muname -r[27m
+[7mgit log --oneline -1[27m
+
+[7msudo bash -x scripts/e2/setup_netns.sh veth[27m
+[7msudo ip netns exec e2-srv netserver[27m
+[7msudo ip netns exec e2-cli netperf -H 10.201.2.2 -t TCP_RR -l 5 -v 2 -- -r 64,64[27m
+[7msudo pkill -x netserver; sudo bash -x scripts/e2/setup_netns.sh down[27m
+
+[7msudo bash -x scripts/e2/setup_netns.sh netkit[27m
+[7msudo ip netns exec e2-srv netserver[27m
+[7msudo ip netns exec e2-cli netperf -H 10.201.2.2 -t TCP_RR -l 5 -v 2 -- -r 64,64[27m
+[7msudo pkill -x netserver; sudo bash -x scripts/e2/setup_netns.sh down[27m
+
+[7mgrep -E "^\| (workload|TCP_RR \| 64 )" results/final/e2/summary.md | head -3[27m
+[7mexit[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ whoami; hostname; date
+uname -r
+git log --oneline -1
+
+sudo bash -x scripts/e2/setup_netns.sh veth
+sudo ip netns exec e2-srv netserver
+sudo ip netns exec e2-cli netperf -H 10.201.2.2 -t TCP_RR -l 5 -v 2 -- -r 64,64
+sudo pkill -x netserver; sudo bash -x scripts/e2/setup_netns.sh down
+
+sudo bash -x scripts/e2/setup_netns.sh netkit
+sudo ip netns exec e2-srv netserver
+sudo ip netns exec e2-cli netperf -H 10.201.2.2 -t TCP_RR -l 5 -v 2 -- -r 64,64
+sudo pkill -x netserver; sudo bash -x scripts/e2/setup_netns.sh down
+
+grep -E "^\| (workload|TCP_RR \| 64 )" results/final/e2/summary.md | head -3
+exit
+[?2004lubuntu
+ubuntu-VMware-Virtual-Platform
+Thu Dec 17 12:42:55 AM CST 2026
+6.8.0-151-generic
+[?1h=[33m58f4e38[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mb/followup[m[33m, [m[1;31morigin/b/followup[m[33m)[m F23/F1 veth 第二輪主機環境紀錄[m
+[K[?1l>[sudo] password for ubuntu: 
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ CLI=e2-cli
++ SRV=e2-srv
++ STATE=/run/e2-netns.ip_forward
++ ((  EUID == 0  ))
++ case ${1:-} in
++ up veth
++ local mode=veth
++ down
++ ip netns del e2-cli
++ true
++ ip netns del e2-srv
++ true
++ ip link del e2h1
++ true
++ ip link del e2h2
++ true
++ [[ -f /run/e2-netns.ip_forward ]]
++ ip netns add e2-srv
++ ip -n e2-srv link set lo up
++ [[ veth == loopback ]]
++ ip netns add e2-cli
++ ip -n e2-cli link set lo up
++ sysctl -n net.ipv4.ip_forward
++ sysctl -qw net.ipv4.ip_forward=1
++ wire veth 1 e2-cli
++ local mode=veth i=1 ns=e2-cli
++ make_pair veth e2h1 e2c1 e2-cli
++ local mode=veth hdev=e2h1 cdev=e2c1 ns=e2-cli
++ case $mode in
++ ip link add e2h1 type veth peer name e2c1
++ ip link set e2c1 netns e2-cli
++ ip addr add 10.201.1.1/24 dev e2h1
++ ip link set e2h1 up
++ ip -n e2-cli addr add 10.201.1.2/24 dev e2c1
++ ip -n e2-cli link set e2c1 up
++ ip -n e2-cli route add default via 10.201.1.1 dev e2c1
++ wire veth 2 e2-srv
++ local mode=veth i=2 ns=e2-srv
++ make_pair veth e2h2 e2c2 e2-srv
++ local mode=veth hdev=e2h2 cdev=e2c2 ns=e2-srv
++ case $mode in
++ ip link add e2h2 type veth peer name e2c2
++ ip link set e2c2 netns e2-srv
++ ip addr add 10.201.2.1/24 dev e2h2
++ ip link set e2h2 up
++ ip -n e2-srv addr add 10.201.2.2/24 dev e2c2
++ ip -n e2-srv link set e2c2 up
++ ip -n e2-srv route add default via 10.201.2.1 dev e2c2
++ ip netns exec e2-cli ping -c 3 -W 1 10.201.2.2
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.067 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.048 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.037 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2054ms
+rtt min/avg/max/mdev = 0.037/0.050/0.067/0.012 ms
++ echo 'CLIENT_NS=e2-cli TARGET=10.201.2.2'
+CLIENT_NS=e2-cli TARGET=10.201.2.2
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+MIGRATED TCP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 10.201.2.2 () port 0 AF_INET : demo : first burst 0
+Local /Remote
+Socket Size   Request  Resp.   Elapsed  Trans.
+Send   Recv   Size     Size    Time     Rate         
+bytes  Bytes  bytes    bytes   secs.    per sec   
+
+16384  131072 64       64      5.00     28977.11   
+16384  131072
+Alignment      Offset         RoundTrip  Trans    Throughput
+Local  Remote  Local  Remote  Latency    Rate     10^6bits/s
+Send   Recv    Send   Recv    usec/Tran  per sec  Outbound   Inbound
+    8      0       0      0   34.510   28977.110 14.836    14.836
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ CLI=e2-cli
++ SRV=e2-srv
++ STATE=/run/e2-netns.ip_forward
++ ((  EUID == 0  ))
++ case ${1:-} in
++ down
++ ip netns del e2-cli
++ ip netns del e2-srv
++ ip link del e2h1
++ true
++ ip link del e2h2
++ [[ -f /run/e2-netns.ip_forward ]]
+++ cat /run/e2-netns.ip_forward
++ sysctl -qw net.ipv4.ip_forward=0
++ rm -f /run/e2-netns.ip_forward
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ CLI=e2-cli
++ SRV=e2-srv
++ STATE=/run/e2-netns.ip_forward
++ ((  EUID == 0  ))
++ case ${1:-} in
++ up netkit
++ local mode=netkit
++ down
++ ip netns del e2-cli
++ true
++ ip netns del e2-srv
++ true
++ ip link del e2h1
++ true
++ ip link del e2h2
++ true
++ [[ -f /run/e2-netns.ip_forward ]]
++ ip netns add e2-srv
++ ip -n e2-srv link set lo up
++ [[ netkit == loopback ]]
++ ip netns add e2-cli
++ ip -n e2-cli link set lo up
++ sysctl -n net.ipv4.ip_forward
++ sysctl -qw net.ipv4.ip_forward=1
++ wire netkit 1 e2-cli
++ local mode=netkit i=1 ns=e2-cli
++ make_pair netkit e2h1 e2c1 e2-cli
++ local mode=netkit hdev=e2h1 cdev=e2c1 ns=e2-cli
++ case $mode in
++ /usr/local/bin/ip-netkit link add e2h1 type netkit peer name e2c1
++ ip link set e2c1 netns e2-cli
++ ip addr add 10.201.1.1/24 dev e2h1
++ ip link set e2h1 up
++ ip -n e2-cli addr add 10.201.1.2/24 dev e2c1
++ ip -n e2-cli link set e2c1 up
++ ip -n e2-cli route add default via 10.201.1.1 dev e2c1
++ wire netkit 2 e2-srv
++ local mode=netkit i=2 ns=e2-srv
++ make_pair netkit e2h2 e2c2 e2-srv
++ local mode=netkit hdev=e2h2 cdev=e2c2 ns=e2-srv
++ case $mode in
++ /usr/local/bin/ip-netkit link add e2h2 type netkit peer name e2c2
++ ip link set e2c2 netns e2-srv
++ ip addr add 10.201.2.1/24 dev e2h2
++ ip link set e2h2 up
++ ip -n e2-srv addr add 10.201.2.2/24 dev e2c2
++ ip -n e2-srv link set e2c2 up
++ ip -n e2-srv route add default via 10.201.2.1 dev e2c2
++ ip netns exec e2-cli ping -c 3 -W 1 10.201.2.2
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.031 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.027 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.048 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2028ms
+rtt min/avg/max/mdev = 0.027/0.035/0.048/0.009 ms
++ echo 'CLIENT_NS=e2-cli TARGET=10.201.2.2'
+CLIENT_NS=e2-cli TARGET=10.201.2.2
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+MIGRATED TCP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 10.201.2.2 () port 0 AF_INET : demo : first burst 0
+Local /Remote
+Socket Size   Request  Resp.   Elapsed  Trans.
+Send   Recv   Size     Size    Time     Rate         
+bytes  Bytes  bytes    bytes   secs.    per sec   
+
+16384  131072 64       64      5.00     28566.61   
+16384  131072
+Alignment      Offset         RoundTrip  Trans    Throughput
+Local  Remote  Local  Remote  Latency    Rate     10^6bits/s
+Send   Recv    Send   Recv    usec/Tran  per sec  Outbound   Inbound
+    8      0       0      0   35.006   28566.612 14.626    14.626
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ CLI=e2-cli
++ SRV=e2-srv
++ STATE=/run/e2-netns.ip_forward
++ ((  EUID == 0  ))
++ case ${1:-} in
++ down
++ ip netns del e2-cli
++ ip netns del e2-srv
++ ip link del e2h1
++ ip link del e2h2
++ true
++ [[ -f /run/e2-netns.ip_forward ]]
+++ cat /run/e2-netns.ip_forward
++ sysctl -qw net.ipv4.ip_forward=0
++ rm -f /run/e2-netns.ip_forward
+| workload | payload B | conns | loopback | veth | netkit | netkit vs veth | 最大／最小 |
+| workload | payload B | conns | loopback | veth | netkit | netkit vs veth | 最大／最小 |
+| TCP_RR | 64 | 1 | 7115.5 | 7263.5 | 7270.8 | +0.1% | 1.03× |
+exit
+[?2004h]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ [7mscript -q -f -T ~/demo-l[27m[7mo[27m[7mgs/e5-bpf.timing ~/demo-logs/e5-bpf.log[27m[A]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ script -q -f -T ~/demo-logs/e5-bpf.timing ~/demo-logs/e5-bpf.log
+[?2004l[?2004h]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ [7mwhoami; hostname; date[27m
+[7muname -r[27m
+[7mgit log --oneline -1[27m
+
+[7msudo bash -x scripts/e5/setup_e5.sh 1 netkit[27m
+[7msudo bpftrace scripts/e5/backlog_e5.bt & sleep 3; sudo ip netns exec e5-cli netp[27m[7me[27m[7mrf -H 10.202.2.2 -t TCP_RR -l 5 -T 1,1 -- -r 64,64; wait[27m[A[A[A[A[A[Awhoami; hostname; date
+uname -r
+git log --oneline -1
+
+sudo bash -x scripts/e5/setup_e5.sh 1 netkit
+sudo bpftrace scripts/e5/backlog_e5.bt & sleep 3; sudo ip netns exec e5-cli netperf -H 10.202.2.2 -t TCP_RR -l 5 -T 1,1 -- -r 64,64; wait
+[?2004lubuntu
+ubuntu-VMware-Virtual-Platform
+Thu Dec 17 12:43:52 AM CST 2026
+6.8.0-151-generic
+[?1h=[33m58f4e38[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mb/followup[m[33m, [m[1;31morigin/b/followup[m[33m)[m F23/F1 veth 第二輪主機環境紀錄[m
+[K[?1l>[sudo] password for ubuntu: 
++ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ STATE=/run/e5-netns.ip_forward
++++ dirname -- scripts/e5/setup_e5.sh
+++ cd -- scripts/e5/bpf
+++ pwd
++ BPF_DIR=/home/ubuntu/netkit-project/scripts/e5/bpf
++ PIN=/sys/fs/bpf/e5
++ ((  EUID == 0  ))
++ node=1
++ mode=netkit
++ case $node in
++ peer=2
++ ns=e5-cli
++ NM_CONF=/etc/NetworkManager/conf.d/99-e5-net.conf
++ case $mode in
++ nic_up
+++ find_nic
+++ nics=()
+++ local def nics d n
++++ ip -4 route show default
++++ awk '{print $5; exit}'
+++ def=ens33
+++ for d in /sys/class/net/*
+++ n=ens33
+++ [[ -e /sys/class/net/ens33/device ]]
+++ [[ ens33 != \e\n\s\3\3 ]]
+++ for d in /sys/class/net/*
+++ n=ens37
+++ [[ -e /sys/class/net/ens37/device ]]
+++ [[ ens37 != \e\n\s\3\3 ]]
+++ nics+=("$n")
+++ for d in /sys/class/net/*
+++ n=lo
+++ [[ -e /sys/class/net/lo/device ]]
+++ ((  1 != 1  ))
+++ echo ens37
++ nic=ens37
++ nm_release
++ local mac
+++ cat /sys/class/net/ens37/address
++ mac=00:0c:29:92:bc:b4
++ [[ -d /etc/NetworkManager/conf.d ]]
++ grep -qs mac:00:0c:29:92:bc:b4 /etc/NetworkManager/conf.d/99-e5-net.conf
++ command -v nmcli
++ nmcli device set ens37 managed no
++ ip link set ens37 up
++ nic_offload
++ local driver
+++ ethtool -i ens37
+++ awk '/^driver:/{print $2}'
++ driver=e1000
++ case $driver in
++ ethtool -K ens37 tso off gso off
++ echo 'e1000：已關閉 ens37 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）'
+e1000：已關閉 ens37 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）
++ ip -4 addr show dev ens37
++ grep -q 192.168.50.1/24
++ ns_up netkit
++ ns_down
++ bpf_down
++ rm -rf /sys/fs/bpf/e5
++ ip netns del e5-cli
++ true
++ ip link del e5h
++ true
++ ip route del 10.202.2.0/24
++ true
++ [[ -f /run/e5-netns.ip_forward ]]
++ ip netns add e5-cli
++ ip -n e5-cli link set lo up
++ case $1 in
++ /usr/local/bin/ip-netkit link add e5h type netkit peer name e5c
++ ip link set e5c netns e5-cli
++ ip addr add 10.202.1.1/24 dev e5h
++ ip link set e5h up
++ ip -n e5-cli addr add 10.202.1.2/24 dev e5c
++ ip -n e5-cli link set e5c up
++ ip -n e5-cli route add default via 10.202.1.1 dev e5c
++ ip route add 10.202.2.0/24 via 192.168.50.2 dev ens37
++ [[ -f /run/e5-netns.ip_forward ]]
++ sysctl -n net.ipv4.ip_forward
++ sysctl -qw net.ipv4.ip_forward=1
++ echo 'netkit 拓撲完成（e5-cli，10.202.1.2）。另一台也設定好後，用下列指令測試互通：'
+netkit 拓撲完成（e5-cli，10.202.1.2）。另一台也設定好後，用下列指令測試互通：
++ echo '  sudo ip netns exec e5-cli ping -c 3 10.202.2.2'
+  sudo ip netns exec e5-cli ping -c 3 10.202.2.2
++ [[ 1 == 1 ]]
++ echo 'CLIENT_NS=e5-cli TARGET=10.202.2.2'
+CLIENT_NS=e5-cli TARGET=10.202.2.2
+[1] 4467
+Attaching 3 probes...
+E5 backlog 計數，10 秒後結束
+MIGRATED TCP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 10.202.2.2 () port 0 AF_INET : demo : first burst 0 : cpu bind
+Local /Remote
+Socket Size   Request  Resp.   Elapsed  Trans.
+Send   Recv   Size     Size    Time     Rate         
+bytes  Bytes  bytes    bytes   secs.    per sec   
+
+16384  131072 64       64      5.00     2584.84   
+16384  131072
+
+=== backlog 結果 ===
+@by_device[e5c]: 12953
+@by_device[e5h]: 12955
+@total: 25908
+
+
+@by_device[e5c]: 12953
+@by_device[e5h]: 12955
+@total: 25908
+[1]+  Done                    sudo bpftrace scripts/e5/backlog_e5.bt
+[?2004h]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ [7msudo bash -x scripts/e5/[27m[7ms[27m[7metup_e5.sh 1 netkit-bpf [27m
+[7msudo bpftrace scripts/e5/backlog_e5.bt & sleep 3; sudo ip netns exec e5-cli netp[27m[7me[27m[7mrf -H 10.202.2.2 -t TCP_RR -l 5 -T 1,1 -- -r 64,64; wait [27m
+[7msudo bash scripts/e5/setup_e5.sh 1 down[27m
+[7mexit[27m[A[A[A[A[A]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ sudo bash -x scripts/e5/setup_e5.sh 1 netkit-bpf
+sudo bpftrace scripts/e5/backlog_e5.bt & sleep 3; sudo ip netns exec e5-cli netperf -H 10.202.2.2 -t TCP_RR -l 5 -T 1,1 -- -r 64,64; wait
+sudo bash scripts/e5/setup_e5.sh 1 down
+exit
+[?2004l+ set -euo pipefail
++ IPNK=/usr/local/bin/ip-netkit
++ STATE=/run/e5-netns.ip_forward
++++ dirname -- scripts/e5/setup_e5.sh
+++ cd -- scripts/e5/bpf
+++ pwd
++ BPF_DIR=/home/ubuntu/netkit-project/scripts/e5/bpf
++ PIN=/sys/fs/bpf/e5
++ ((  EUID == 0  ))
++ node=1
++ mode=netkit-bpf
++ case $node in
++ peer=2
++ ns=e5-cli
++ NM_CONF=/etc/NetworkManager/conf.d/99-e5-net.conf
++ case $mode in
++ nic_up
+++ find_nic
+++ nics=()
+++ local def nics d n
++++ ip -4 route show default
++++ awk '{print $5; exit}'
+++ def=ens33
+++ for d in /sys/class/net/*
+++ n=e5h
+++ [[ -e /sys/class/net/e5h/device ]]
+++ for d in /sys/class/net/*
+++ n=ens33
+++ [[ -e /sys/class/net/ens33/device ]]
+++ [[ ens33 != \e\n\s\3\3 ]]
+++ for d in /sys/class/net/*
+++ n=ens37
+++ [[ -e /sys/class/net/ens37/device ]]
+++ [[ ens37 != \e\n\s\3\3 ]]
+++ nics+=("$n")
+++ for d in /sys/class/net/*
+++ n=lo
+++ [[ -e /sys/class/net/lo/device ]]
+++ ((  1 != 1  ))
+++ echo ens37
++ nic=ens37
++ nm_release
++ local mac
+++ cat /sys/class/net/ens37/address
++ mac=00:0c:29:92:bc:b4
++ [[ -d /etc/NetworkManager/conf.d ]]
++ grep -qs mac:00:0c:29:92:bc:b4 /etc/NetworkManager/conf.d/99-e5-net.conf
++ command -v nmcli
++ nmcli device set ens37 managed no
++ ip link set ens37 up
++ nic_offload
++ local driver
+++ ethtool -i ens37
+++ awk '/^driver:/{print $2}'
++ driver=e1000
++ case $driver in
++ ethtool -K ens37 tso off gso off
++ echo 'e1000：已關閉 ens37 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）'
+e1000：已關閉 ens37 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）
++ ip -4 addr show dev ens37
++ grep -q 192.168.50.1/24
++ ns_up netkit
++ ns_down
++ bpf_down
++ rm -rf /sys/fs/bpf/e5
++ ip netns del e5-cli
++ ip link del e5h
++ true
++ ip route del 10.202.2.0/24
++ [[ -f /run/e5-netns.ip_forward ]]
+++ cat /run/e5-netns.ip_forward
++ sysctl -qw net.ipv4.ip_forward=0
++ rm -f /run/e5-netns.ip_forward
++ ip netns add e5-cli
++ ip -n e5-cli link set lo up
++ case $1 in
++ /usr/local/bin/ip-netkit link add e5h type netkit peer name e5c
++ ip link set e5c netns e5-cli
++ ip addr add 10.202.1.1/24 dev e5h
++ ip link set e5h up
++ ip -n e5-cli addr add 10.202.1.2/24 dev e5c
++ ip -n e5-cli link set e5c up
++ ip -n e5-cli route add default via 10.202.1.1 dev e5c
++ ip route add 10.202.2.0/24 via 192.168.50.2 dev ens37
++ [[ -f /run/e5-netns.ip_forward ]]
++ sysctl -n net.ipv4.ip_forward
++ sysctl -qw net.ipv4.ip_forward=1
++ bpf_up netkit
++ local f
++ for f in e5_bpf e5_redirect.bpf.o
++ [[ -e /home/ubuntu/netkit-project/scripts/e5/bpf/e5_bpf ]]
++ for f in e5_bpf e5_redirect.bpf.o
++ [[ -e /home/ubuntu/netkit-project/scripts/e5/bpf/e5_redirect.bpf.o ]]
++ /home/ubuntu/netkit-project/scripts/e5/bpf/e5_bpf attach /home/ubuntu/netkit-project/scripts/e5/bpf/e5_redirect.bpf.o netkit ens37 e5h 10.202.1.0 10.202.2.0
+已掛載 nic_ingress → /sys/fs/bpf/e5/nic_ingress
+已掛載 netkit_peer → /sys/fs/bpf/e5/netkit_peer
++ echo 'netkit-bpf 拓撲完成（e5-cli，10.202.1.2）。另一台也設定好後，用下列指令測試互通：'
+netkit-bpf 拓撲完成（e5-cli，10.202.1.2）。另一台也設定好後，用下列指令測試互通：
++ echo '  sudo ip netns exec e5-cli ping -c 3 10.202.2.2'
+  sudo ip netns exec e5-cli ping -c 3 10.202.2.2
++ [[ 1 == 1 ]]
++ echo 'CLIENT_NS=e5-cli TARGET=10.202.2.2'
+CLIENT_NS=e5-cli TARGET=10.202.2.2
+[1] 4532
+Attaching 3 probes...
+E5 backlog 計數，10 秒後結束
+MIGRATED TCP REQUEST/RESPONSE TEST from 0.0.0.0 (0.0.0.0) port 0 AF_INET to 10.202.2.2 () port 0 AF_INET : demo : first burst 0 : cpu bind
+Local /Remote
+Socket Size   Request  Resp.   Elapsed  Trans.
+Send   Recv   Size     Size    Time     Rate         
+bytes  Bytes  bytes    bytes   secs.    per sec   
+
+16384  131072 64       64      5.00     3027.94   
+16384  131072
+
+=== backlog 結果 ===
+@by_device[e5h]: 22
+@by_device[e5c]: 24
+@total: 46
+
+
+@by_device[e5h]: 22
+@by_device[e5c]: 24
+@total: 46
+[1]+  Done                    sudo bpftrace scripts/e5/backlog_e5.bt
+exit
+[?2004h]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ [7mcd ~/netkit-project[27m
+[7mgit branch --show-current          # 應該顯示 b/followup[27m
+[7mgit pull[27m
+[7mls -la ~/demo-logs                 # 應該看到 e2-netns.log/.timing、e5-bpf.log/.[27m[7mt[27m[7miming [27m
+[7mmkdir -p demo-logs && cp ~/demo-logs/e2-netns.* ~/demo-logs/e5-bpf.* demo-logs/[27m
+[7mgit add demo-logs[27m
+[7mgit commit -m "B 的 Demo log：E2 netns、E5 BPF"[27m
+[7mgit push[27m[A[A[A[A[A[A[A[A]0;ubuntu@ubuntu-VMware-Virtual-Platform: ~/netkit-project[01;32mubuntu@ubuntu-VMware-Virtual-Platform[00m:[01;34m~/netkit-project[00m$ cd ~/netkit-project
+git branch --show-current          # 應該顯示 b/followup
+git pull
+ls -la ~/demo-logs                 # 應該看到 e2-netns.log/.timing、e5-bpf.log/.timing
+mkdir -p demo-logs && cp ~/demo-logs/e2-netns.* ~/demo-logs/e5-bpf.* demo-logs/
+git add demo-logs
+git commit -m "B 的 Demo log：E2 netns、E5 BPF"
+git push
+[?2004lb/followup
+remote: Enumerating objects: 22, done.[K
+remote: Counting objects:   4% (1/22)[Kremote: Counting objects:   9% (2/22)[Kremote: Counting objects:  13% (3/22)[Kremote: Counting objects:  18% (4/22)[Kremote: Counting objects:  22% (5/22)[Kremote: Counting objects:  27% (6/22)[Kremote: Counting objects:  31% (7/22)[Kremote: Counting objects:  36% (8/22)[Kremote: Counting objects:  40% (9/22)[Kremote: Counting objects:  45% (10/22)[Kremote: Counting objects:  50% (11/22)[Kremote: Counting objects:  54% (12/22)[Kremote: Counting objects:  59% (13/22)[Kremote: Counting objects:  63% (14/22)[Kremote: Counting objects:  68% (15/22)[Kremote: Counting objects:  72% (16/22)[Kremote: Counting objects:  77% (17/22)[Kremote: Counting objects:  81% (18/22)[Kremote: Counting objects:  86% (19/22)[Kremote: Counting objects:  90% (20/22)[Kremote: Counting objects:  95% (21/22)[Kremote: Counting objects: 100% (22/22)[Kremote: Counting objects: 100% (22/22), done.[K
+remote: Compressing objects:  16% (1/6)[Kremote: Compressing objects:  33% (2/6)[Kremote: Compressing objects:  50% (3/6)[Kremote: Compressing objects:  66% (4/6)[Kremote: Compressing objects:  83% (5/6)[Kremote: Compressing objects: 100% (6/6)[Kremote: Compressing objects: 100% (6/6), done.[K
+remote: Total 14 (delta 8), reused 14 (delta 8), pack-reused 0 (from 0)[K
+Unpacking objects:   7% (1/14)Unpacking objects:  14% (2/14)Unpacking objects:  21% (3/14)Unpacking objects:  28% (4/14)Unpacking objects:  35% (5/14)Unpacking objects:  42% (6/14)Unpacking objects:  50% (7/14)Unpacking objects:  57% (8/14)Unpacking objects:  64% (9/14)Unpacking objects:  71% (10/14)Unpacking objects:  78% (11/14)Unpacking objects:  85% (12/14)Unpacking objects:  92% (13/14)Unpacking objects: 100% (14/14)Unpacking objects: 100% (14/14), 12.89 KiB | 3.22 MiB/s, done.
+From https://github.com/Poopsiii/netkit-project
+   58f4e38..b75cfb4  b/followup -> origin/b/followup
+Updating 58f4e38..b75cfb4
+Fast-forward
+ AI_USAGE.md                                        |   2 [32m+[m
+ .../followup/F1-e3app-same-node-20261216/README.md |  63 [32m++++++++[m
+ .../README.md                                      |  21 [32m+++[m
+ .../F23-e3-netperf-veth-20261216T083256Z/README.md |  26 [32m++++[m
+ .../README.md                                      |  21 [32m+++[m
+ results/followup/README.md                         | 163 [32m+++++++++++++++++++++[m
+ 6 files changed, 296 insertions(+)
+ create mode 100644 results/followup/F1-e3app-same-node-20261216/README.md
+ create mode 100644 results/followup/F23-e3-netperf-netkit-20261216T141720Z/README.md
+ create mode 100644 results/followup/F23-e3-netperf-veth-20261216T083256Z/README.md
+ create mode 100644 results/followup/F23-e3-netperf-veth2-20261216T153729Z/README.md
+ create mode 100644 results/followup/README.md
+total 72
+drwxrwxr-x  2 ubuntu ubuntu  4096 Dec 17 00:34 [0m[01;34m.[0m
+drwxr-x--- 18 ubuntu ubuntu  4096 Dec 17 00:43 [01;34m..[0m
+-rw-rw-r--  1 ubuntu ubuntu 33294 Dec 17 00:54 e2-netns.log
+-rw-rw-r--  1 ubuntu ubuntu  4835 Dec 17 00:54 e2-netns.timing
+-rw-rw-r--  1 ubuntu ubuntu  9663 Dec 17 00:44 e5-bpf.log
+-rw-rw-r--  1 ubuntu ubuntu  1482 Dec 17 00:44 e5-bpf.timing
