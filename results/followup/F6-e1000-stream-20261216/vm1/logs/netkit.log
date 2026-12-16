@@ -1,0 +1,202 @@
+Script started on 2026-12-16 16:07:53+08:00 [COMMAND="sudo bash scripts/followup/f6_e1000_stream.sh 1 results/followup/F6-e1000-stream-20261216 netkit" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="80" LINES="24"]
+[sudo] password for ubuntu: 
++ node=1
++ out=results/followup/F6-e1000-stream-20261216
++ mode=netkit
++ reps=3
++ secs=20
++ ((  EUID == 0  ))
++ case $node in
++ case $mode in
+++ [[ 1 == 1 ]]
+++ echo cli
++ ns=e5-cli
++ target=10.202.2.2
++++ dirname -- scripts/followup/f6_e1000_stream.sh
+++ cd -- scripts/followup/../..
+++ pwd
++ root=/home/ubuntu/netkit-project
+++ getent passwd ubuntu
+++ cut -d: -f6
++ user_home=/home/ubuntu
++ fg=/home/ubuntu/FlameGraph
++ [[ -x /home/ubuntu/FlameGraph/flamegraph.pl ]]
++ [[ -x /home/ubuntu/FlameGraph/stackcollapse-perf.pl ]]
++ command -v perf
++ perf --version
+perf version 6.8.12
++ dir=results/followup/F6-e1000-stream-20261216/vm1
++ mkdir -p results/followup/F6-e1000-stream-20261216/vm1
++ bash /home/ubuntu/netkit-project/scripts/e5/setup_e5.sh 1 netkit
+e1000：已關閉 ens37 的 TSO／GSO（VMware 模擬的 e1000 開 TSO 時 STREAM 大量重傳、極不穩定）
+netkit 拓撲完成（e5-cli，10.202.1.2）。另一台也設定好後，用下列指令測試互通：
+  sudo ip netns exec e5-cli ping -c 3 10.202.2.2
+CLIENT_NS=e5-cli TARGET=10.202.2.2
+++ bash /home/ubuntu/netkit-project/scripts/e5/setup_e5.sh 1 status
+++ sed -n 's/^實驗網卡：\([^，]*\)，.*/\1/p'
++ nic=ens37
++ [[ -n ens37 ]]
++ [[ e5-cli == - ]]
++ run_in=(ip netns exec "$ns")
++ env_file=results/followup/F6-e1000-stream-20261216/vm1/environment.txt
++ [[ ! -e results/followup/F6-e1000-stream-20261216/vm1/environment.txt ]]
++ [[ 1 == 2 ]]
++ ip netns exec e5-cli ping -c 2 -W 1 10.202.2.2
+++ seq 3
++ for r in $(seq "$reps")
++ p=results/followup/F6-e1000-stream-20261216/vm1/netkit-run1
++ snapshot results/followup/F6-e1000-stream-20261216/vm1/netkit-run1.before
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ e5-cli != - ]]
++ echo '## nstat e5-cli'
++ ip netns exec e5-cli nstat -az
++ grep -E Tcp
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ np=7422
++ sleep 5
++ ip netns exec e5-cli netperf -H 10.202.2.2 -t TCP_STREAM -l 20 -f m -T 1,1 -- -m 16384
++ record results/followup/F6-e1000-stream-20261216/vm1/netkit-run1
++ perf record -e cpu-clock -F 99 -a -g -o results/followup/F6-e1000-stream-20261216/vm1/netkit-run1.perf.data -- sleep 10
++ perf script -i results/followup/F6-e1000-stream-20261216/vm1/netkit-run1.perf.data
++ /home/ubuntu/FlameGraph/stackcollapse-perf.pl
+++ basename results/followup/F6-e1000-stream-20261216/vm1/netkit-run1
++ /home/ubuntu/FlameGraph/flamegraph.pl --title 'F6 netkit vm1 netkit-run1' results/followup/F6-e1000-stream-20261216/vm1/netkit-run1.folded
++ rm -f results/followup/F6-e1000-stream-20261216/vm1/netkit-run1.perf.data
++ wait 7422
++ snapshot results/followup/F6-e1000-stream-20261216/vm1/netkit-run1.after
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ e5-cli != - ]]
++ echo '## nstat e5-cli'
++ ip netns exec e5-cli nstat -az
++ grep -E Tcp
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ tee -a results/followup/F6-e1000-stream-20261216/vm1/netperf-summary.txt
+++ tail -n 1 results/followup/F6-e1000-stream-20261216/vm1/netkit-run1.netperf.txt
++ echo 'run=1 mode=netkit 131072  16384  16384    20.01    2382.99   '
+run=1 mode=netkit 131072  16384  16384    20.01    2382.99   
++ sleep 10
++ for r in $(seq "$reps")
++ p=results/followup/F6-e1000-stream-20261216/vm1/netkit-run2
++ snapshot results/followup/F6-e1000-stream-20261216/vm1/netkit-run2.before
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ e5-cli != - ]]
++ echo '## nstat e5-cli'
++ ip netns exec e5-cli nstat -az
++ grep -E Tcp
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ np=7456
++ sleep 5
++ ip netns exec e5-cli netperf -H 10.202.2.2 -t TCP_STREAM -l 20 -f m -T 1,1 -- -m 16384
++ record results/followup/F6-e1000-stream-20261216/vm1/netkit-run2
++ perf record -e cpu-clock -F 99 -a -g -o results/followup/F6-e1000-stream-20261216/vm1/netkit-run2.perf.data -- sleep 10
++ perf script -i results/followup/F6-e1000-stream-20261216/vm1/netkit-run2.perf.data
++ /home/ubuntu/FlameGraph/stackcollapse-perf.pl
+++ basename results/followup/F6-e1000-stream-20261216/vm1/netkit-run2
++ /home/ubuntu/FlameGraph/flamegraph.pl --title 'F6 netkit vm1 netkit-run2' results/followup/F6-e1000-stream-20261216/vm1/netkit-run2.folded
++ rm -f results/followup/F6-e1000-stream-20261216/vm1/netkit-run2.perf.data
++ wait 7456
++ snapshot results/followup/F6-e1000-stream-20261216/vm1/netkit-run2.after
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ e5-cli != - ]]
++ echo '## nstat e5-cli'
++ ip netns exec e5-cli nstat -az
++ grep -E Tcp
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ tee -a results/followup/F6-e1000-stream-20261216/vm1/netperf-summary.txt
+++ tail -n 1 results/followup/F6-e1000-stream-20261216/vm1/netkit-run2.netperf.txt
++ echo 'run=2 mode=netkit 131072  16384  16384    20.01    2401.32   '
+run=2 mode=netkit 131072  16384  16384    20.01    2401.32   
++ sleep 10
++ for r in $(seq "$reps")
++ p=results/followup/F6-e1000-stream-20261216/vm1/netkit-run3
++ snapshot results/followup/F6-e1000-stream-20261216/vm1/netkit-run3.before
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ e5-cli != - ]]
++ echo '## nstat e5-cli'
++ ip netns exec e5-cli nstat -az
++ grep -E Tcp
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ np=7490
++ sleep 5
++ ip netns exec e5-cli netperf -H 10.202.2.2 -t TCP_STREAM -l 20 -f m -T 1,1 -- -m 16384
++ record results/followup/F6-e1000-stream-20261216/vm1/netkit-run3
++ perf record -e cpu-clock -F 99 -a -g -o results/followup/F6-e1000-stream-20261216/vm1/netkit-run3.perf.data -- sleep 10
++ perf script -i results/followup/F6-e1000-stream-20261216/vm1/netkit-run3.perf.data
++ /home/ubuntu/FlameGraph/stackcollapse-perf.pl
+++ basename results/followup/F6-e1000-stream-20261216/vm1/netkit-run3
++ /home/ubuntu/FlameGraph/flamegraph.pl --title 'F6 netkit vm1 netkit-run3' results/followup/F6-e1000-stream-20261216/vm1/netkit-run3.folded
++ rm -f results/followup/F6-e1000-stream-20261216/vm1/netkit-run3.perf.data
++ wait 7490
++ snapshot results/followup/F6-e1000-stream-20261216/vm1/netkit-run3.after
++ echo '## nstat root ns'
++ nstat -az
++ grep -E 'Tcp|IpExtIn|IpForw'
++ [[ e5-cli != - ]]
++ echo '## nstat e5-cli'
++ ip netns exec e5-cli nstat -az
++ grep -E Tcp
++ echo '## softirqs'
++ grep -E 'CPU|NET_RX|NET_TX' /proc/softirqs
++ echo '## interrupts'
++ grep -E 'CPU|ens37' /proc/interrupts
++ echo '## softnet_stat'
++ cat /proc/net/softnet_stat
++ echo '## ethtool -S'
++ ethtool -S ens37
++ tee -a results/followup/F6-e1000-stream-20261216/vm1/netperf-summary.txt
+++ tail -n 1 results/followup/F6-e1000-stream-20261216/vm1/netkit-run3.netperf.txt
++ echo 'run=3 mode=netkit 131072  16384  16384    20.01    2404.84   '
+run=3 mode=netkit 131072  16384  16384    20.01    2404.84   
++ sleep 10
++ [[ -n ubuntu ]]
++ chown -R ubuntu: results/followup/F6-e1000-stream-20261216
++ chmod -R u+rwX,go+rX results/followup/F6-e1000-stream-20261216
++ echo '完成：vm1 netkit → results/followup/F6-e1000-stream-20261216/vm1'
+完成：vm1 netkit → results/followup/F6-e1000-stream-20261216/vm1
+
+Script done on 2026-12-16 16:09:27+08:00 [COMMAND_EXIT_CODE="0"]

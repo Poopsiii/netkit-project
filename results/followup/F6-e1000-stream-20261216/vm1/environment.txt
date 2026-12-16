@@ -1,0 +1,49 @@
+started_utc=2026-12-16T07:40:22Z
+git_commit=3d5d681
+hostname=ubuntu-VMware-Virtual-Platform
+kernel=6.8.0-151-generic
+nproc=4
+               total        used        free      shared  buff/cache   available
+Mem:            3867        1335        1689          38        1113        2532
+Swap:           4095           0        4095
+perf version 6.8.12
+flamegraph_commit=41fee1f99f9276008b7cd112fca19dc3ea84ac32
+experiment_nic=ens37 driver=e1000
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+Coalesce parameters for ens37:
+Adaptive RX: n/a  TX: n/a
+stats-block-usecs:	n/a
+sample-interval:	n/a
+pkt-rate-low:		n/a
+pkt-rate-high:		n/a
+
+rx-usecs:	3
+rx-frames:	n/a
+rx-usecs-irq:	n/a
+rx-frames-irq:	n/a
+
+tx-usecs:	n/a
+tx-frames:	n/a
+tx-usecs-irq:	n/a
+tx-frames-irq:	n/a
+
+rx-usecs-low:	n/a
+rx-frame-low:	n/a
+tx-usecs-low:	n/a
+tx-frame-low:	n/a
+
+rx-usecs-high:	n/a
+rx-frame-high:	n/a
+tx-usecs-high:	n/a
+tx-frame-high:	n/a
+
+CQE mode RX: n/a  TX: n/a
+
+tx-aggr-max-bytes:	n/a
+tx-aggr-max-frames:	n/a
+tx-aggr-time-usecs	n/a
+
+workload=TCP_STREAM 16384 B, 1 connection, 20 s, -T 1,1, perf 10 s (cpu-clock, 99 Hz, -g)
