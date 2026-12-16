@@ -1,0 +1,1192 @@
+Script started on 2026-12-17 01:08:02+08:00 [COMMAND="sudo bash scripts/followup/f4_e2_interleave.sh results/followup/F4-e2-stream4096-ulm-20261216T170800Z" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="80" LINES="24"]
+[sudo] password for ubuntu: 
++ out=results/followup/F4-e2-stream4096-ulm-20261216T170800Z
++ secs=10
++ reps=10
++ cpus=
++ ((  EUID == 0  ))
++++ dirname -- scripts/followup/f4_e2_interleave.sh
+++ cd -- scripts/followup/../..
+++ pwd
++ root=/home/ubuntu/netkit-project
++ e2=/home/ubuntu/netkit-project/scripts/e2
++ [[ ! -e results/followup/F4-e2-stream4096-ulm-20261216T170800Z/COMPLETE ]]
++ mkdir -p results/followup/F4-e2-stream4096-ulm-20261216T170800Z/logs
+++ date -u +%Y-%m-%dT%H:%M:%SZ
++ echo started_utc=2026-12-16T17:08:04Z
+++ git -C /home/ubuntu/netkit-project rev-parse --short HEAD
++ echo git_commit=12b863f
+++ hostname
++ echo hostname=ubuntu-VMware-Virtual-Platform
+++ uname -r
++ echo kernel=6.8.0-151-generic
+++ nproc
++ echo nproc=4
++ free -m
+++ cat /proc/loadavg
++ echo 'loadavg=0.28 0.35 0.16 1/756 3803'
++ netperf -V
++ head -1
++ echo 'workload=TCP_STREAM 4096 B, 1 connection, 10 s, 10 reps per mode, interleaved'
++ echo cpu_pinning=none
++ header=experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ for m in loopback veth netkit
++ f=results/followup/F4-e2-stream4096-ulm-20261216T170800Z/loopback_TCP_STREAM_4096B_1c.csv
++ [[ -e results/followup/F4-e2-stream4096-ulm-20261216T170800Z/loopback_TCP_STREAM_4096B_1c.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ for m in loopback veth netkit
++ f=results/followup/F4-e2-stream4096-ulm-20261216T170800Z/veth_TCP_STREAM_4096B_1c.csv
++ [[ -e results/followup/F4-e2-stream4096-ulm-20261216T170800Z/veth_TCP_STREAM_4096B_1c.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ for m in loopback veth netkit
++ f=results/followup/F4-e2-stream4096-ulm-20261216T170800Z/netkit_TCP_STREAM_4096B_1c.csv
++ [[ -e results/followup/F4-e2-stream4096-ulm-20261216T170800Z/netkit_TCP_STREAM_4096B_1c.csv ]]
++ echo experiment,mode,workload,scenario,payload_bytes,connections,run,started_utc,hostname,kernel,metric,unit,value
++ trap cleanup EXIT
++ (( run = 1 ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(loopback veth netkit)
++ for mode in "${order[@]}"
++ one loopback 1
++ local mode=loopback run=1 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ true
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:08:05.738+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 mode=loopback started=2026-12-16T17:08:05.738+00:00 loadavg_before=0.28 0.35 0.16'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2801.31
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2801.310
+cpu_pct,35.084'
++ echo 'throughput_mbps,2801.310
+cpu_pct,35.084'
++ sed 's/^/  run=1 mode=loopback /'
++ echo 'throughput_mbps,2801.310
+cpu_pct,35.084'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=1 -v s=2026-12-16T17:08:05.738+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 1
++ local mode=veth run=1 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.169 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.098 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.049 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2052ms
+rtt min/avg/max/mdev = 0.049/0.105/0.169/0.049 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:08:19.338+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 mode=veth started=2026-12-16T17:08:19.338+00:00 loadavg_before=1.79 0.66 0.26'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1705.20
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1705.200
+cpu_pct,45.686'
++ echo 'throughput_mbps,1705.200
+cpu_pct,45.686'
++ sed 's/^/  run=1 mode=veth /'
++ echo 'throughput_mbps,1705.200
+cpu_pct,45.686'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=1 -v s=2026-12-16T17:08:19.338+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one netkit 1
++ local mode=netkit run=1 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.102 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.090 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.056 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2026ms
+rtt min/avg/max/mdev = 0.056/0.082/0.102/0.019 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:08:32.644+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=1 mode=netkit started=2026-12-16T17:08:32.644+00:00 loadavg_before=1.68 0.69 0.28'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1759.84
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1759.840
+cpu_pct,45.690'
++ echo 'throughput_mbps,1759.840
+cpu_pct,45.690'
++ sed 's/^/  run=1 mode=netkit /'
++ echo 'throughput_mbps,1759.840
+cpu_pct,45.690'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=1 -v s=2026-12-16T17:08:32.644+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(netkit veth loopback)
++ for mode in "${order[@]}"
++ one netkit 2
++ local mode=netkit run=2 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.069 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.041 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.134 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2050ms
+rtt min/avg/max/mdev = 0.041/0.081/0.134/0.038 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:08:45.957+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 mode=netkit started=2026-12-16T17:08:45.957+00:00 loadavg_before=1.60 0.73 0.30'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1756.17
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1756.170
+cpu_pct,45.829'
++ echo 'throughput_mbps,1756.170
+cpu_pct,45.829'
++ sed 's/^/  run=2 mode=netkit /'
++ echo 'throughput_mbps,1756.170
+cpu_pct,45.829'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=2 -v s=2026-12-16T17:08:45.957+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 2
++ local mode=veth run=2 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.097 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.079 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.061 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2031ms
+rtt min/avg/max/mdev = 0.061/0.079/0.097/0.014 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:08:59.395+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 mode=veth started=2026-12-16T17:08:59.395+00:00 loadavg_before=1.66 0.77 0.31'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1786.32
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1786.320
+cpu_pct,45.772'
++ echo 'throughput_mbps,1786.320
+cpu_pct,45.772'
++ sed 's/^/  run=2 mode=veth /'
++ echo 'throughput_mbps,1786.320
+cpu_pct,45.772'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=2 -v s=2026-12-16T17:08:59.395+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one loopback 2
++ local mode=loopback run=2 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:09:10.584+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=2 mode=loopback started=2026-12-16T17:09:10.584+00:00 loadavg_before=1.71 0.81 0.33'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2848.05
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2848.050
+cpu_pct,34.689'
++ echo 'throughput_mbps,2848.050
+cpu_pct,34.689'
++ sed 's/^/  run=2 mode=loopback /'
++ echo 'throughput_mbps,2848.050
+cpu_pct,34.689'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=2 -v s=2026-12-16T17:09:10.584+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(loopback veth netkit)
++ for mode in "${order[@]}"
++ one loopback 3
++ local mode=loopback run=3 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:09:21.748+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 mode=loopback started=2026-12-16T17:09:21.748+00:00 loadavg_before=1.62 0.84 0.35'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2877.48
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2877.480
+cpu_pct,34.418'
++ echo 'throughput_mbps,2877.480
+cpu_pct,34.418'
++ sed 's/^/  run=3 mode=loopback /'
++ echo 'throughput_mbps,2877.480
+cpu_pct,34.418'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=3 -v s=2026-12-16T17:09:21.748+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 3
++ local mode=veth run=3 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.146 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.091 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.256 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2053ms
+rtt min/avg/max/mdev = 0.091/0.164/0.256/0.068 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:09:35.434+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 mode=veth started=2026-12-16T17:09:35.434+00:00 loadavg_before=1.68 0.87 0.37'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1805.41
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1805.410
+cpu_pct,45.874'
++ echo 'throughput_mbps,1805.410
+cpu_pct,45.874'
++ sed 's/^/  run=3 mode=veth /'
++ echo 'throughput_mbps,1805.410
+cpu_pct,45.874'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=3 -v s=2026-12-16T17:09:35.434+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one netkit 3
++ local mode=netkit run=3 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.088 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.177 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.063 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2042ms
+rtt min/avg/max/mdev = 0.063/0.109/0.177/0.048 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:09:48.739+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=3 mode=netkit started=2026-12-16T17:09:48.739+00:00 loadavg_before=1.51 0.88 0.38'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1812.67
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1812.670
+cpu_pct,45.652'
++ echo 'throughput_mbps,1812.670
+cpu_pct,45.652'
++ sed 's/^/  run=3 mode=netkit /'
++ echo 'throughput_mbps,1812.670
+cpu_pct,45.652'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=3 -v s=2026-12-16T17:09:48.739+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(netkit veth loopback)
++ for mode in "${order[@]}"
++ one netkit 4
++ local mode=netkit run=4 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.092 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.152 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.042 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2049ms
+rtt min/avg/max/mdev = 0.042/0.095/0.152/0.044 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:10:02.051+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 mode=netkit started=2026-12-16T17:10:02.051+00:00 loadavg_before=1.46 0.90 0.39'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1727.24
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1727.240
+cpu_pct,46.393'
++ echo 'throughput_mbps,1727.240
+cpu_pct,46.393'
++ sed 's/^/  run=4 mode=netkit /'
++ echo 'throughput_mbps,1727.240
+cpu_pct,46.393'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=4 -v s=2026-12-16T17:10:02.051+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 4
++ local mode=veth run=4 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.153 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.057 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.142 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2061ms
+rtt min/avg/max/mdev = 0.057/0.117/0.153/0.042 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:10:16.013+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 mode=veth started=2026-12-16T17:10:16.013+00:00 loadavg_before=1.62 0.97 0.42'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1738.78
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1738.780
+cpu_pct,45.649'
++ echo 'throughput_mbps,1738.780
+cpu_pct,45.649'
++ sed 's/^/  run=4 mode=veth /'
++ echo 'throughput_mbps,1738.780
+cpu_pct,45.649'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=4 -v s=2026-12-16T17:10:16.013+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one loopback 4
++ local mode=loopback run=4 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:10:27.202+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=4 mode=loopback started=2026-12-16T17:10:27.202+00:00 loadavg_before=1.68 1.01 0.44'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2856.04
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2856.040
+cpu_pct,34.386'
++ echo 'throughput_mbps,2856.040
+cpu_pct,34.386'
++ sed 's/^/  run=4 mode=loopback /'
++ echo 'throughput_mbps,2856.040
+cpu_pct,34.386'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=4 -v s=2026-12-16T17:10:27.202+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(loopback veth netkit)
++ for mode in "${order[@]}"
++ one loopback 5
++ local mode=loopback run=5 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:10:38.361+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 mode=loopback started=2026-12-16T17:10:38.361+00:00 loadavg_before=1.58 1.00 0.45'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2876.40
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2876.400
+cpu_pct,36.554'
++ echo 'throughput_mbps,2876.400
+cpu_pct,36.554'
++ sed 's/^/  run=5 mode=loopback /'
++ echo 'throughput_mbps,2876.400
+cpu_pct,36.554'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=5 -v s=2026-12-16T17:10:38.361+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 5
++ local mode=veth run=5 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.120 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.080 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.055 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2079ms
+rtt min/avg/max/mdev = 0.055/0.085/0.120/0.026 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:10:51.844+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 mode=veth started=2026-12-16T17:10:51.844+00:00 loadavg_before=1.44 1.00 0.46'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1800.14
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1800.140
+cpu_pct,45.766'
++ echo 'throughput_mbps,1800.140
+cpu_pct,45.766'
++ sed 's/^/  run=5 mode=veth /'
++ echo 'throughput_mbps,1800.140
+cpu_pct,45.766'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=5 -v s=2026-12-16T17:10:51.844+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one netkit 5
++ local mode=netkit run=5 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.113 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.281 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.059 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2049ms
+rtt min/avg/max/mdev = 0.059/0.151/0.281/0.094 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:11:05.150+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=5 mode=netkit started=2026-12-16T17:11:05.150+00:00 loadavg_before=1.52 1.04 0.47'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1799.79
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1799.790
+cpu_pct,45.719'
++ echo 'throughput_mbps,1799.790
+cpu_pct,45.719'
++ sed 's/^/  run=5 mode=netkit /'
++ echo 'throughput_mbps,1799.790
+cpu_pct,45.719'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=5 -v s=2026-12-16T17:11:05.150+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(netkit veth loopback)
++ for mode in "${order[@]}"
++ one netkit 6
++ local mode=netkit run=6 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.148 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.059 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.051 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2059ms
+rtt min/avg/max/mdev = 0.051/0.086/0.148/0.043 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:11:18.463+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=6 mode=netkit started=2026-12-16T17:11:18.463+00:00 loadavg_before=1.54 1.07 0.49'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1798.55
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1798.550
+cpu_pct,45.508'
++ echo 'throughput_mbps,1798.550
+cpu_pct,45.508'
++ sed 's/^/  run=6 mode=netkit /'
++ echo 'throughput_mbps,1798.550
+cpu_pct,45.508'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=6 -v s=2026-12-16T17:11:18.463+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 6
++ local mode=veth run=6 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.084 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.081 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.044 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2072ms
+rtt min/avg/max/mdev = 0.044/0.069/0.084/0.018 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:11:31.967+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=6 mode=veth started=2026-12-16T17:11:31.967+00:00 loadavg_before=1.56 1.10 0.51'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1822.25
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1822.250
+cpu_pct,45.825'
++ echo 'throughput_mbps,1822.250
+cpu_pct,45.825'
++ sed 's/^/  run=6 mode=veth /'
++ echo 'throughput_mbps,1822.250
+cpu_pct,45.825'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=6 -v s=2026-12-16T17:11:31.967+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one loopback 6
++ local mode=loopback run=6 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:11:43.145+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=6 mode=loopback started=2026-12-16T17:11:43.145+00:00 loadavg_before=1.63 1.13 0.53'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2913.36
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2913.360
+cpu_pct,34.505'
++ echo 'throughput_mbps,2913.360
+cpu_pct,34.505'
++ sed 's/^/  run=6 mode=loopback /'
++ echo 'throughput_mbps,2913.360
+cpu_pct,34.505'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=6 -v s=2026-12-16T17:11:43.145+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(loopback veth netkit)
++ for mode in "${order[@]}"
++ one loopback 7
++ local mode=loopback run=7 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:11:54.302+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=7 mode=loopback started=2026-12-16T17:11:54.302+00:00 loadavg_before=1.69 1.16 0.55'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2907.32
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2907.320
+cpu_pct,34.406'
++ echo 'throughput_mbps,2907.320
+cpu_pct,34.406'
++ sed 's/^/  run=7 mode=loopback /'
++ echo 'throughput_mbps,2907.320
+cpu_pct,34.406'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=7 -v s=2026-12-16T17:11:54.302+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 7
++ local mode=veth run=7 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.156 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.185 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.679 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2082ms
+rtt min/avg/max/mdev = 0.156/0.340/0.679/0.240 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:12:08.195+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=7 mode=veth started=2026-12-16T17:12:08.195+00:00 loadavg_before=1.61 1.16 0.56'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1763.99
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1763.990
+cpu_pct,45.385'
++ echo 'throughput_mbps,1763.990
+cpu_pct,45.385'
++ sed 's/^/  run=7 mode=veth /'
++ echo 'throughput_mbps,1763.990
+cpu_pct,45.385'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=7 -v s=2026-12-16T17:12:08.195+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one netkit 7
++ local mode=netkit run=7 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.107 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.327 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.059 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2046ms
+rtt min/avg/max/mdev = 0.059/0.164/0.327/0.116 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:12:21.502+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=7 mode=netkit started=2026-12-16T17:12:21.502+00:00 loadavg_before=1.47 1.16 0.57'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1768.85
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1768.850
+cpu_pct,45.361'
++ echo 'throughput_mbps,1768.850
+cpu_pct,45.361'
++ sed 's/^/  run=7 mode=netkit /'
++ echo 'throughput_mbps,1768.850
+cpu_pct,45.361'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=7 -v s=2026-12-16T17:12:21.502+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(netkit veth loopback)
++ for mode in "${order[@]}"
++ one netkit 8
++ local mode=netkit run=8 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.033 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.133 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.110 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2055ms
+rtt min/avg/max/mdev = 0.033/0.092/0.133/0.042 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:12:34.819+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=8 mode=netkit started=2026-12-16T17:12:34.819+00:00 loadavg_before=1.55 1.18 0.58'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1801.33
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1801.330
+cpu_pct,45.582'
++ echo 'throughput_mbps,1801.330
+cpu_pct,45.582'
++ sed 's/^/  run=8 mode=netkit /'
++ echo 'throughput_mbps,1801.330
+cpu_pct,45.582'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=8 -v s=2026-12-16T17:12:34.819+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 8
++ local mode=veth run=8 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.064 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.059 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.049 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2086ms
+rtt min/avg/max/mdev = 0.049/0.057/0.064/0.006 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:12:48.321+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=8 mode=veth started=2026-12-16T17:12:48.321+00:00 loadavg_before=1.35 1.16 0.58'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1832.45
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1832.450
+cpu_pct,45.621'
++ sed 's/^/  run=8 mode=veth /'
++ echo 'throughput_mbps,1832.450
+cpu_pct,45.621'
++ echo 'throughput_mbps,1832.450
+cpu_pct,45.621'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=8 -v s=2026-12-16T17:12:48.321+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one loopback 8
++ local mode=loopback run=8 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:12:59.485+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=8 mode=loopback started=2026-12-16T17:12:59.485+00:00 loadavg_before=1.45 1.18 0.60'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2909.91
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2909.910
+cpu_pct,34.646'
++ echo 'throughput_mbps,2909.910
+cpu_pct,34.646'
++ sed 's/^/  run=8 mode=loopback /'
++ echo 'throughput_mbps,2909.910
+cpu_pct,34.646'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=8 -v s=2026-12-16T17:12:59.485+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(loopback veth netkit)
++ for mode in "${order[@]}"
++ one loopback 9
++ local mode=loopback run=9 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:13:10.641+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=9 mode=loopback started=2026-12-16T17:13:10.641+00:00 loadavg_before=1.46 1.20 0.61'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2884.64
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2884.640
+cpu_pct,34.478'
++ echo 'throughput_mbps,2884.640
+cpu_pct,34.478'
++ sed 's/^/  run=9 mode=loopback /'
++ echo 'throughput_mbps,2884.640
+cpu_pct,34.478'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=9 -v s=2026-12-16T17:13:10.641+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 9
++ local mode=veth run=9 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.140 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.071 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.064 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2049ms
+rtt min/avg/max/mdev = 0.064/0.091/0.140/0.034 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:13:24.095+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=9 mode=veth started=2026-12-16T17:13:24.095+00:00 loadavg_before=2.78 1.48 0.71'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+ THROUGHPUT=1746.53
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1746.530
+cpu_pct,55.293'
++ echo 'throughput_mbps,1746.530
+cpu_pct,55.293'
++ sed 's/^/  run=9 mode=veth /'
++ echo 'throughput_mbps,1746.530
+cpu_pct,55.293'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=9 -v s=2026-12-16T17:13:24.095+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one netkit 9
++ local mode=netkit run=9 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.094 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.102 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.097 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2052ms
+rtt min/avg/max/mdev = 0.094/0.097/0.102/0.003 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:13:37.405+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=9 mode=netkit started=2026-12-16T17:13:37.405+00:00 loadavg_before=2.60 1.51 0.73'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1816.42
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1816.420
+cpu_pct,45.880'
++ echo 'throughput_mbps,1816.420
+cpu_pct,45.880'
++ sed 's/^/  run=9 mode=netkit /'
++ echo 'throughput_mbps,1816.420
+cpu_pct,45.880'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=9 -v s=2026-12-16T17:13:37.405+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
++ ((  run % 2  ))
++ order=(netkit veth loopback)
++ for mode in "${order[@]}"
++ one netkit 10
++ local mode=netkit run=10 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh netkit
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.031 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.269 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.108 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2052ms
+rtt min/avg/max/mdev = 0.031/0.136/0.269/0.099 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ netkit == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:13:50.720+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=10 mode=netkit started=2026-12-16T17:13:50.720+00:00 loadavg_before=2.51 1.53 0.75'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1815.17
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1815.170
+cpu_pct,45.843'
++ echo 'throughput_mbps,1815.170
+cpu_pct,45.843'
++ sed 's/^/  run=10 mode=netkit /'
++ echo 'throughput_mbps,1815.170
+cpu_pct,45.843'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=netkit -v r=10 -v s=2026-12-16T17:13:50.720+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one veth 10
++ local mode=veth run=10 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh veth
+PING 10.201.2.2 (10.201.2.2) 56(84) bytes of data.
+64 bytes from 10.201.2.2: icmp_seq=1 ttl=63 time=0.110 ms
+64 bytes from 10.201.2.2: icmp_seq=2 ttl=63 time=0.129 ms
+64 bytes from 10.201.2.2: icmp_seq=3 ttl=63 time=0.086 ms
+
+--- 10.201.2.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2029ms
+rtt min/avg/max/mdev = 0.086/0.108/0.129/0.017 ms
+CLIENT_NS=e2-cli TARGET=10.201.2.2
++ [[ veth == loopback ]]
++ ns=e2-cli
++ target=10.201.2.2
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:14:04.034+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=10 mode=veth started=2026-12-16T17:14:04.034+00:00 loadavg_before=4.17 1.92 0.89'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-cli 10.201.2.2 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=1772.19
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,1772.190
+cpu_pct,45.594'
++ echo 'throughput_mbps,1772.190
+cpu_pct,45.594'
++ sed 's/^/  run=10 mode=veth /'
++ echo 'throughput_mbps,1772.190
+cpu_pct,45.594'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=veth -v r=10 -v s=2026-12-16T17:14:04.034+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ for mode in "${order[@]}"
++ one loopback 10
++ local mode=loopback run=10 ns target started result
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh loopback
+CLIENT_NS=e2-srv TARGET=127.0.0.1
++ [[ loopback == loopback ]]
++ ns=e2-srv
++ target=127.0.0.1
++ pkill -f '^netserver'
++ ip netns exec e2-srv netserver
+Starting netserver with host 'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
++ sleep 1
+++ date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00
++ started=2026-12-16T17:14:15.202+00:00
+++ cut '-d ' -f1-3 /proc/loadavg
++ echo 'run=10 mode=loopback started=2026-12-16T17:14:15.202+00:00 loadavg_before=3.83 1.92 0.90'
+++ bash /home/ubuntu/netkit-project/scripts/e2/netperf_adapter.sh e2-srv 127.0.0.1 TCP_STREAM 4096 1 10 ''
+THROUGHPUT=2872.69
+THROUGHPUT_UNITS=10^6bits/s
++ result='throughput_mbps,2872.690
+cpu_pct,34.473'
++ echo 'throughput_mbps,2872.690
+cpu_pct,34.473'
++ sed 's/^/  run=10 mode=loopback /'
++ echo 'throughput_mbps,2872.690
+cpu_pct,34.473'
+++ hostname
+++ uname -r
++ awk -F, -v OFS=, -v m=loopback -v r=10 -v s=2026-12-16T17:14:15.202+00:00 -v h=ubuntu-VMware-Virtual-Platform -v k=6.8.0-151-generic '
+        { u = ($1 == "throughput_mbps") ? "Mbit/s" : "%";
+          print "e2", m, "TCP_STREAM", "same-vm", 4096, 1, r, s, h, k, $1, u, $2 }'
++ (( run++  ))
++ (( run <= reps ))
+++ date -u +%Y-%m-%dT%H:%M:%SZ
++ echo finished_utc=2026-12-16T17:14:25Z
+++ cat /proc/loadavg
++ echo 'loadavg_end=3.40 1.89 0.90 1/687 5909'
++ date -u +%Y-%m-%dT%H:%M:%SZ
++ echo 完成：results/followup/F4-e2-stream4096-ulm-20261216T170800Z
+完成：results/followup/F4-e2-stream4096-ulm-20261216T170800Z
++ cleanup
++ pkill -f '^netserver'
++ bash /home/ubuntu/netkit-project/scripts/e2/setup_netns.sh down
++ [[ -n ubuntu ]]
++ chown -R ubuntu: results/followup/F4-e2-stream4096-ulm-20261216T170800Z
+
+Script done on 2026-12-17 01:14:25+08:00 [COMMAND_EXIT_CODE="0"]

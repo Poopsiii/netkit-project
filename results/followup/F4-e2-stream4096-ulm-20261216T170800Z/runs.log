@@ -1,0 +1,90 @@
+run=1 mode=loopback started=2026-12-16T17:08:05.738+00:00 loadavg_before=0.28 0.35 0.16
+  run=1 mode=loopback throughput_mbps,2801.310
+  run=1 mode=loopback cpu_pct,35.084
+run=1 mode=veth started=2026-12-16T17:08:19.338+00:00 loadavg_before=1.79 0.66 0.26
+  run=1 mode=veth throughput_mbps,1705.200
+  run=1 mode=veth cpu_pct,45.686
+run=1 mode=netkit started=2026-12-16T17:08:32.644+00:00 loadavg_before=1.68 0.69 0.28
+  run=1 mode=netkit throughput_mbps,1759.840
+  run=1 mode=netkit cpu_pct,45.690
+run=2 mode=netkit started=2026-12-16T17:08:45.957+00:00 loadavg_before=1.60 0.73 0.30
+  run=2 mode=netkit throughput_mbps,1756.170
+  run=2 mode=netkit cpu_pct,45.829
+run=2 mode=veth started=2026-12-16T17:08:59.395+00:00 loadavg_before=1.66 0.77 0.31
+  run=2 mode=veth throughput_mbps,1786.320
+  run=2 mode=veth cpu_pct,45.772
+run=2 mode=loopback started=2026-12-16T17:09:10.584+00:00 loadavg_before=1.71 0.81 0.33
+  run=2 mode=loopback throughput_mbps,2848.050
+  run=2 mode=loopback cpu_pct,34.689
+run=3 mode=loopback started=2026-12-16T17:09:21.748+00:00 loadavg_before=1.62 0.84 0.35
+  run=3 mode=loopback throughput_mbps,2877.480
+  run=3 mode=loopback cpu_pct,34.418
+run=3 mode=veth started=2026-12-16T17:09:35.434+00:00 loadavg_before=1.68 0.87 0.37
+  run=3 mode=veth throughput_mbps,1805.410
+  run=3 mode=veth cpu_pct,45.874
+run=3 mode=netkit started=2026-12-16T17:09:48.739+00:00 loadavg_before=1.51 0.88 0.38
+  run=3 mode=netkit throughput_mbps,1812.670
+  run=3 mode=netkit cpu_pct,45.652
+run=4 mode=netkit started=2026-12-16T17:10:02.051+00:00 loadavg_before=1.46 0.90 0.39
+  run=4 mode=netkit throughput_mbps,1727.240
+  run=4 mode=netkit cpu_pct,46.393
+run=4 mode=veth started=2026-12-16T17:10:16.013+00:00 loadavg_before=1.62 0.97 0.42
+  run=4 mode=veth throughput_mbps,1738.780
+  run=4 mode=veth cpu_pct,45.649
+run=4 mode=loopback started=2026-12-16T17:10:27.202+00:00 loadavg_before=1.68 1.01 0.44
+  run=4 mode=loopback throughput_mbps,2856.040
+  run=4 mode=loopback cpu_pct,34.386
+run=5 mode=loopback started=2026-12-16T17:10:38.361+00:00 loadavg_before=1.58 1.00 0.45
+  run=5 mode=loopback throughput_mbps,2876.400
+  run=5 mode=loopback cpu_pct,36.554
+run=5 mode=veth started=2026-12-16T17:10:51.844+00:00 loadavg_before=1.44 1.00 0.46
+  run=5 mode=veth throughput_mbps,1800.140
+  run=5 mode=veth cpu_pct,45.766
+run=5 mode=netkit started=2026-12-16T17:11:05.150+00:00 loadavg_before=1.52 1.04 0.47
+  run=5 mode=netkit throughput_mbps,1799.790
+  run=5 mode=netkit cpu_pct,45.719
+run=6 mode=netkit started=2026-12-16T17:11:18.463+00:00 loadavg_before=1.54 1.07 0.49
+  run=6 mode=netkit throughput_mbps,1798.550
+  run=6 mode=netkit cpu_pct,45.508
+run=6 mode=veth started=2026-12-16T17:11:31.967+00:00 loadavg_before=1.56 1.10 0.51
+  run=6 mode=veth throughput_mbps,1822.250
+  run=6 mode=veth cpu_pct,45.825
+run=6 mode=loopback started=2026-12-16T17:11:43.145+00:00 loadavg_before=1.63 1.13 0.53
+  run=6 mode=loopback throughput_mbps,2913.360
+  run=6 mode=loopback cpu_pct,34.505
+run=7 mode=loopback started=2026-12-16T17:11:54.302+00:00 loadavg_before=1.69 1.16 0.55
+  run=7 mode=loopback throughput_mbps,2907.320
+  run=7 mode=loopback cpu_pct,34.406
+run=7 mode=veth started=2026-12-16T17:12:08.195+00:00 loadavg_before=1.61 1.16 0.56
+  run=7 mode=veth throughput_mbps,1763.990
+  run=7 mode=veth cpu_pct,45.385
+run=7 mode=netkit started=2026-12-16T17:12:21.502+00:00 loadavg_before=1.47 1.16 0.57
+  run=7 mode=netkit throughput_mbps,1768.850
+  run=7 mode=netkit cpu_pct,45.361
+run=8 mode=netkit started=2026-12-16T17:12:34.819+00:00 loadavg_before=1.55 1.18 0.58
+  run=8 mode=netkit throughput_mbps,1801.330
+  run=8 mode=netkit cpu_pct,45.582
+run=8 mode=veth started=2026-12-16T17:12:48.321+00:00 loadavg_before=1.35 1.16 0.58
+  run=8 mode=veth throughput_mbps,1832.450
+  run=8 mode=veth cpu_pct,45.621
+run=8 mode=loopback started=2026-12-16T17:12:59.485+00:00 loadavg_before=1.45 1.18 0.60
+  run=8 mode=loopback throughput_mbps,2909.910
+  run=8 mode=loopback cpu_pct,34.646
+run=9 mode=loopback started=2026-12-16T17:13:10.641+00:00 loadavg_before=1.46 1.20 0.61
+  run=9 mode=loopback throughput_mbps,2884.640
+  run=9 mode=loopback cpu_pct,34.478
+run=9 mode=veth started=2026-12-16T17:13:24.095+00:00 loadavg_before=2.78 1.48 0.71
+  run=9 mode=veth throughput_mbps,1746.530
+  run=9 mode=veth cpu_pct,55.293
+run=9 mode=netkit started=2026-12-16T17:13:37.405+00:00 loadavg_before=2.60 1.51 0.73
+  run=9 mode=netkit throughput_mbps,1816.420
+  run=9 mode=netkit cpu_pct,45.880
+run=10 mode=netkit started=2026-12-16T17:13:50.720+00:00 loadavg_before=2.51 1.53 0.75
+  run=10 mode=netkit throughput_mbps,1815.170
+  run=10 mode=netkit cpu_pct,45.843
+run=10 mode=veth started=2026-12-16T17:14:04.034+00:00 loadavg_before=4.17 1.92 0.89
+  run=10 mode=veth throughput_mbps,1772.190
+  run=10 mode=veth cpu_pct,45.594
+run=10 mode=loopback started=2026-12-16T17:14:15.202+00:00 loadavg_before=3.83 1.92 0.90
+  run=10 mode=loopback throughput_mbps,2872.690
+  run=10 mode=loopback cpu_pct,34.473
