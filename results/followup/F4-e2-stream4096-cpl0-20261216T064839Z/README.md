@@ -43,5 +43,5 @@ python3 scripts/e2/report.py summary "$out" > "$out/summary.md"
 - A 在 12/10 那批中，loopback 也一起掉了約 9 倍。loopback 不經過 veth 或 netkit，所以那次降速是**主機層級**的問題（例如 ULM 下和 Windows 搶 CPU、電源或溫度降頻），不是 datapath 本身造成的。本批在乾淨條件下沒有重現這種降速。
 - 本批和 A 的批次是**不同的機器**，絕對數值不能直接相比，只能比較同一批內的相對關係和穩定度。
 - 交錯順序加上十次結果都很集中，可以排除「某個模式剛好碰上主機變慢」的順序效應。在這個條件下，netkit 和 veth 的 STREAM 4096 B 差距落在雜訊範圍內。E2 正式結果中 netkit 高約 +6.9%，可能有一部分是 ULM 下分批量測造成的。
-- 未做：在同一台機器上開啟 Hyper-V（ULM）跑同一支腳本做 A/B 對照。這會在 B 的筆電重新開啟 Hyper-V 時補做，屆時結果放在另一個 `F4-…-ulm-…` 目錄。
+- 已補做 Hyper-V 開啟（ULM）的 A/B 對照：見 [F4-e2-stream4096-ulm-20261216T170800Z](../F4-e2-stream4096-ulm-20261216T170800Z/README.md)。同一台機器只改成 ULM，三種模式就一起降速（loopback 約 18 倍、veth／netkit 約 5.3 倍），netkit vs veth 仍是 +1.1%。
 - 和大綱的差異：netperf 沒有加 `-v 2`，因為 `netperf_adapter.sh` 需要解析固定格式的輸出；完整的 netperf 原始輸出都在 `logs/run.log` 裡。

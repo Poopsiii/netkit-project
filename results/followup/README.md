@@ -1,8 +1,8 @@
 # 補做實驗結果報告（F1–F6）
 
-**結論：在 Hyper-V 關閉（VMware `Monitor Mode: CPL0`）的乾淨環境重跑後，報告中 veth 大幅落後 netkit 的幾個結果都沒有重現。K8s + Cilium 下，veth 和 netkit 在 netperf 與 NGINX／Redis 的差距都在約 6% 以內，多數項目在 1% 以內。netkit 不掛自訂 BPF 時，封包經過 backlog 的總次數和 veth 相同，只是位置從主機端介面移到 Pod 內的 `eth0`。原本的落差（E2 共同降速、E3 跨節點 veth 430 Mbit/s、E3.5 同節點 veth 慢 8 倍）比較可能來自 ULM 環境下主機層級的不穩定，而不是 veth 本身。**
+**結論：在 Hyper-V 關閉（VMware `Monitor Mode: CPL0`）的乾淨環境重跑後，報告中 veth 大幅落後 netkit 的幾個結果都沒有重現。K8s + Cilium 下，veth 和 netkit 在 netperf 與 NGINX／Redis 的差距都在約 6% 以內，多數項目在 1% 以內。netkit 不掛自訂 BPF 時，封包經過 backlog 的總次數和 veth 相同，只是位置從主機端介面移到 Pod 內的 `eth0`。原本的落差（E2 共同降速、E3 跨節點 veth 430 Mbit/s、E3.5 同節點 veth 慢 8 倍）比較可能來自 ULM 環境下主機層級的不穩定，而不是 veth 本身。F4 的 A/B 對照支持這一點：同一台筆電只把 Hyper-V 打開，E2 三種模式就一起降速 5–18 倍，但同一批內 netkit 和 veth 仍然相當。**
 
-- 補做期間：2026-12-16（台北時間 12/16 下午至 12/17 凌晨）
+- 補做期間：2026-12-16（台北時間 12/16 下午至 12/17 凌晨；F4 ULM 批在 12/17 01:08 重新開啟 Hyper-V 後執行）
 - 執行者：B（李采紜），在自己的筆電上執行，使用 Claude Code 協助撰寫腳本與分析。
 - 計畫：`補做實驗大綱-v2`。F1–F6 全部改在 B 的筆電上執行，原因是 A 的量測機無法關閉 Hyper-V。
 
@@ -13,7 +13,7 @@
 | F1 | E3.5 同節點 veth 比 netkit 慢 8–10 倍 | ✅ 完成 | 沒有重現：veth、netkit 差距 < 1.5%，關掉 Hubble 也沒差 | [F1-e3app-same-node-20261216](F1-e3app-same-node-20261216/README.md) |
 | F2 | E3 跨節點 TCP_STREAM 波動大（veth 中位數 430） | ✅ 完成 | 沒有重現：三批十次最大／最小 ≤ 1.18×，veth ≈ hostNetwork | 見下方 F2/F3 |
 | F3 | E3 TCP_CRR／RR 的差異是否可重現 | ✅ 完成 | 同節點建立連線時，Pod 網路比 hostNetwork 慢約 35%，veth 和 netkit 一樣；其他項目差距在 ±7% 內 | 見下方 F2/F3 |
-| F4 | E2 三種模式一起降速 | ◐ CPL0 批完成；Hyper-V 開啟的對照批待做 | CPL0 下三種模式都穩定，netkit 和 veth 相當（+1.4%） | [F4-e2-stream4096-cpl0](F4-e2-stream4096-cpl0-20261216T064839Z/README.md) |
+| F4 | E2 三種模式一起降速 | ✅ 完成（CPL0 與 ULM 兩批） | 同一台機器只把 Hyper-V 打開（ULM），三種模式就一起降速（loopback 約 18 倍，veth／netkit 約 5.3 倍）；兩批內 netkit 和 veth 都相當（+1.4%、+1.1%） | [CPL0](F4-e2-stream4096-cpl0-20261216T064839Z/README.md)、[ULM](F4-e2-stream4096-ulm-20261216T170800Z/README.md) |
 | F5 | E5 正式／開發資料標示 | ✅ 完成（PR #13） | E5 是 B 的筆電在 CPL0 下的正式量測 | `results/final/e5` |
 | F6 | e1000 上 host 模式 STREAM 比 netkit 慢 | ✅ 完成 | 每個封包的成本相同；netkit 經過 backlog 後，在 CPU0 上批次送出，中斷和 softirq 次數比較少 | [F6-e1000-stream-20261216](F6-e1000-stream-20261216/README.md) |
 | — | E4 README「netkit backlog 1 次」的範圍 | ✅ 完成 | 已補註：Pod 內 `eth0` 仍會經過一次 backlog | `results/final/e4/README.md` |
@@ -120,13 +120,19 @@ hostNetwork 在三批中的中位數：
 
 ---
 
-## F4：E2 共同降速（CPL0 批）
+## F4：E2 共同降速（CPL0／ULM A/B 對照）
 
-詳見 [F4 README](F4-e2-stream4096-cpl0-20261216T064839Z/README.md)。
+詳見 [CPL0 批](F4-e2-stream4096-cpl0-20261216T064839Z/README.md) 與 [ULM 批](F4-e2-stream4096-ulm-20261216T170800Z/README.md)。兩批在同一台筆電的同一個 VM、用同一支腳本執行，只差 Hyper-V 開或關。內容是 TCP_STREAM 4096 B，loopback、veth、netkit 交錯量測十輪。
 
-- TCP_STREAM 4096 B，loopback、veth、netkit 交錯量測十輪。中位數分別為 50937、9419、9553 Mbit/s，最大／最小 ≤ 1.06×。
-- 12/10 那批連 loopback 也降速約 9 倍，在 CPL0 下沒有重現，所以那次降速屬於主機層級。
-- **待做**：Hyper-V 重新開啟後，用同一支腳本再跑一批 ULM 對照，結果放在 `F4-…-ulm-…`。
+| 批次 | loopback | veth | netkit | netkit vs veth | 最大／最小 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CPL0（Hyper-V 關） | 50937 | 9419 | 9553 | +1.4% | 1.06× |
+| ULM（Hyper-V 開） | 2877 | 1779 | 1799 | +1.1% | 1.07× |
+| ULM ÷ CPL0 | 1/17.7 | 1/5.3 | 1/5.3 | — | — |
+
+- **只改虛擬化模式，就重現了「三種模式一起降速」。** 受影響最大的是不經過 veth／netkit 的 loopback，所以這是主機虛擬化層的效應，不是 datapath 的問題。
+- 兩批的十次結果都很集中，netkit 和 veth 在兩種模式下都相當。
+- ULM 的絕對數值在不同機器、不同時間差很多：A 的 12/9 和 12/10 兩批 loopback 是 10381 和 1121，本批是 2877。所以 ULM 下只能比較同一批內的相對關係。
 
 ## F6：e1000 上 host 模式 STREAM 較慢
 
@@ -149,7 +155,7 @@ hostNetwork 在三批中的中位數：
   - 那次 F1 在 rollout 等待逾時時中止，**還沒有開始量測**，紀錄保留為 `F1-…/logs/veth-hubble-off-failed1.*`。
   - 改為明確加上 `--set k8sServiceHost=192.168.5.131 --set k8sServicePort=6443` 重新更新後恢復正常，再重跑 veth-hubble-off。
   - 之後凡是更新 Cilium，都要明確指定 API 位址。
-- **每次還原快照、重新開機後都重新確認環境**：Monitor Mode（CPL0）、AC 電源與休眠設定，並記錄在 `environment-host*.txt`。
+- **每次還原快照、重新開機後都重新確認環境**：Monitor Mode（CPL0，F4 ULM 批則確認為 ULM）、AC 電源與休眠設定，並記錄在 `environment-host*.txt`。
 
 ## 對簡報與影片的影響（給 E）
 
@@ -159,5 +165,4 @@ hostNetwork 在三批中的中位數：
 
 ## 未完成與後續
 
-- F4 的 Hyper-V 開啟對照批（需要先重新開啟 Hyper-V）。
 - 沒有做的選做項目：F2/F3 的 vmxnet3 組、TSO 開著的 STREAM 對照、F1 的 `hubble observe` 紀錄（改用 `cilium-dbg monitor --type drop`）。
