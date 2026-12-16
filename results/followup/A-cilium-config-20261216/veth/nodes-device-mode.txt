@@ -1,0 +1,9 @@
+2026-12-16T17:43:22+08:00
+NAME                STATUS   ROLES           AGE     VERSION        INTERNAL-IP      EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION              CONTAINER-RUNTIME
+netkit-e3-agent     Ready    <none>          6d16h   v1.37.2+k3s1   192.168.88.131   <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+netkit-vmware20-1   Ready    control-plane   6d16h   v1.37.2+k3s1   192.168.88.132   <none>        Ubuntu 24.04.5 LTS   6.8.0-151-generic (amd64)   containerd://2.3.7-k3s1
+NAME           READY   STATUS    RESTARTS      AGE     IP               NODE                NOMINATED NODE   READINESS GATES
+cilium-s5lxb   1/1     Running   2 (49s ago)   6d16h   192.168.88.132   netkit-vmware20-1   <none>           <none>
+cilium-zf95z   1/1     Running   3 (32s ago)   6d16h   192.168.88.131   netkit-e3-agent     <none>           <none>
+pod/cilium-s5lxb: Device Mode:             veth
+pod/cilium-zf95z: Device Mode:             veth

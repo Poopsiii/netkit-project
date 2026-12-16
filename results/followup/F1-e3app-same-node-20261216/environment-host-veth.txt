@@ -1,0 +1,8 @@
+﻿recorded_utc=2026-12-16T08:30:29Z
+host_os=Windows 11 Home 10.0.26300; cpu=13th Gen Intel(R) Core(TM) i7-13620H; host_ram_gb=23.7
+power_source=AC; power_overlay_ac=ded574b5-45a0-4f42-8737-46345c09c238 (best performance); hibernate_timeout_ac=0 during K8s sessions
+hyperv=off (hypervisorlaunchtype off since 2026-12-04)
+vm1_monitor_mode=2026-12-16T08:24:28.399Z -INFO vmware-vmx.exe 29544 [ws@4413 threadName="vmx"] Monitor Mode: CPL0
+vm2_monitor_mode=2026-12-16T08:24:26.904Z -INFO vmware-vmx.exe 17692 [ws@4413 threadName="vmx"] Monitor Mode: CPL0
+running_vms=2 (VM1 pid 29544, VM2 pid 17692; booted from snapshot k3s-no-cni, then Cilium veth installed)
+vm_nic_ethernet0=e1000 NAT (cluster network); vm_config=4 vCPU / 4 GB each
