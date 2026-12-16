@@ -138,7 +138,7 @@ hostNetwork 在三批中的中位數：
 
 ## 其他觀察
 
-- **錄製 E5 Demo 時看到的現象（尚未驗證）**：剛把模式切換成 netkit-bpf 就做第一次 backlog 計數，結果是 47 次；正式量測暖機後是 0。
+- **錄製 E5 Demo 時看到的現象（尚未驗證）**：剛把模式切換成 netkit-bpf 就做第一次 backlog 計數，兩次錄製分別是 46、47 次（netkit 不掛 BPF 時是 25067、25908 次，紀錄見 [demo-logs/e5-bpf.log](../../demo-logs/e5-bpf.log)）；正式量測暖機後是 0。
   - 推測是第一次連線前的準備封包（例如 ARP、netperf 控制連線）走了一般網路堆疊。
   - 這不影響「netkit-bpf 跳過 backlog」的結論，因為 netkit 不掛 BPF 時同一個量測是約 2.5 萬次。
 
