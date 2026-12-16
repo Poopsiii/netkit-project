@@ -1,0 +1,4 @@
+NAME         READY   STATUS    RESTARTS   AGE     IP            NODE                             NOMINATED NODE   READINESS GATES
+app-client   2/2     Running   0          5m48s   10.42.0.94    ubuntu-vmware-virtual-platform   <none>           <none>
+nginx        1/1     Running   0          5m48s   10.42.0.72    ubuntu-vmware-virtual-platform   <none>           <none>
+redis        1/1     Running   0          5m48s   10.42.0.221   ubuntu-vmware-virtual-platform   <none>           <none>

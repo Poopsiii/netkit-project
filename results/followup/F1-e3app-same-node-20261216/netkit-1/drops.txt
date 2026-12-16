@@ -1,0 +1,21 @@
+Listening for events on 128 CPUs with 64x4096 of shared memory
+Press Ctrl-C to quit
+time=2026-12-16T15:23:27.512792365Z level=info msg="Initializing dissection cache..."
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 29, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 33, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 31, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 29, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 31, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 33, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 29, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 33, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 31, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 29, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 31, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 33, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 29, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 33, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 31, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 29, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 31, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
+xx drop (Unsupported L3 protocol) flow 0x0 to endpoint 0, ifindex 33, file bpf_lxc.c:1834, , identity 40980->unknown: fe80::200:ff:fe00:0 -> ff02::2 icmp RouterSolicitation
